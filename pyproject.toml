@@ -10,7 +10,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://skilltraining-project.github.io/"
-Repository = "https://github.com/hanzening/micro_drama"
+Repository = "https://github.com/zengwanyi/optimize-skill"
 Paper = "https://arxiv.org/abs/2607.27557"
 
 [tool.ruff]

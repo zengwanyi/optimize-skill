@@ -28,6 +28,8 @@ written -- which is also what tells a resumed run that this step is done.
 from __future__ import annotations
 
 import argparse
+from config import model as model_config
+from config.model_api import get_stage_api, use_model_api
 import json
 import shutil
 import subprocess
@@ -190,6 +192,7 @@ def run(*, pool: Path, samples: list[dict], out_dir: Path, label: str,
 
 
 def main(argv: list[str] | None = None) -> None:
+    defaults = model_config.get("backward")
     parser = argparse.ArgumentParser(
         prog="python -m skilltrain backward", description=__doc__.split("\n")[2])
     parser.add_argument("--batch", required=True, type=Path)
@@ -198,15 +201,19 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--label", default="manual")
     parser.add_argument("--summary", type=Path, default=None,
                         help="a commonality report from reduce, if there is one")
-    parser.add_argument("--model", default="deepseek_flash",
+    parser.add_argument("--model", default=defaults["model"],
                         help="model selector: deepseek_flash (default), deepseek_v4_pro, GPT_6.1_sol")
-    parser.add_argument("--timeout", type=int, default=5400)
+    parser.add_argument("--timeout", type=int, default=defaults["timeout"])
     args = parser.parse_args(argv)
-    ok = run(pool=args.pool.resolve(), samples=load_batch(args.batch.resolve()),
-             out_dir=args.out.resolve(), label=args.label,
-             summary=args.summary.resolve() if args.summary else None,
-             model=args.model,
-             timeout=args.timeout)
+    effective = model_config.get("backward", {key: getattr(args, key, value) for key, value in defaults.items()})
+    model_config.save_snapshot(args.out / "model_config.json", "backward", get_stage_api("backward", args.model), effective)
+    api = get_stage_api("backward", args.model)
+    with use_model_api(api):
+        ok = run(pool=args.pool.resolve(), samples=load_batch(args.batch.resolve()),
+                 out_dir=args.out.resolve(), label=args.label,
+                 summary=args.summary.resolve() if args.summary else None,
+                 model=args.model,
+                 timeout=args.timeout)
     raise SystemExit(0 if ok else 1)
 
 

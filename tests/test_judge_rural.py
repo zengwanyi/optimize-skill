@@ -27,8 +27,8 @@ class JudgeTests(unittest.TestCase):
     def test_judge_uses_local_api_configuration(self):
         out = Path(tempfile.mkdtemp(prefix="judge-config-")) / "response.json"
         api = replace(get_model_api("deepseek_flash"), api_key="test-only-secret")
-        with patch.object(judge_example, "JUDGE_MODEL", "deepseek_flash"), \
-                patch.object(judge_example, "get_model_api", return_value=api), \
+        with patch.dict(judge_example.model_config.EVALUATE, {"model": "deepseek_flash"}), \
+                patch.object(judge_example, "get_stage_api", return_value=api), \
                 patch.object(judge_example.agent, "run_text", return_value='{"winner":"tie"}') as call:
             self.assertEqual(judge_example.request_judge("匿名评审", api.api_model, out), '{"winner":"tie"}')
         self.assertEqual(call.call_args.kwargs["model"], "deepseek_flash")

@@ -143,6 +143,13 @@ python -m unittest discover tests
 
 PDF extraction needs Poppler's `pdftotext`; pre-split TXT inputs bypass extraction. Snapshot comparison also uses diff. Offline tests do not call models and retain their temporary artifacts instead of recursively deleting them.
 
+
+Edit [`config/model.py`](config/model.py) for run parameters. Keep credentials and endpoint URLs in the local, ignored `config/model_api.py`. `TRAIN` controls the shared training model, thinking mode, token budget, steps, episodes per step, epochs, group size, workers and timeouts. `OUTLINE`, `REWRITE`, `EVALUATE`, `LOSS` and `BACKWARD` configure independent stages. All internal training stages inherit the shared `TRAIN` API profile.
+
+Explicit CLI arguments override file defaults. Configuration is validated before model calls, and public effective settings are archived with outputs without credentials. `max_tokens` is a response ceiling, not a target text length. `OPENAI` configures default OpenAI reasoning and budgets; `thinking` is for DeepSeek. Change `EVALUATE.model` to choose the judge.
+
+Reconstruction templates are maintained only as `prompts/forward.md` and `prompts/forward_no_skill.md` for the skill and no-skill conditions. Legacy `_zh` names remain reader aliases without duplicate files.
+
 ### 2. Prepare episodes and outlines
 
 Episodes live directly at `data/<text-name>/ep01.txt`, without a `human/` subdirectory. Extract Word documents to TXT first, or place existing episode TXT files in the work directory.
@@ -172,7 +179,8 @@ For multi-work training, individual stages, frozen-library controls, and configu
 
 ```text
 optimize-skill/
-├── config/model_api.py            Central model API settings
+├── config/model.py                Shared run and model settings
+├── config/model_api.py            Local credentials and endpoints (ignored)
 ├── skilltrain/              Training package and shared utilities
 │   ├── __main__.py         Unified command-line entry point
 │   ├── workflows/          Ordered workflow implementations

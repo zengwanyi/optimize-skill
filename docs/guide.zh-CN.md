@@ -1,6 +1,6 @@
 # 使用指南
 
-所有命令在项目根目录运行。API 参数和密钥填写在 [`config/model_api.py`](../config/model_api.py)。
+所有命令在项目根目录运行。运行参数编辑 [`config/model.py`](../config/model.py)，密钥和接口地址填写在 [`config/model_api.py`](../config/model_api.py)。
 
 ## 准备原稿
 
@@ -97,7 +97,7 @@ python -m skilltrain outline --source test/旧站回执/旧站回执_4集测试�
 
 旧事实若需订正，必须在历史变更中显式标记“纠正”并提供原因和来源；程序会保留旧条目原文。通常的状态变化应归档旧编号并使用新编号。失败后重新运行会从上一次模型回复继续修订，保留此前失败记录。
 
-该入口独立使用 `config/model_api.py` 中的 `OUTLINE_MODEL="deepseek_flash"`、`OUTLINE_THINKING="disabled"` 和 `OUTLINE_MAX_TOKENS=8192`；生成与核查都关闭 thinking。训练专用模型配置保持独立。
+该入口使用 `config/model.py` 的 `OUTLINE`：默认 Flash、thinking="disabled"、max_tokens=8192。生成和核查使用同一配置，超时、API重试次数、生成修订次数和是否核查也在此设置。`TRAIN` 独立控制训练模型与 steps、episodes_per_step、epochs、group_size、workers；显式命令行参数覆盖对应默认值。
 
 可用入口：`prepare`、`diffuse`、`outline`、`forward`、`loss`、`backward`、`train`。各入口的参数见 `python -m skilltrain <命令> --help`。提示词位于 `prompts/`，其中 `loss.md`、`reduce.md` 和 `backward.md` 分别负责差异反馈、归并和技能更新。
 
@@ -113,7 +113,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 
 ## 独立 judge
 
-保留自 [zengwanyi/optimize-skill](https://github.com/zengwanyi/optimize-skill) 的 `judge_example.py`、`judge_chinese.py`、`judge_rural_first10.py` 文件名与盲评、位置互换、引文校验和汇总逻辑。评审 API 使用本项目 `config/model_api.py` 的 `JUDGE_MODEL`，密钥和地址复用对应的 DeepSeek/OpenAI 配置；不需要另配环境变量密钥。
+保留自 [zengwanyi/optimize-skill](https://github.com/zengwanyi/optimize-skill) 的 `judge_example.py`、`judge_chinese.py`、`judge_rural_first10.py` 文件名与盲评、位置互换、引文校验和汇总逻辑。评审 API 使用本项目 `config/model.py` 的 `EVALUATE["model"]`，密钥和地址复用对应的 DeepSeek/OpenAI 配置；不需要另配环境变量密钥。
 
 使用本项目改写稿时，可直接将两组 scripts 目录和共同大纲交给通用 judge：
 
@@ -127,3 +127,5 @@ python scripts/judge_example.py --before output/empty/scripts --after output/tra
 `judge_chinese.py` 保留对方三次重复、每次五集的中文迁移测试目录约定；`judge_rural_first10.py --run <目录>` 保留对方两部作品各十集的冻结输入及盲评键约定。普通目录改写结果使用上面的通用 judge，不需要恢复这些历史实验目录。
 
 旧的中文章节标题缓存不会直接复用；遇到提示时使用 `diffuse --force` 重新生成 Chapter 格式的大纲。
+
+统一重构提示词只保留 `forward.md` 和 `forward_no_skill.md`；旧 `_zh` 模板名称由读取器兼容映射，项目内没有重复文件。运行参数修改后在下一次启动时读取。历史输出的配置不匹配时，应使用新的运行编号或输出目录。

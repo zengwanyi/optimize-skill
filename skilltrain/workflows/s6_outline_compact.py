@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse,hashlib,json,re
 from pathlib import Path
 from config.model_api import get_outline_api,use_model_api
+from config import model as model_config
 from skilltrain import agent,prompts,dataset
 
 def save(path,value):
@@ -81,12 +82,14 @@ def validate(d,n,sources,old,retired):
  if errors:raise ValueError('\n'.join(errors))
  return d
 
-def run(sources,name,out,check=True):
+def run(sources,name,out,check=None):
+ settings=model_config.get("outline")
+ if check is None:check=settings["review"]
  if sorted(sources)!=list(range(1,len(sources)+1)):raise ValueError('需要从第一集开始的连续原稿')
  api=get_outline_api();out=out.resolve();out.mkdir(parents=True,exist_ok=True)
  template=(prompts.PROMPT_DIR/'new.md').read_text()
  config={'schema':'compact-outline-v1','source_hashes':{str(n):digest(t) for n,t in sources.items()},'prompt_sha256':digest(template),
-         'model':api.api_model,'thinking':api.thinking,'max_tokens':api.max_tokens,'base_url':api.base_url,'review':check}
+         'model':api.api_model,'thinking':api.thinking,'max_tokens':api.max_tokens,'base_url':api.base_url,'review':check,'parameters':settings}
  cfgpath=out/'生成配置.json'
  if cfgpath.exists() and json.loads(cfgpath.read_text())!=config:raise ValueError('本目录已有不同配置或输入，请使用新的输出文件夹')
  save(cfgpath,config);old=empty();retired=set();chapters=[];history=[]
@@ -106,10 +109,10 @@ def run(sources,name,out,check=True):
      validate(parse(draft),n,sources,old,retired)
      errorpath=case/f'问题_{start-1}.txt';issue=errorpath.read_text() if errorpath.exists() else '上次生成未完成核查，请保持原稿依据并重试'
     except ValueError as e:issue=str(e)
-   for attempt in range(start,start+6):
+   for attempt in range(start,start+settings["attempts"]):
     prompt=base+'\n最后核对：提纲字段含标点控制在180字左右，只写关键因果、行动和结尾，不超过300字。每条事实最多3个来源。'+('\n此前校验问题（全部修正）：'+issue+'。修订下方上一版JSON，只修正明确错误，保留正确字段及编号，不要重新扩写正文。重新输出完整JSON，不得补写未来答案。\n待修订JSON：'+draft if issue else '')
     (case/f'请求_{attempt}.txt').write_text(prompt)
-    with use_model_api(api):raw=agent.run_text(prompt,model=api.api_model,min_chars=80)
+    with use_model_api(api):raw=agent.run_text(prompt,model=api.api_model,timeout=settings["timeout"],retries=settings["retries"],min_chars=80)
     response=case/f'回复_{attempt}.txt';response.write_text(raw);draft=raw
     try:
      d=validate(parse(raw),n,sources,old,retired)
@@ -118,7 +121,7 @@ def run(sources,name,out,check=True):
       payload={'本集':n,'当前原稿':source,'上一集':sources.get(n-1,''),'历史证据':{r:evidence(r,sources,n) for r in allrefs},'上一步状态':old,'候选输出':d}
       review=prompts.render('new_review',payload=json.dumps(payload,ensure_ascii=False)).rstrip('\n')
       (case/f'核查请求_{attempt}.txt').write_text(review)
-      with use_model_api(api):reviewraw=agent.run_text(review,model=api.api_model,min_chars=10)
+      with use_model_api(api):reviewraw=agent.run_text(review,model=api.api_model,timeout=settings["timeout"],retries=settings["retries"],min_chars=10)
       (case/f'核查回复_{attempt}.txt').write_text(reviewraw);verdict=parse(reviewraw)
       if type(verdict.get('通过')) is not bool or not isinstance(verdict.get('问题'),list):raise ValueError('核查结果结构无效')
       if not verdict['通过'] or verdict['问题']:raise ValueError('核查发现：'+str(verdict['问题']))

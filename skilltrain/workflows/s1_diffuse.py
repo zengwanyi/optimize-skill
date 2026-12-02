@@ -19,6 +19,8 @@ Chapters are cached as they finish, so re-running only does what is missing.
 from __future__ import annotations
 
 import argparse
+from config import model as model_config
+from config.model_api import get_stage_api, use_model_api
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextvars import copy_context
@@ -107,24 +109,29 @@ def run(work: dataset.Work, *, noise: str = "heavy", model: str = "deepseek_flas
 
 
 def main(argv: list[str] | None = None) -> None:
+    defaults = model_config.get("outline")
     parser = argparse.ArgumentParser(
         prog="python -m skilltrain diffuse", description=__doc__.split("\n")[2])
     parser.add_argument("--work", required=True, type=Path,
                         help="data directory holding epNN.txt")
-    parser.add_argument("--noise", choices=("light", "heavy"), default="heavy",
+    parser.add_argument("--noise", choices=("light", "heavy"), default=defaults["noise"],
                         help="how much of the craft to strip (default: heavy)")
     parser.add_argument("--only", type=int, action="append", metavar="N",
                         help="try one episode and print it, without writing "
                              "story.md; repeat for several")
     parser.add_argument("--force", action="store_true", help="ignore the cache")
-    parser.add_argument("--model", default="deepseek_flash",
+    parser.add_argument("--model", default=defaults["model"],
                         help="model selector: deepseek_flash (default), deepseek_v4_pro, GPT_6.1_sol")
-    parser.add_argument("--workers", type=int, default=8)
-    parser.add_argument("--timeout", type=int, default=1800)
+    parser.add_argument("--workers", type=int, default=defaults["workers"])
+    parser.add_argument("--timeout", type=int, default=defaults["timeout"])
     args = parser.parse_args(argv)
-    run(dataset.load(args.work), noise=args.noise, model=args.model,
-        workers=args.workers, timeout=args.timeout, only=args.only,
-        force=args.force)
+    effective = model_config.get("outline", {key: getattr(args, key, value) for key, value in defaults.items()})
+    model_config.save_snapshot(args.work / "outline_model_config.json", "outline", get_stage_api("outline", args.model), effective)
+    api = get_stage_api("outline", args.model)
+    with use_model_api(api):
+        run(dataset.load(args.work), noise=args.noise, model=args.model,
+            workers=args.workers, timeout=args.timeout, only=args.only,
+            force=args.force)
 
 
 if __name__ == "__main__":

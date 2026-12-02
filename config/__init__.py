@@ -1,4 +1,7 @@
-"""Load local API settings, with credential-free defaults for fresh checkouts."""
+"""公开运行参数在 model.py；本地 API 配置在 model_api.py。
+
+全新克隆尚未创建本地配置时，自动加载不含凭据的示例配置。
+"""
 
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path

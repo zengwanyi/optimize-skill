@@ -202,7 +202,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', default='runs/compare-rural-first10-gpt-6.2-sol',
                         help='compare 测试的输出目录')
-    parser.add_argument('--model', default=None, help='默认读取 config/model_api.py 的 JUDGE_MODEL')
+    parser.add_argument('--model', default=None, help='默认读取 config/model.py 的 EVALUATE.model')
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
     RUN = ROOT / args.run

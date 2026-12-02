@@ -12,20 +12,24 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from skilltrain.dataset import chapters_from
 from skilltrain import agent
-from config.model_api import JUDGE_MODEL, get_model_api
+from config import model as model_config
+from config.model_api import get_stage_api, use_model_api
 
 
 def judge_api(model=None):
     """复用本项目模型配置，允许选择模型别名或已配置的实际型号。"""
-    configured = get_model_api(JUDGE_MODEL)
+    selector = model_config.get("evaluate")["model"]
+    configured = get_stage_api("evaluate", selector)
     if model is None or model == configured.api_model:
-        return JUDGE_MODEL, configured
-    return model, get_model_api(model)
+        return selector, configured
+    return model, get_stage_api("evaluate", model)
 
 
 def request_judge(prompt, model, response_path):
     selector, api = judge_api(model)
-    answer = agent.run_text(prompt, model=selector, timeout=1800, retries=2, min_chars=1)
+    defaults = model_config.get("evaluate")
+    with use_model_api(api):
+        answer = agent.run_text(prompt, model=selector, timeout=defaults["timeout"], retries=defaults["retries"], min_chars=1)
     response_path.parent.mkdir(parents=True, exist_ok=True)
     response_path.write_text(json.dumps({"model": api.api_model, "content": answer},
                                        ensure_ascii=False, indent=2), encoding="utf-8")
@@ -143,7 +147,7 @@ def main():
     out = run / ('llm-judge-' + re.sub(r'[^\w.-]', '_', model) + '-context-v2')
     out.mkdir(exist_ok=True)
     extra = os.environ.get('SKILLTRAIN_JUDGE_EXTRA', '')
-    config = {'model': model, 'base_url': base, 'protocol': judge_api()[1].provider, 'context': f'chapters {args.first}-{args.last}', 'version': 2, 'extra': extra}
+    config = {'model': model, 'base_url': base, 'protocol': judge_api()[1].provider, 'context': f'chapters {args.first}-{args.last}', 'version': 2, 'extra': extra, 'parameters': model_config.get('evaluate'), 'thinking': judge_api()[1].thinking, 'max_tokens': judge_api()[1].max_tokens}
     config_path = out / 'config.json'
     if config_path.exists() and json.loads(config_path.read_text()) != config:
         raise SystemExit('Judge settings changed; use a different output directory.')

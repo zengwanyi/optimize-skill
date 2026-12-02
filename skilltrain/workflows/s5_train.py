@@ -37,7 +37,8 @@ from pathlib import Path
 from . import s2_forward, s3_loss, s4_backward
 from skilltrain import dataset, memory, run as runlib
 from contextvars import copy_context
-from config.model_api import TRAIN_MODEL, get_training_api, use_model_api
+from config import model as model_config
+from config.model_api import get_training_api, use_model_api
 
 
 def forward_and_loss(work: dataset.Work, run: runlib.Run, epoch: int, step: int,
@@ -212,16 +213,17 @@ def train(run: runlib.Run, works: list[dataset.Work], args) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
+    defaults = model_config.get("train")
     parser = argparse.ArgumentParser(
         prog="python -m skilltrain train", description=__doc__.split("\n")[2])
     parser.add_argument("--work", action="append", required=True, type=Path,
                         dest="works", help="data directory; repeat for a batch")
-    parser.add_argument("--steps", type=int, default=4)
-    parser.add_argument("--episodes-per-step", type=int, default=5)
-    parser.add_argument("--epochs", type=int, default=1)
-    parser.add_argument("--workers", type=int, default=4,
+    parser.add_argument("--steps", type=int, default=defaults["steps"])
+    parser.add_argument("--episodes-per-step", type=int, default=defaults["episodes_per_step"])
+    parser.add_argument("--epochs", type=int, default=defaults["epochs"])
+    parser.add_argument("--workers", type=int, default=defaults["workers"],
                         help="works running forward+loss at once")
-    parser.add_argument("--group-size", type=int, default=runlib.DEFAULT_GROUP_SIZE,
+    parser.add_argument("--group-size", type=int, default=defaults["group_size"],
                         help="works per backward micro-step; 0 puts every work "
                              "in one")
     parser.add_argument("--no-backward", action="store_true",
@@ -231,16 +233,17 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--init-pool", type=Path, default=None,
                         help="start from a copy of an existing memory/ pool; "
                              "with --no-backward this is the frozen-pool control")
-    parser.add_argument("--model", default=TRAIN_MODEL,
+    parser.add_argument("--model", default=defaults["model"],
                         help="model selector: deepseek_flash (default), deepseek_v4_pro, GPT_6.1_sol")
-    parser.add_argument("--language", choices=("en", "zh"), default="zh",
+    parser.add_argument("--language", choices=("en", "zh"), default=defaults["language"],
                         help="language for reconstructed training scripts (default: zh)")
     parser.add_argument("--runs-dir", type=Path, default=Path("runs"))
     parser.add_argument("--run-id", default=None, help="default: derived from the settings")
-    parser.add_argument("--forward-timeout", type=int, default=2400)
-    parser.add_argument("--loss-timeout", type=int, default=1800)
-    parser.add_argument("--backward-timeout", type=int, default=5400)
+    parser.add_argument("--forward-timeout", type=int, default=defaults["forward_timeout"])
+    parser.add_argument("--loss-timeout", type=int, default=defaults["loss_timeout"])
+    parser.add_argument("--backward-timeout", type=int, default=defaults["backward_timeout"])
     args = parser.parse_args(argv)
+    effective = model_config.get("train", {key: getattr(args, key, value) for key, value in defaults.items()})
 
     try:
         api = get_training_api(model=args.model)
@@ -270,6 +273,7 @@ def main(argv: list[str] | None = None) -> None:
               "require_all_works": args.require_all_works,
               "group_size": args.group_size,
               "init_pool": str(args.init_pool.resolve()) if args.init_pool else None}
+    config["parameters"] = effective
     run_id = args.run_id or runlib.auto_run_id(config)
     run = runlib.open_run(args.runs_dir.resolve() / run_id, config)
     print(f"run: {run.root}", flush=True)

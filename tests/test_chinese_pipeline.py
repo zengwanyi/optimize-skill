@@ -64,7 +64,7 @@ class TestChinesePipeline(unittest.TestCase):
     def test_prompts_require_chinese_and_do_not_inject_unrelated_foreign_settings(self):
         heavy=prompts.render('diffuse_heavy',episode_number=3,screenplay='原稿')
         self.assertIn('# Chapter 3:',heavy);self.assertIn('简体中文',heavy)
-        for name in ['forward','forward_zh','forward_no_skill','forward_zh_no_skill']:
+        for name in ['forward','forward_no_skill']:
             text=(prompts.PROMPT_DIR/(name+'.md')).read_text()
             self.assertIn('简体中文',text)
             self.assertNotIn('哈尔姆斯塔德',text)

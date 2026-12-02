@@ -18,6 +18,8 @@ it was actually present for.
 from __future__ import annotations
 
 import argparse
+from config import model as model_config
+from config.model_api import get_stage_api, use_model_api
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -51,7 +53,7 @@ def run(*, work: dataset.Work, out_dir: Path, pool: Path | None, first: int, las
     for path in wanted:
         archive(path)
 
-    prompt_name = "forward_zh" if language == "zh" else "forward"
+    prompt_name = "forward"
     if pool is None:
         prompt_name += "_no_skill"
     prompt = prompts.render(
@@ -123,6 +125,7 @@ def is_done(out_dir: Path, first: int, last: int) -> bool:
 
 
 def main(argv: list[str] | None = None) -> None:
+    defaults = model_config.get("rewrite")
     parser = argparse.ArgumentParser(
         prog="python -m skilltrain forward", description=__doc__.split("\n")[2])
     parser.add_argument("--work", required=True, type=Path)
@@ -132,16 +135,20 @@ def main(argv: list[str] | None = None) -> None:
     skills.add_argument("--no-skill", action="store_true", help="reconstruct without skill instructions or access")
     parser.add_argument("--first", type=int, required=True)
     parser.add_argument("--last", type=int, required=True)
-    parser.add_argument("--model", default="deepseek_flash",
+    parser.add_argument("--model", default=defaults["model"],
                         help="model selector: deepseek_flash (default), deepseek_v4_pro, GPT_6.1_sol")
-    parser.add_argument("--language", choices=("en", "zh"), default="zh",
+    parser.add_argument("--language", choices=("en", "zh"), default=defaults["language"],
                         help="screenplay language; zh uses Chinese writing instructions")
-    parser.add_argument("--timeout", type=int, default=2400)
+    parser.add_argument("--timeout", type=int, default=defaults["timeout"])
     args = parser.parse_args(argv)
+    effective = model_config.get("rewrite", {key: getattr(args, key, value) for key, value in defaults.items()})
     work = dataset.load(args.work)
-    ok = run(work=work, out_dir=args.out.resolve(), pool=args.pool.resolve() if args.pool else None,
-             first=args.first, last=args.last, model=args.model,
-             timeout=args.timeout, language=args.language, off_limits=list(work.human_episodes().values()))
+    model_config.save_snapshot(args.out / "model_config.json", "rewrite", get_stage_api("rewrite", args.model), effective)
+    api = get_stage_api("rewrite", args.model)
+    with use_model_api(api):
+        ok = run(work=work, out_dir=args.out.resolve(), pool=args.pool.resolve() if args.pool else None,
+                 first=args.first, last=args.last, model=args.model,
+                 timeout=args.timeout, retries=defaults["retries"], language=args.language, off_limits=list(work.human_episodes().values()))
     raise SystemExit(0 if ok else 1)
 
 

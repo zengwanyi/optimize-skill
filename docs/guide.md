@@ -1,6 +1,6 @@
 # Usage guide
 
-Run commands from the project root. Model credentials and settings live in [`config/model_api.py`](../config/model_api.py).
+Run commands from the project root. Run settings live in [`config/model.py`](../config/model.py); local credentials and endpoints live in [`config/model_api.py`](../config/model_api.py).
 
 ## Prepare source episodes
 
@@ -73,7 +73,7 @@ Tests mock model calls and retain fixtures in the system temporary directory. No
 
 ## Optional judges
 
-`judge_example.py`, `judge_chinese.py`, and `judge_rural_first10.py` retain the upstream names and blind-scoring logic from [zengwanyi/optimize-skill](https://github.com/zengwanyi/optimize-skill). They use `JUDGE_MODEL` in `config/model_api.py` and the corresponding local provider configuration.
+`judge_example.py`, `judge_chinese.py`, and `judge_rural_first10.py` retain the upstream names and blind-scoring logic from [zengwanyi/optimize-skill](https://github.com/zengwanyi/optimize-skill). They use `EVALUATE["model"]` in `config/model.py` and the corresponding local provider configuration.
 
 ```bash
 python scripts/judge_example.py --before output/empty/scripts --after output/trained/scripts \

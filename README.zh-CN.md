@@ -145,6 +145,26 @@ python -m unittest discover tests
 
 从 PDF 提取文字需要 `pdftotext`（Poppler）；已有分集 TXT 时可以跳过 PDF 提取。技能快照的差异比较使用 diff。离线测试不调用模型，测试目录保留以避免批量删除。
 
+
+运行参数统一编辑 [`config/model.py`](config/model.py)，密钥和接口地址仍填写在本地 `config/model_api.py`。`TRAIN` 控制训练的模型、thinking、max_tokens、steps、episodes_per_step、epochs、group_size 和 workers；`OUTLINE` 控制提纲，`REWRITE` 控制重构，`EVALUATE` 控制独立评估，`LOSS`/`BACKWARD` 控制单独执行的差异分析和技能更新。训练内部各阶段始终共用 `TRAIN` 的模型配置。
+
+```python
+TRAIN = {
+    **DEFAULT, "max_tokens": 32768,
+    "steps": 4, "episodes_per_step": 5, "epochs": 1,
+    "group_size": 4, "workers": 4, "language": "zh",
+    "forward_timeout": 2400, "loss_timeout": 1800, "backward_timeout": 5400,
+}
+OUTLINE = {
+    **DEFAULT, "thinking": "disabled", "timeout": 1800, "retries": 2,
+    "attempts": 6, "review": True, "workers": 8, "noise": "heavy",
+}
+```
+
+显式命令行参数优先于配置文件默认值。配置会在调用前校验，训练、提纲、重构和评估的输出中保留公开参数；密钥不会写入这些记录。`max_tokens` 是单次回复上限，不是正文目标字数。`OPENAI` 管理 OpenAI 默认推理级别和预算；`thinking` 用于 DeepSeek。`EVALUATE` 保留原有评估默认模型，可在此切换。
+
+重构提示词统一维护 `prompts/forward.md` 和 `prompts/forward_no_skill.md`，两者分别用于有技能和无技能对照。旧 `_zh` 文件已移出项目，历史模板名称仍可作为兼容别名读取。
+
 ### 2. 准备原稿并生成大纲
 
 将文本分集到 `data/<文本名>/ep01.txt`，不再创建 `human/` 子目录。已有分集可以直接放入该目录；Word 原稿需先提取为 TXT。
@@ -174,7 +194,8 @@ git -C runs/demo/memory show HEAD
 
 ```text
 optimize-skill/
-├── config/model_api.py            模型接口、密钥和模型名称统一配置
+├── config/model.py                模型选择、训练与各阶段运行参数
+├── config/model_api.py            本地密钥和接口地址（不提交）
 ├── skilltrain/              训练包与共用工具
 │   ├── __main__.py         统一命令入口
 │   ├── workflows/          按顺序编号的流程实现
