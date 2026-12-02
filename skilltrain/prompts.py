@@ -21,4 +21,3 @@ def render(name: str, **values: object) -> str:
     if missing:
         raise KeyError(f"prompts/{name}.md needs {sorted(missing)}")
     return _SLOT.sub(lambda m: str(values[m.group(1)]), template)
-

@@ -20,19 +20,20 @@ from __future__ import annotations
 
 import argparse
 import re
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextvars import copy_context
 from pathlib import Path
 
-from skilltrain import dataset, prompts, rural_prompts
+from skilltrain import dataset, prompts
 from skilltrain.agent import AgentError, run_text
 
 BANNED = ("INT.", "EXT.", "V.O.", "O.S.", "CUT TO", "FADE IN", "(CONT'D)")
 # `startswith(f"# Chapter {n}")` would accept `# Chapter 12` when asking for 1.
-HEADING = re.compile(r"^# Chapter (\d+)\b")
+HEADING = re.compile(r"^# Chapter\s+(\d+)\b")
 
 
 def diffuse_episode(work: dataset.Work, number: int, path: Path, *,
-                    noise: str, model: str | None, timeout: int,
+                    noise: str, model: str, timeout: int,
                     force: bool = False) -> str:
     """Noise one episode into one chapter, using the cache when it is there."""
     # The noise level is part of the cache key. Without it, trying one chapter at
@@ -40,13 +41,11 @@ def diffuse_episode(work: dataset.Work, number: int, path: Path, *,
     # full `--noise heavy` run would happily reuse it.
     cached = work.cache_dir / noise / f"ch{number:02d}.md"
     if cached.exists() and not force:
-        return cached.read_text(encoding="utf-8")
-
-    if rural_prompts.enabled():
-        prompt = rural_prompts.render("outline", episode=number,
-                                      screenplay=path.read_text(encoding="utf-8"))
-        body = rural_prompts.run_text(prompt, model=model, timeout=timeout, min_chars=1).strip()
-        return f"# Chapter {number}\n\n{body}"
+        chapter = cached.read_text(encoding="utf-8").strip()
+        heading = HEADING.match(chapter)
+        if not heading or int(heading.group(1)) != number:
+            raise AgentError(f"cached chapter {number} must use # Chapter {number}; rerun with --force")
+        return chapter
 
     prompt = prompts.render(f"diffuse_{noise}", episode_number=number,
                             screenplay=path.read_text(encoding="utf-8"))
@@ -66,7 +65,7 @@ def diffuse_episode(work: dataset.Work, number: int, path: Path, *,
     return chapter
 
 
-def run(work: dataset.Work, *, noise: str = "heavy", model: str | None = None,
+def run(work: dataset.Work, *, noise: str = "heavy", model: str = "deepseek_flash",
         workers: int = 8, timeout: int = 1800, only: list[int] | None = None,
         force: bool = False) -> dict[int, str]:
     """Noise the episodes and, unless `only` was given, assemble `story.md`."""
@@ -80,10 +79,19 @@ def run(work: dataset.Work, *, noise: str = "heavy", model: str | None = None,
 
     print(f"[diffuse] {work.name}: {len(episodes)} episodes, noise={noise}", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {n: pool.submit(diffuse_episode, work, n, path, noise=noise,
+        futures = {pool.submit(copy_context().run, diffuse_episode, work, n, path, noise=noise,
                                   model=model, timeout=timeout, force=force)
-                   for n, path in sorted(episodes.items())}
-        chapters = {n: future.result() for n, future in futures.items()}
+                   : n for n, path in sorted(episodes.items())}
+        chapters = {}
+        try:
+            for future in as_completed(futures):
+                chapters[futures[future]] = future.result()
+        except BaseException:
+            # Keep completed caches, but do not drain an entire queued corpus
+            # after a permanent failure such as insufficient API balance.
+            for future in futures:
+                future.cancel()
+            raise
 
     if only:
         # Trying one chapter before spending on the whole screenplay. Print it
@@ -102,14 +110,15 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         prog="python -m skilltrain diffuse", description=__doc__.split("\n")[2])
     parser.add_argument("--work", required=True, type=Path,
-                        help="data directory holding human/epNN.txt")
+                        help="data directory holding epNN.txt")
     parser.add_argument("--noise", choices=("light", "heavy"), default="heavy",
                         help="how much of the craft to strip (default: heavy)")
     parser.add_argument("--only", type=int, action="append", metavar="N",
                         help="try one episode and print it, without writing "
                              "story.md; repeat for several")
     parser.add_argument("--force", action="store_true", help="ignore the cache")
-    parser.add_argument("--model", default=None, help="passed through to the CLI")
+    parser.add_argument("--model", default="deepseek_flash",
+                        help="model selector: deepseek_flash (default), deepseek_v4_pro, GPT_6.1_sol")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--timeout", type=int, default=1800)
     args = parser.parse_args(argv)
@@ -120,4 +129,3 @@ def main(argv: list[str] | None = None) -> None:
 
 if __name__ == "__main__":
     main()
-

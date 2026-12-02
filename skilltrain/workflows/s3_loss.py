@@ -17,10 +17,9 @@ is allowed to learn from.
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 
-from skilltrain import dataset, prompts, rural_prompts
+from skilltrain import dataset, prompts
 from skilltrain.agent import AgentError, run_text
 
 
@@ -29,12 +28,12 @@ def read_scripts(scripts_dir: Path, first: int, last: int) -> str:
     for n in range(first, last + 1):
         path = scripts_dir / f"ep{n:02d}.txt"
         if path.exists():
-            parts.append(f"=== Model EP {n:02d} ===\n\n{path.read_text(encoding='utf-8')}")
+            parts.append(f"=== 模型重构稿 第{n}集 ===\n\n{path.read_text(encoding='utf-8')}")
     return "\n\n".join(parts)
 
 
 def run(*, work: dataset.Work, scripts_dir: Path, report_path: Path,
-        first: int, last: int, model: str | None = None, timeout: int = 1800) -> Path:
+        first: int, last: int, model: str = "deepseek_flash", timeout: int = 1800) -> Path:
     """Write the difference report for episodes `first..last`."""
     human = work.human_text(first, last)
     if not human.strip():
@@ -45,41 +44,6 @@ def run(*, work: dataset.Work, scripts_dir: Path, report_path: Path,
         # about a gap that does not exist, and that report is the training signal.
         raise SystemExit(f"no model episodes {first}-{last} in {scripts_dir}")
 
-    if rural_prompts.enabled():
-        human_paths = work.human_episodes()
-        originals = {n: human_paths[n].read_text(encoding="utf-8") for n in range(first, last + 1)}
-        drafts = {n: (scripts_dir / f"ep{n:02d}.txt").read_text(encoding="utf-8")
-                  for n in originals}
-        reads = scripts_dir.parent / "forward_reads.txt"
-        forward_prompt = scripts_dir.parent / "forward_prompt.md"
-        context = json.loads(forward_prompt.read_text(encoding="utf-8").split(
-            "\n\n输入数据（JSON）\n", 1)[1])
-        fields = dict(work=work.name, outline=context["outline"], drafts=drafts,
-                      loaded_cards=reads.read_text(encoding="utf-8").splitlines())
-        name = "compare" if first == last else "compare_batch"
-        prompt = rural_prompts.render(name, originals=originals, **fields)
-        report_path.parent.mkdir(parents=True, exist_ok=True)
-        report_path.with_name(f"{report_path.stem}_prompt.md").write_text(
-            rural_prompts.render(name, **fields), encoding="utf-8")
-        if first == last:
-            report = rural_prompts.run_text(prompt, model=model, timeout=timeout)
-        else:
-            def validate(response):
-                for row in rural_prompts.episodes(response, first, last):
-                    n = row["episode"]
-                    for finding in row["findings"]:
-                        human_quote, model_quote = finding["human_quote"], finding["model_quote"]
-                        if (not human_quote and not model_quote or len(human_quote) > 60
-                                or len(model_quote) > 60 or human_quote not in originals[n]
-                                or model_quote not in drafts[n]):
-                            raise ValueError(f"第 {n} 集的引文与剧本不符")
-                return response
-
-            result = rural_prompts.ask_json(prompt, model=model, timeout=timeout, validate=validate)
-            report = json.dumps(result, ensure_ascii=False, indent=2)
-        report_path.write_text(report + "\n", encoding="utf-8")
-        return report_path
-
     fields = dict(work=work.name, episode_range=f"{first}-{last}",
                   model_scripts=written)
     prompt = prompts.render("loss", human_scripts=human, **fields)
@@ -89,8 +53,7 @@ def run(*, work: dataset.Work, scripts_dir: Path, report_path: Path,
     # copy of the answer key inside the run directory is how a later epoch's
     # closed-book writer would find it.
     report_path.with_name(f"{report_path.stem}_prompt.md").write_text(
-        prompts.render("loss", human_scripts="[human screenplay omitted from "
-                                             "this archive]", **fields),
+        prompts.render("loss", human_scripts="[归档中已省略人类原稿]", **fields),
         encoding="utf-8")
 
     print(f"[loss] {work.name} ep{first:02d}-{last:02d}, "
@@ -113,7 +76,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--first", type=int, required=True)
     parser.add_argument("--last", type=int, required=True)
-    parser.add_argument("--model", default=None)
+    parser.add_argument("--model", default="deepseek_flash",
+                        help="model selector: deepseek_flash (default), deepseek_v4_pro, GPT_6.1_sol")
     parser.add_argument("--timeout", type=int, default=1800)
     args = parser.parse_args(argv)
     run(work=dataset.load(args.work), scripts_dir=args.scripts.resolve(),
@@ -123,4 +87,3 @@ def main(argv: list[str] | None = None) -> None:
 
 if __name__ == "__main__":
     main()
-

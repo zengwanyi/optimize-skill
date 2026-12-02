@@ -2,15 +2,25 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
-.secrets/
 
 # Training output. Every run is large, and reproducible from the config in it.
 runs/
 
-# No screenplays in git. The example is CC BY-SA and the code is PolyForm
-# Noncommercial, so the example is fetched by a script instead of committed,
-# and whatever you add yourself stays out too. See data/README.md.
-data/*
-!data/README.md
-!data/get_example.sh
+# Source screenplays remain local.
+/data/
 
+# Unrelated local credential files; model configuration lives in config/model_api.py.
+.env
+.env.*
+
+# Local API credentials and model settings.
+/config/model_api.py
+
+/output/
+
+/test/
+
+/scripts/*
+!/scripts/judge_example.py
+!/scripts/judge_chinese.py
+!/scripts/judge_rural_first10.py

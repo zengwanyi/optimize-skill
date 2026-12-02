@@ -13,7 +13,7 @@ format depends on. Install it with `brew install poppler` or
 `apt install poppler-utils`. If you already have plain text, pass `--text`
 instead and nothing else is needed.
 
-Output lands in `<work>/human/ep01.txt ...`, each file starting with `EP n`.
+Output lands in `<work>/ep01.txt ...`, each file starting with `EP n`.
 Read a couple of them before training -- if the extraction mangled the layout,
 everything downstream inherits it.
 """
@@ -26,6 +26,9 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+from skilltrain.files import archive
+from skilltrain.dataset import EPISODE
 
 # Screenplays mark scenes in two styles and plenty of them use both at once:
 # a numbered heading (`14) INT. KITCHEN - NIGHT`, and montages like
@@ -108,27 +111,29 @@ def main(argv: list[str] | None = None) -> None:
     source.add_argument("--pdf", type=Path)
     source.add_argument("--text", type=Path)
     parser.add_argument("--work", type=Path, default=None,
-                        help="output directory (default: alongside the source)")
+                        help="output directory (default: data/<source filename without extension>)")
     parser.add_argument("--episodes", type=int, default=20)
     args = parser.parse_args(argv)
     if args.episodes < 1:
         raise SystemExit("--episodes must be at least 1")
 
     src = args.pdf or args.text
-    work = (args.work or src.parent).resolve()
+    work = (args.work or Path("data") / src.stem).resolve()
     text = clean(extract_text(args.pdf) if args.pdf
                  else args.text.read_text(encoding="utf-8", errors="replace"))
 
     scenes = split_scenes(text)
     episodes = group(scenes, args.episodes)
 
-    out = work / "human"
+    out = work
     out.mkdir(parents=True, exist_ok=True)
-    # Clear the previous split first. Re-running with a smaller --episodes would
-    # otherwise leave the old high-numbered files in place, and the ground truth
-    # would silently become two incompatible splits mixed together.
-    for stale in out.glob("ep*.txt"):
-        stale.unlink()
+    # Only replace episode files; preserve source documents and unrelated files.
+    previous = [p for p in out.glob("ep*.txt") if EPISODE.fullmatch(p.stem)]
+    for path in previous:
+        archive(path)
+    if previous:
+        archive(out / "story.md")
+        archive(out / ".cache")
     for n, scene_group in enumerate(episodes, 1):
         body = "\n\n".join(scene_group)
         (out / f"ep{n:02d}.txt").write_text(f"EP {n}\n\n{body}\n", encoding="utf-8")
@@ -143,4 +148,3 @@ def main(argv: list[str] | None = None) -> None:
 
 if __name__ == "__main__":
     main()
-

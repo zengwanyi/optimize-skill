@@ -8,6 +8,7 @@ from importlib import import_module
 COMMANDS = {
     "prepare": ("s0_prepare_data", "Extract text and split it into episodes"),
     "diffuse": ("s1_diffuse", "Build story outlines from human scripts"),
+    "outline": ("s6_outline_compact", "生成压缩中文提纲与独立事实表（Flash，无thinking）"),
     "forward": ("s2_forward", "Reconstruct scripts using the skill library"),
     "loss": ("s3_loss", "Compare reconstructions with human scripts"),
     "backward": ("s4_backward", "Update the skill library from feedback"),
@@ -18,7 +19,7 @@ COMMANDS = {
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         prog="python -m skilltrain",
-        description="Skill Training: learn a skill library without updating model weights.",
+        description="optimize-skill: learn a skill library without updating model weights.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Commands:\n" + "\n".join(
             f"  {name:10} {description}" for name, (_, description) in COMMANDS.items()
@@ -37,4 +38,3 @@ def main(argv: list[str] | None = None) -> None:
 
 if __name__ == "__main__":
     main()
-

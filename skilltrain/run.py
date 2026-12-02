@@ -42,7 +42,7 @@ DEFAULT_GROUP_SIZE = 4
 # Changing any of these mid-run would make the pool's history meaningless, so a
 # resume that disagrees on them stops instead of silently continuing.
 PINNED = ("works", "episodes_per_step", "model", "no_backward", "init_pool",
-          "group_size")
+          "group_size", "backend", "api_model", "api_base_url", "thinking", "max_tokens", "language", "require_all_works")
 
 
 @dataclass(frozen=True)
@@ -115,6 +115,11 @@ def open_run(root: Path, config: dict) -> Run:
 
     if path.exists():
         previous = json.loads(path.read_text(encoding="utf-8"))
+        # Older runs only reconstructed English and did not record a language.
+        if "language" in config:
+            previous.setdefault("language", "en")
+        if "require_all_works" in config:
+            previous.setdefault("require_all_works", False)
         conflicts = [k for k in PINNED if previous.get(k) != config.get(k)]
         if conflicts:
             raise SystemExit(
@@ -152,4 +157,3 @@ def auto_run_id(config: dict) -> str:
     if config.get("init_pool"):
         name += "_seeded"
     return name + ("_frozen" if config.get("no_backward") else "")
-

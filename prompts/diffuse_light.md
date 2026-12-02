@@ -1,45 +1,14 @@
-Rewrite the screenplay below as a chapter of prose fiction.
+将下面的剧本改写为简体中文叙事章节。这是低强度破坏步骤：保留故事与一定质感，但删去部分写作细节，使其不能通过改排版还原为原剧本。
 
-This is a corruption step, run at a low setting. Keep the story recognisable and
-keep the texture, but remove enough that the chapter cannot be turned back into
-the original screenplay by transcription.
+章节编号：{{episode_number}}
+第一行固定为：`# Chapter {{episode_number}}: <简短中文标题>`。
+正文用几个连贯的中文段落，长度与原稿相称，不为凑字数补写情节。
 
-Chapter number: {{episode_number}}
+删除约一半对白，改为人物试图达到的目的；只在情节依赖具体措辞时保留原话，其余间接转述。删去过密的表情、停顿和细小动作。
+保留主要事件与先后次序、人物原名及关系、类型设定、反转、关键道具和集尾悬念。不得增加原稿没有的国家城市、人物身份、关键事实或结局。
+不写场次、镜头、转场、修订标记、全大写人物名和括号调度说明，不使用英文剧本格式标记。不要解释处理过程，不要提到原始材料是剧本。
+只输出本章，不使用代码块。
 
-## Output format
-
-First line: `# Chapter {{episode_number}}: <a short title, 3-6 words>`
-
-Then 800-2000 words of prose.
-
-Write everything in English, even if the screenplay below is in another language.
-
-## Remove
-
-- About half the dialogue. Turn it into what the character was trying to do. In
-  the half you keep, use the exact words only where the plot depends on them,
-  and report the rest indirectly.
-- The denser stage business -- you do not need every expression, pause and
-  gesture rendered in prose.
-
-## Keep
-
-- The main chain of events and the order the scenes happen in.
-- Character names, relationships, genre furniture, reversals, key props.
-
-## Never write
-
-- Screenplay vocabulary: `INT.`, `EXT.`, `V.O.`, `O.S.`, `CUT TO`, `FADE IN`,
-  `(CONT'D)`, `[VFX]`, scene numbers, revision marks.
-- ALL-CAPS character names. `SARAH` in the screenplay is `Sarah` here.
-- Parenthetical stage directions like `(coldly)`.
-- Any note about what you did, or any mention of the source being a screenplay.
-
-Output the chapter only.
-
----
-
-Screenplay, episode {{episode_number}}:
+第{{episode_number}}集原稿：
 
 {{screenplay}}
-

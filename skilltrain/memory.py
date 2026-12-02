@@ -38,31 +38,19 @@ import argparse
 import os
 import re
 import subprocess
+import shutil
 import sys
 from pathlib import Path
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from skilltrain.files import archive
+
 FOLDERS: tuple[tuple[str, str], ...] = (
-    (
-        "00_general_rules",
-        "What the medium is and how the audience consumes it -- the standards a "
-        "scene is judged against. The forward agent reads all of these every "
-        "time, so keep the folder small and keep it to principles. Anything that "
-        "answers 'how do I write X' belongs in 01_craft_elements even if it "
-        "applies everywhere.",
-    ),
-    (
-        "01_craft_elements",
-        "How to write a specific component: dialogue, action lines, hooks, cold "
-        "opens, props, scene transitions, pacing within a scene. Read on demand. "
-        "Craft that holds across genres lives here -- being broadly useful is not "
-        "a reason to promote it to 00_general_rules.",
-    ),
-    (
-        "02_genre_specifics",
-        "Rules that only hold inside one genre or story type: revenge arcs, "
-        "workplace romance, supernatural pacts, heist beats. Read only when the "
-        "current story matches. Do not generalize these into 00 or 01.",
-    ),
+    ("00_general_rules", "媒介与观众的基本标准。编剧每次全部读取，保持精简，只放原则；具体怎么写某种元素应放入技巧目录。"),
+    ("01_craft_elements", "跨题材的具体技巧：对白、动作、悬念、开场、道具、转场、场内节奏，按需读取。适用广不等于应该放入通用原则目录。"),
+    ("02_genre_specifics", "仅在特定类型内成立的规则，例如复仇、职场爱情、怪谈和劫案；仅在故事符合类型时读取，不泛化到其他目录。"),
 )
 FOLDER_NAMES: tuple[str, ...] = tuple(name for name, _ in FOLDERS)
 
@@ -117,7 +105,15 @@ def lint_entry(path: Path) -> list[str]:
     text = path.read_text(encoding="utf-8")
 
     if (count := len(text.splitlines())) > MAX_LINES:
-        problems.append(f"{count} lines, limit is {MAX_LINES}")
+        blank_lines = [str(i) for i, line in enumerate(text.splitlines(), 1)
+                       if not line.strip()]
+        problems.append(
+            f"{count} lines, limit is {MAX_LINES}; remove at least "
+            f"{count - MAX_LINES} newline-separated lines. Blank lines count too "
+            f"({len(blank_lines)} blank lines at positions: {', '.join(blank_lines) or 'none'}). "
+            "Remove blank lines first, or join wrapped prose into longer lines "
+            "without changing its meaning. Do not add new line breaks while fixing this."
+        )
     try:
         fields, body = parse_entry(text)
     except ValueError as e:
@@ -213,7 +209,7 @@ def headers(pool: Path) -> str:
         found = sorted((pool / folder).glob("*.md")) if (pool / folder).is_dir() else []
         lines = [f"### {folder}/", "", purpose, ""]
         if not found:
-            lines.append("_(empty)_")
+            lines.append("_（空）_")
         for path in found:
             try:
                 fields, _ = parse_entry(path.read_text(encoding="utf-8"))
@@ -269,21 +265,28 @@ def is_clean(pool: Path) -> bool:
 
 
 def reset(pool: Path, commit: str) -> None:
-    """Throw away everything since `commit`, including untracked files.
-
-    `git reset --hard` destroys uncommitted work, so this refuses to run unless
-    the pool really is its own repository. Without that check, a broken
-    `pool/.git` sends git searching up the tree, and the reset lands on
-    whatever repository the run directory happens to sit inside.
-    """
+    """Restore a commit into a fresh pool, preserving the old directory in full."""
     require_own_repo(pool)
-    git(pool, "reset", "--hard", commit, capture=True)
-    # Not scoped to the three folders: an optimizer that left a scratch file in
-    # the pool root would otherwise survive the reset and fail the linter on
-    # every retry, for something the retry did not do.
-    git(pool, "clean", "-fd", capture=True)
-    # `git clean` removes a folder that ends up empty; the layout requires all
-    # three to exist, so put them back.
+    if git(pool, "cat-file", "-e", f"{commit}^{{commit}}", capture=True).returncode:
+        raise RuntimeError("cannot restore an unknown memory commit")
+    saved = archive(pool)
+    if saved is None:
+        raise RuntimeError("memory pool disappeared before recovery")
+    # No reset --hard or git clean: the old working tree and history remain intact.
+    clone = subprocess.run(["git", "clone", "--quiet", "--no-hardlinks", "--no-checkout",
+                            str(saved), str(pool)], capture_output=True, text=True)
+    if clone.returncode:
+        raise RuntimeError(f"could not restore pool; original preserved at {saved}")
+    for command in (("read-tree", commit), ("checkout-index", "-a"),
+                    ("update-ref", "HEAD", commit)):
+        proc = git(pool, *command, capture=True)
+        if proc.returncode:
+            raise RuntimeError(f"could not restore pool; original preserved at {saved}")
+    # Keep the local identity and mandatory pre-commit hook across retries.
+    shutil.copy2(saved / ".git" / "config", pool / ".git" / "config")
+    hook = saved / ".git" / "hooks" / "pre-commit"
+    if hook.exists():
+        shutil.copy2(hook, pool / ".git" / "hooks" / "pre-commit")
     for name in FOLDER_NAMES:
         (pool / name).mkdir(exist_ok=True)
 
@@ -322,7 +325,7 @@ def init(pool: Path, lint_report: Path) -> None:
 
     if head(pool) is None:
         proc = git(pool, "commit", "--allow-empty", "--no-verify", "-m",
-                   "init memory pool", capture=True)
+                   "初始化空技能库", capture=True)
         if head(pool) is None:
             raise SystemExit(f"could not create the pool's first commit in {pool}:\n"
                              + (proc.stderr.strip() or proc.stdout.strip()))
@@ -342,4 +345,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

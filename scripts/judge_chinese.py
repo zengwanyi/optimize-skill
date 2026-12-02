@@ -11,8 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    if not os.environ.get('SKILLTRAIN_JUDGE_API_KEY'):
-        raise SystemExit('Set SKILLTRAIN_JUDGE_API_KEY first.')
     run = ROOT / 'runs/compare-zh-transfer-deepseek'
     extra = '''本次是中文灵异短剧，评价自然中文，不能偏爱翻译腔或以电影写法否定短剧旁白。
 特别核对大纲的金额、结算条件、守则条款、人物知情时点；日薪不等于日结。

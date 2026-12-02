@@ -1,109 +1,48 @@
-## What a memory entry is
+## 技能条目的结构
 
-The pool has exactly three folders:
+技能库只有以下三个目录：
 
 {{folder_guide}}
 
-Every entry is one markdown file inside one of them:
+每张技能卡是其中一个目录下的Markdown文件，结构如下：
 
 ```
 ---
-description: <when to read this entry, and when not to>
+description: 何时应读取本卡，何时不应读取（单行中文）
 ---
 
 {{body_heading}}
-<how to write it>
+如何写作的中文规则
 ```
 
-The two halves do different jobs, and mixing them wastes both:
+description只说明适用场景与边界，不放具体写作建议。正文说明可推广的操作方法，不重复适用条件。description是唯一元数据字段且只能占一行，禁止增加标题、计数等其他字段。
+正文只允许一个二级标题：`{{body_heading}}`。
+文件最多{{max_lines}}行，正文最多{{max_body_chars}}字符；description最多{{max_description_chars}}字符。超限时压缩，或按清晰的适用边界拆分；不能用超长行规避限制。
+文件名使用简短中文主题。描述、正文、例子和报告均用简体中文，工具参数和description字段名保持不变。不写研究日志、事后复盘或行话。
+禁止记录集号、人物地名和个案细节；不写“模型写了什么、人类写了什么”，应直接表达下次可复用的规则。
 
-- `description` is all the writer sees when deciding what to open. It must state
-  the boundary -- the situations this applies to, and the neighbouring ones it
-  does not. No craft advice here.
-- `{{body_heading}}` is what they read once they have decided. Explain how to
-  write the thing, in plain language, as advice that transfers to the next
-  story. Do not restate when it applies.
+## 按读取记录归因
 
-`description` is the only frontmatter field, and it has to sit on one line.
-Wrapping it onto a second line is rejected. The folder and filename are the
-entry's title and identity, so nothing else goes in the header.
+逐作品对照差异报告和读取记录，判断已读卡片是提供了有效指导、误导了当前写作，还是没有可观察效果。必须完成归因，但并非每项观察都要修改规则。
 
-A short example, for shape only:
+## 四种更新
+
+- 强化：规则有效时通常保持不变；仅在表达含糊时澄清，不粘贴差异报告。
+- 修正：适用范围过宽则收窄description；正文过于僵硬则补充例外；正确规则未被找到则改善路由；已读但未执行时只让规则更易应用，不增加无关机制。
+- 创建：确有现有卡片未覆盖的、可推广的问题，检查全部描述后再创建新的中文主题文件。
+- 合并：近似重复的卡片保留覆盖更好的一个，把有效规则整合成连贯文字，更新适用描述，再逐个删除明确路径的冗余卡片。
+
+不要为保险起见读遍全部卡片。只在证据提示缺失规则、路由失败或冗余时打开候选卡。没有清楚改善的修改不如不改，但连续多步完全无修改时也应重新审视归因。
+
+## 合法技能卡示例（只示范结构）
 
 ```
-01_craft_elements/dialogue-subtext.md
+01_craft_elements/对白潜台词.md
 
 ---
-description: Use when two characters argue, negotiate, confess or hide something. For scenes where they talk about one thing and mean another. Not for lines that exist to deliver facts, like an address or a diagnosis.
+description: 两个人争执、谈判、表白或隐瞒真实感受时读取；不适用于只传递地址等客观信息的台词。
 ---
 
 ## Rules
-Let characters route real feeling through small concrete complaints. Instead of
-"I care about you", have them pick a fight about a coat left on a chair, a cold
-coffee, a missed call. The pressure in the relationship sits under the line, not
-in it.
+让人物借具体小事传达真实感受，例如用一杯冷掉的咖啡或未接来电表达关系中的不满；不要把潜台词直接解释成情感总结。具体事物应来自当前故事，不机械复制例子。
 ```
-
-Hard limits, enforced by a linter on commit:
-
-- At most {{max_lines}} lines per file, and at most {{max_body_chars}}
-  characters of body. Both limits apply, so packing the body into a few very
-  long lines buys you nothing. When an entry outgrows the limit, do not keep
-  adding: compress it, or split it into two entries with clearly separated
-  descriptions.
-- `description` at most {{max_description_chars}} characters, on a single line.
-- Exactly one heading in the body: `{{body_heading}}`.
-- Plain language, written in English. Not a research log, not a post-mortem,
-  not jargon.
-- No episode numbers, no "the model wrote X, the human wrote Y". An entry is a
-  rule for next time, not a record of last time.
-
-## Attributing the difference
-
-For each work, hold its loss report next to its read trace and work out, entry
-by entry, what the entries that were open actually did:
-
-- **It helped.** The report says something was written well, and the entry the
-  writer opened is why.
-- **It misled.** The report says something was written badly, and the entry
-  pushed in that direction or was wrong for this situation.
-- **No visible effect.** It was read, and the report says nothing either way.
-
-This thinking is required. Acting on all of it is not, as the next section says.
-
-## The four edits
-
-**A -- reinforce.** An entry helped. Usually change nothing. If the rule is
-stated vaguely, sharpen it. Never paste in loss-report text.
-
-**B -- correct.** An entry misled, or should have applied and was never opened.
-- Scope too wide, so it fires in the wrong scenes: narrow the `description`.
-- Rule is right but stated too rigidly: loosen the body, add the exception.
-- Rule was read and simply not followed: do not invent machinery around it. At
-  most, make it easier to apply.
-
-**C -- create.** The report raises something no entry in the pool covers. Check
-the headers first. Then write a new file inside the
-pool, at `<folder>/<short-topic-slug>.md`, with a description that states when
-to read it.
-
-**D -- merge.** Two entries have drifted into near-duplicates. Pick the one with
-better coverage, fold the other's useful rules into it as one coherent passage
-rather than a concatenation, adjust its description to cover the union, and
-delete the other. Pools get redundant over a long run, and merging is how they
-stay routable.
-
-## How to work
-
-1. Read each work's loss report, read trace, and -- if the report is unclear
-   about what happened -- its trajectory.
-2. Attribute: for each entry the writer opened, decide what it did.
-3. Only when the loss suggests a missing rule, a routing failure, or redundancy,
-   go to the full header list and open a few candidates.
-
-Do not read every entry in the pool as a precaution. Not every step needs all
-four edits, and not every observation in a loss report deserves one -- a change
-that is not clearly an improvement is worse than no change. But steps where you
-change nothing at all should be rare. If several steps in a row give you nothing
-to do, suspect yourself before you conclude the pool is finished.
-

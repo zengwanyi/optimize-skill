@@ -1,6 +1,6 @@
-"""Turn the CLI's stream-json log into something a human can read.
+"""Turn normalized agent JSONL logs into something a human can read.
 
-`claude --output-format stream-json` writes one JSON object per line. We care
+The DeepSeek runner writes one compatible JSON object per line. We care
 about four kinds:
 
     system (subtype=init)  session metadata
@@ -62,15 +62,15 @@ def _result_text(content) -> str:
 
 def render_trajectory(log_path: Path) -> str:
     """Render one stream-json log as a markdown transcript."""
-    lines: list[str] = [f"# Trajectory: {log_path.name}", ""]
+    lines: list[str] = [f"# 执行轨迹： {log_path.name}", ""]
     tool_names: dict[str, str] = {}
     tail: dict | None = None
 
     for event in _iter_events(log_path):
         kind = event.get("type")
         if kind == "system" and event.get("subtype") == "init":
-            lines += [f"- model: `{event.get('model', '?')}`",
-                      f"- session: `{event.get('session_id', '?')}`", ""]
+            lines += [f"- 模型： `{event.get('model', '?')}`",
+                      f"- 会话： `{event.get('session_id', '?')}`", ""]
         elif kind == "result":
             tail = event
         elif kind in ("assistant", "user"):
@@ -80,9 +80,9 @@ def render_trajectory(log_path: Path) -> str:
     if tail:
         cost = tail.get("total_cost_usd")
         lines += ["---", "",
-                  f"- turns: {tail.get('num_turns', '?')}",
-                  f"- duration: {tail.get('duration_ms', 0) / 1000:.0f}s",
-                  f"- cost: {f'${cost:.4f}' if isinstance(cost, (int, float)) else 'n/a'}",
+                  f"- 轮数： {tail.get('num_turns', '?')}",
+                  f"- 耗时： {tail.get('duration_ms', 0) / 1000:.0f}s",
+                  f"- 费用： {f'${cost:.4f}' if isinstance(cost, (int, float)) else 'n/a'}",
                   ""]
     return "\n".join(lines)
 
@@ -91,21 +91,21 @@ def _render_block(block: dict, source: str, tool_names: dict[str, str]) -> list[
     kind = block.get("type")
     if kind == "thinking":
         text = block.get("thinking", "").strip()
-        return ["## thinking", "", "> " + text.replace("\n", "\n> "), ""] if text else []
+        return ["## 思考", "", "> " + text.replace("\n", "\n> "), ""] if text else []
     if kind == "text":
         text = block.get("text", "").strip()
-        label = "assistant" if source == "assistant" else "user"
+        label = "助手" if source == "assistant" else "工具反馈"
         return [f"## {label}", "", text, ""] if text else []
     if kind == "tool_use":
         name = block.get("name", "?")
         tool_names[block.get("id", "")] = name
         payload = json.dumps(block.get("input", {}), ensure_ascii=False, indent=2)
-        return [f"## tool call: {name}", "", "```json", _clip(payload), "```", ""]
+        return [f"## 工具调用： {name}", "", "```json", _clip(payload), "```", ""]
     if kind == "tool_result":
         name = tool_names.get(block.get("tool_use_id", ""), "?")
-        flag = " (error)" if block.get("is_error") else ""
+        flag = "（错误）" if block.get("is_error") else ""
         body = _result_text(block.get("content", ""))
-        return [f"## tool result: {name}{flag}", "", "```", _clip(body), "```", ""]
+        return [f"## 工具结果： {name}{flag}", "", "```", _clip(body), "```", ""]
     return []
 
 
@@ -150,4 +150,3 @@ def collect_read_trace(log_path: Path) -> list[str]:
                 for path in _paths_from_bash(str(args["command"])):
                     seen.setdefault(path, None)
     return list(seen)
-

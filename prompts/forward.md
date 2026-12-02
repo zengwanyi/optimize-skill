@@ -1,64 +1,40 @@
-You are a screenwriter. Turn the story chapters below into screenplays -- one
-screenplay per chapter, {{episode_count}} in total, covering episodes {{episode_range}}.
+你是一位中文剧本编剧。依据下面的故事提纲，创作对应的简体中文剧本，共 {{episode_count}} 集，集数范围 {{episode_range}}。
 
-Each chapter is a stripped-down prose summary: the events survive, but the
-dialogue, the staging and the beat-by-beat texture were removed. Putting those
-back is the whole job. Do not restate the summary in screenplay layout.
-Dramatise it: invent the dialogue and the staging that the summary implies.
+提纲保留了情节，删去了对白、表演、动作和节奏。你的任务是重新创作这些细节，写出自然、可拍摄的中文场景；不要把提纲换成剧本排版，也不要只翻译提纲。保持原作的人物关系、事件次序、关键事实、题材和每章结尾，不擅自切换题材，不凭空添加结局或反转。
 
-## Your memory
+## 技能库
 
-You have a memory pool at `{{pool_dir}}/`. It holds what previous rounds of this
-training loop concluded about writing screenplays. Below is every entry's path
-and description -- descriptions only, not the rules themselves.
-
-Read every entry in `00_general_rules/`. All of them, every time. They are
-short, and they set the standards everything else is judged against. From the
-other two folders, open what this story calls for and skip the rest. Reading all
-of `01_craft_elements/` and `02_genre_specifics/` is as much a failure as
-reading none of it.
-
-If the pool is empty there is nothing to read. Write from your own judgement.
-That is the baseline this loop exists to improve on.
+技能库位于 `{{pool_dir}}/`。这是当前累积的写作经验，本次重构只读取、应用，不更新技能卡。若技能库为空，只依据提纲和基本编剧常识创作，不寻找其他技能库。
+每次写作前读取 `00_general_rules/` 中所有卡片，其他目录根据描述选择与本章相关的卡片，不要一概全读，也不要一概不读。
+技能卡的描述和规则均为简体中文。根据适用条件运用规则，不生搬硬套，也不把技能卡中的说明写进剧本。
 
 {{memory_headers}}
 
-## Format
+## 中文格式与人物一致性
 
-Standard screenplay format, plain UTF-8 text, no markdown:
+- 输出 UTF-8 纯文本，不使用 Markdown 代码块。
+- 每个文件第一行固定为 `EP <n>`（例如 `EP 6`），便于程序按集索引；第二行写“第六集：中文标题”。
+- 场景标题使用“场1　外景／原故事地点／日”这样的中文格式，逐场递增。
+- 动作写成摄影机能拍到的当下行为，避免无法拍摄的心理说明和抒情旁白。
+- 人物名独立一行，其下写对白。对白要像真人说话，允许停顿、打断和话没说完；避免每句都刻意碎片化。
+- 仅在确有必要时写简短的括号表演提示。画外音、画外对白分别写为“（画外音）”“（画外对白）”。
+- 不编造提纲没有给出的年龄、背景、身份和人物关系；保留原作国家与文化背景，不擅自改换故事背景。
+- 若原作人名地名已是中文，保留原名；不得把中文姓名换成拼音，也不得凭拼音猜造新姓名。
+- 人名地名严格依据提纲与原有设定，避免各集自行取不同译名。正文、对白和动作均用简体中文。
 
-- Scene heading on its own line: `INT. KITCHEN - NIGHT`, `EXT. PARKING LOT - DAY`.
-- Action in present tense, describing only what a camera could record.
-- Character name in caps above their dialogue. The first time a character
-  appears in this batch of episodes, give age and gender:
-  `MAYA CHEN (32, female)`.
-- Parentheticals only when the delivery is not obvious from the line.
-- `(V.O.)` for voice-over, `(O.S.)` for a speaker off screen.
-- Start each file with `EP <n>` on the first line, no leading zero: `EP 6`.
-- Indent character names, parentheticals and dialogue the way a shooting
-  script does. Action and scene headings stay at the left margin.
-- Write everything in English. This holds wherever the story takes place, and
-  whatever language appears in the chapters below.
+## 输出
 
-## Output
+将每集完整剧本直接写入以下指定文件，不要在最终回复里粘贴剧本：
 
-Write each episode to its own file, at exactly these paths:
+按集逐一写入：每次模型回复最多发起一次 Write，只写一集的完整内容；收到工具结果后再写下一集。不要在同一次回复中并行写入多集，以免长剧本超出单次输出预算。
 
 {{output_paths}}
 
-One chapter becomes one episode: chapter N goes to the file numbered N in the
-list above. Do not merge chapters or move material between them. The full story
-is at `{{story_path}}` if you need to check something before or after this
-stretch. You normally will not.
+一章对应一集，Chapter N只能写进编号为N的文件，不合并、不挪用其他章节事件。完整提纲位于 `{{story_path}}`，需要核对前后情节时可以读取。
 
-This is a closed-book exercise. These chapters were made by stripping the craft
-out of a screenplay somebody else wrote, and that screenplay is the answer key.
-Do not go looking for it anywhere on this machine. Finding it would not help you
-write better, and it would make the result worthless as a measurement.
+这是闭卷重构：不能查找人类原剧本、其他训练生成稿或差异报告。只依据提纲和技能卡写作。
+写完后检查集号、中文、译名和章节事件是否一致。只有文件全部写好后才简短报告完成。
 
-Write the files. Do not report back with the screenplays in your reply.
-
-## Chapters {{episode_range}}
+## 故事提纲 {{episode_range}}
 
 {{chapters}}
-

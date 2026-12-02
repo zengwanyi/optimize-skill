@@ -1,4 +1,4 @@
-<h1 align="center">Skill Training</h1>
+<h1 align="center">optimize-skill</h1>
 
 <p align="center">让你的智能体成为任何领域的真正专家。</p>
 
@@ -113,36 +113,48 @@ Sonnet 学到的技能库也能改善 Kimi K2.6 和 Claude Opus 4.8。使用 Son
 
 ## 快速开始
 
-### 1. 准备环境
+### 1. 准备环境与模型 API
 
-需要 Python 3.10+、Git，以及已安装并完成认证的 [Claude Code](https://claude.com/claude-code) 命令行工具。框架**只使用 Python 标准库**，无需安装第三方 Python 包。在仓库根目录运行以下命令，不需要安装项目本身；这里用 [uv](https://docs.astral.sh/uv/) 创建本地环境。
+此本地版本支持**直接调用 DeepSeek / OpenAI API**，默认 DeepSeek，不再需要 Claude Code。论文结果仍是作者使用原模型得到的结果，不代表 DeepSeek 版本已复现相同指标。
+
+需要 Python 3.10+、Git 和 DeepSeek API Key。框架仅使用 Python 标准库，不需要安装第三方 Python 包或 GPU。请在当前修改后的仓库根目录运行；本机应使用 Conda 的 `python`，系统 `python3` 版本过旧。
+
+首次克隆后先复制配置示例，再填写本地密钥（`config/model_api.py` 不上传 Git）：
 
 ```bash
-git clone https://github.com/skilltraining-project/skill-training
-cd skill-training
-uv venv --python 3.12
-source .venv/bin/activate
+cp config/model_api.example.py config/model_api.py
+```
 
+编辑本地 `config/model_api.py`：
+
+```python
+DEEPSEEK_API_KEY = "你的 API Key"
+DEEPSEEK_BASE_URL = "https://api.deepseek.com"
+DEEPSEEK_MODEL = "deepseek-flash"
+```
+
+不用配置终端环境变量。所有阶段默认使用 `model="deepseek_flash"`；指定 `model="deepseek_v4_pro"` 即选择 Pro，命令行对应 `--model deepseek_v4_pro`。这两个名称直接映射到官方 API 型号。旧名称 `model="deepseek"` 仍可用，只有它读取 `DEEPSEEK_MODEL`。
+
+OpenAI 的 Key 在 [API Keys 页面](https://platform.openai.com/api-keys) 创建，填入同文件的 `GPT_6_1_SOL_API_KEY`。使用 `model="GPT_6.1_sol"` 或命令行 `--model GPT_6.1_sol` 切换接口，详细配置见[OpenAI 接口说明](docs/guide.zh-CN.md#openai-接口)。
+
+密钥不写入训练配置或日志。可在 [DeepSeek 平台](https://platform.deepseek.com/)创建密钥，接口格式见 [官方文档](https://api-docs.deepseek.com/)。离线测试无需填写真实密钥：
+
+```bash
 python -m unittest discover tests
 ```
 
-离线检查不调用模型。从 PDF 提取文字需要 `pdftotext`：macOS 可运行 `brew install poppler`，Ubuntu 可运行 `sudo apt install poppler-utils`。示例流程还使用 Bash、curl 和系统 `diff` 命令。支持 macOS 和 Linux。
+从 PDF 提取文字需要 `pdftotext`（Poppler）；已有分集 TXT 时可以跳过 PDF 提取。技能快照的差异比较使用 diff。离线测试不调用模型，测试目录保留以避免批量删除。
 
-### 2. 准备示例，先检查一份大纲
+### 2. 准备原稿并生成大纲
 
-```bash
-bash data/get_example.sh
-python -m skilltrain prepare --pdf data/example/source.pdf --episodes 20
-python -m skilltrain diffuse --work data/example --only 1 --force
-```
-
-示例剧本为 **Valkaama**，采用 CC BY-SA 3.0 许可，详见[数据来源与署名](data/README.md)。先检查切分后的剧集和打印出来的大纲。如需调整，修改 [`prompts/diffuse_heavy.md`](prompts/diffuse_heavy.md)，再生成完整输入：
+将文本分集到 `data/<文本名>/ep01.txt`，不再创建 `human/` 子目录。已有分集可以直接放入该目录；Word 原稿需先提取为 TXT。
 
 ```bash
-python -m skilltrain diffuse --work data/example --noise heavy --force
+python -m skilltrain prepare --text /path/to/example.txt --work data/example --episodes 20
+python -m skilltrain diffuse --work data/example --noise heavy
 ```
 
-`--only 1 --force` 会更新单章缓存并打印结果，但不会替换完整的 `story.md`。全量命令加上 `--force`，可以让修改后的提示词也应用到此前已缓存的章节。
+省略 `--work` 时，`prepare` 默认使用 `data/<源文件名（不含扩展名）>/`。
 
 ### 3. 开始训练，查看学到的技能
 
@@ -154,24 +166,27 @@ git -C runs/demo/memory log --oneline
 git -C runs/demo/memory show HEAD
 ```
 
-使用相同参数重跑训练命令即可续跑。新实验请换一个 `--run-id`。训练通过 Claude Code 调用模型，沿用它的认证与使用额度。智能体以 `--dangerously-skip-permissions` 运行；代码约定的工作目录并不是安全沙箱。
+使用相同参数重跑训练命令即可续跑。新实验请换一个 `--run-id`。所有模型环节按 `--model deepseek` 或 `--model GPT_6.1_sol` 选择接口；生成与更新阶段通过本地 Read、List、Write、Delete 和 Git 函数工具操作限定路径，不提供任意 Shell。旧分集、重试输出和快照会归档保留，不递归删除。
 
 多作品训练、单独运行各环节、冻结技能库的对照实验，以及配置说明，都在**[使用指南](docs/guide.zh-CN.md)**里。
 
 ## 仓库结构
 
 ```text
-skill-training/
+optimize-skill/
+├── config/model_api.py            模型接口、密钥和模型名称统一配置
 ├── skilltrain/              训练包与共用工具
 │   ├── __main__.py         统一命令入口
 │   ├── workflows/          按顺序编号的流程实现
 │   └── …                   智能体调用、数据、记忆与轨迹工具
 ├── prompts/                七份可编辑的任务与训练模板
 ├── tests/                  离线检查
-├── data/                   示例下载脚本与数据说明
+├── data/                   原稿与按文本名分组的分集、大纲
 ├── docs/                   使用指南与论文图片
 └── pyproject.toml          项目配置
 ```
+
+最终累计技能库位于 `runs/<run-id>/memory/`；训练重构稿位于 `runs/<run-id>/epoch_XX/step_XX/<作品名>/scripts/epNN.txt`。训练结束后如需使用最终技能库重新改写，可运行 `forward` 并通过 `--out` 指定输出目录；剧本保存为 `<out>/scripts/epNN.txt`。judge 作为独立脚本按需运行。
 
 每次训练的产物保存在 `runs/<run-id>/`：生成的剧本、文字反馈、智能体的文件读取记录，以及自带 Git 历史的技能库。每个技能更新小步都保留修改前后的技能库、文件差异和完成后的提交记录。
 
@@ -202,3 +217,4 @@ skill-training/
 
 [NeurIPS 2026] [Learning to Commit](https://github.com/LearningToCommit/LearningToCommit) 从历史代码提交中学习项目特有的编程技能，同样不更新模型权重。
 
+大纲标题格式统一为 `# Chapter 1: 中文标题`，技能卡正文标题统一为 `## Rules`；正文、description 值和评审理由继续使用中文。

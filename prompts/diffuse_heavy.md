@@ -1,53 +1,51 @@
-Rewrite the screenplay below as a plain prose summary of what happens.
+将下面的剧本改写为平实的叙述性摘要，概括发生了什么。
 
-This is a corruption step. The goal is not a good piece of writing -- it is to
-strip out everything a screenwriter contributes, so that whoever reads your
-summary later has to reinvent all of it. Take the craft away and leave the story.
+这是一个破坏步骤。目标不是写出优美的作品，而是剥离编剧赋予故事的所有写作技巧，
+让之后阅读摘要的人必须重新创造这些内容。去掉技巧，只留下故事。
 
-Chapter number: {{episode_number}}
+章节编号：{{episode_number}}
 
-## Output format
+## 输出格式
 
-First line: `# Chapter {{episode_number}}: <a short title, 3-6 words>`
+第一行：`# Chapter {{episode_number}}: <简短中文标题>`
 
-Then 500-1200 words of prose, in a handful of paragraphs. Not bullet points, not
-a scene list -- flowing paragraphs that merge several beats at a time.
+接着用简体中文概括本集情节，长度与原稿相称，通常300—800字，短集可更短；不为凑字数扩写。分成几个段落。
+不要使用项目符号，也不要列出场景清单；使用连贯的段落，每段合并多个叙事节拍。
 
-Write everything in English, even if the screenplay below is in another language.
+标题和正文必须用简体中文书写。
+原有人名地名保留原写法，中文姓名不得改成拼音；不得凭空增加或替换人物、城市、国家、身份、事件和时间。保持与原稿一致，不补全原稿没有给出的事实。
 
-## Remove
+## 删除的内容
 
-- Every line of dialogue. Say what a character wanted and how they went at it,
-  never what they said. No quoted speech, no memorable phrasings, no comebacks.
-- Every small physical action: the clenched fist, the forced smile, the held
-  glance. Say what the character felt or hid instead.
-- Scene boundaries. Do not produce a scene-by-scene walkthrough. Keep events in
-  the order they happen, but fold a corridor conversation, a public humiliation
-  and an exit into one paragraph when they form a single causal move.
-- Camera and staging: shot descriptions, cuts, angles, transitions.
-- Props and details that carry no plot weight.
+- 所有对白。只说明人物想达到什么目的，以及他们如何尝试达到目的，不要写他们具体说了什么。
+  不保留直接引语、令人印象深刻的措辞或反击台词。
+- 所有细微的肢体动作，例如握紧拳头、勉强微笑、持续凝视。
+  改为说明人物的感受，或他们试图掩藏的东西。
+- 场景边界。不要逐场复述剧本。保留事件发生的顺序，但当走廊中的交谈、公开受辱和离场
+  构成同一个因果推进过程时，将它们合并到同一段中。
+- 镜头与场面调度，包括镜头描述、剪切、拍摄角度和转场。
+- 对剧情没有实质作用的道具与细节。
 
-## Keep
+## 保留的内容
 
-- Character names, and who is what to whom.
-- The causal chain: what forces what, who learns what and when.
-- Identities, secrets, and the mechanism of any reversal.
-- Objects that function as evidence or leverage.
-- Whatever the chapter ends on. Leave the hook intact without commenting on it.
+- 人物姓名，以及人物之间的身份和关系。
+- 因果链：什么导致了什么，谁在什么时候得知了什么。
+- 身份、秘密，以及每次反转如何发生。
+- 作为证据或谈判筹码发挥作用的物品。
+- 本集结束时的情节落点。完整保留悬念钩子，不对此作出评论。
 
-## Never write
+## 绝对不要输出的内容
 
-- Screenplay vocabulary: `INT.`, `EXT.`, `V.O.`, `O.S.`, `CUT TO`, `FADE IN`,
-  `(CONT'D)`, `[VFX]`, scene numbers, revision marks.
-- ALL-CAPS character names. `SARAH` in the screenplay is `Sarah` here.
-- Parenthetical stage directions like `(coldly)`.
-- Any note about what you did, or any mention of the source being a screenplay.
+- 剧本格式标记：`INT.`、`EXT.`、`V.O.`、`O.S.`、`CUT TO`、`FADE IN`、
+  `(CONT'D)`、`[VFX]`，以及场次编号和修订标记。
+- 全大写的人物姓名。剧本中的 `SARAH` 在这里应写为 `Sarah`。
+- 括号中的表演或调度提示，例如 `(coldly)`。
+- 关于你做了哪些处理的说明，或任何提到原始材料是剧本的表述。
 
-Output the chapter only.
+只输出本章内容。
 
 ---
 
-Screenplay, episode {{episode_number}}:
+第{{episode_number}}集剧本：
 
 {{screenplay}}
-

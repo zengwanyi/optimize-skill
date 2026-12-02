@@ -35,11 +35,10 @@ Route the real feeling through a concrete complaint.
 
 class TempCase(unittest.TestCase):
     def setUp(self) -> None:
-        self._tmp = tempfile.TemporaryDirectory()
-        self.tmp = Path(self._tmp.name)
+        self.tmp = Path(tempfile.mkdtemp(prefix="skilltrain-test-"))
 
     def tearDown(self) -> None:
-        self._tmp.cleanup()
+        pass  # Preserve test artifacts; no recursive deletion.
 
     def pool(self) -> Path:
         pool = self.tmp / "memory"
@@ -122,7 +121,7 @@ class TestPoolGit(TempCase):
         memory.reset(pool, before)
         self.assertFalse((pool / "01_craft_elements" / "scratch.md").exists())
         self.assertTrue(memory.is_clean(pool))
-        # `git clean` deletes folders it empties; the layout still needs them.
+        # Recovery restores the required layout without deleting the archived pool.
         self.assertEqual(memory.lint_layout(pool), [])
 
     def test_headers_show_descriptions_not_bodies(self):
@@ -252,7 +251,7 @@ class TestClosedBook(TempCase):
 
     def test_the_prompt_tells_the_agent_not_to_hunt_for_the_original(self):
         prompt = self.rendered_prompt(self.copy)
-        self.assertIn("closed-book", prompt.lower())
+        self.assertIn("闭卷重构", prompt)
 
     def test_adopting_a_story_twice_is_fine(self):
         s5_train.adopt_story(self.run, self.work)
@@ -426,8 +425,8 @@ class TestTrajectory(TempCase):
 
     def test_transcript_includes_thinking_tools_and_summary(self):
         text = trajectory.render_trajectory(self.log())
-        for fragment in ("which rules apply", "tool call: Read",
-                         "tool result: Read", "turns: 2"):
+        for fragment in ("which rules apply", "工具调用： Read",
+                         "工具结果： Read", "轮数： 2"):
             self.assertIn(fragment, text)
 
     def test_missing_log_yields_an_empty_trace(self):
@@ -540,4 +539,3 @@ class TestMicroSteps(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

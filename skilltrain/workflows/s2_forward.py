@@ -18,16 +18,17 @@ it was actually present for.
 from __future__ import annotations
 
 import argparse
-import json
 from collections.abc import Sequence
 from pathlib import Path
 
-from skilltrain import dataset, memory, prompts, rural_prompts
+from skilltrain import dataset, memory, prompts
 from skilltrain.agent import run_agent
+from skilltrain.files import archive
 
 
-def run(*, work: dataset.Work, out_dir: Path, pool: Path, first: int, last: int,
-        model: str | None = None, timeout: int = 2400, retries: int = 2,
+def run(*, work: dataset.Work, out_dir: Path, pool: Path | None, first: int, last: int,
+        model: str = "deepseek_flash", timeout: int = 2400, retries: int = 2,
+        language: str = "zh",
         story_path: Path | None = None,
         off_limits: Sequence[Path] | None = None) -> bool:
     """Write episodes `first..last`. True when every file landed.
@@ -35,36 +36,30 @@ def run(*, work: dataset.Work, out_dir: Path, pool: Path, first: int, last: int,
     `story_path` overrides where the noised story is read from. The training
     loop points it at the run's own copy, so the only story path the agent ever
     sees is inside the run directory, nowhere near the human screenplay.
-    `off_limits` are directories the agent must not read from. Opening one fails
+    `off_limits` are files or directories the agent must not read from. Opening one fails
     the pass.
     """
+    if language not in ("en", "zh"):
+        raise ValueError("language must be en or zh")
     story_path = story_path or work.story_path
     scripts_dir = out_dir / "scripts"
     scripts_dir.mkdir(parents=True, exist_ok=True)
     wanted = [scripts_dir / f"ep{n:02d}.txt" for n in range(first, last + 1)]
-    # Clear anything a previous attempt left behind, so a file existing
+    # Archive anything a previous attempt left behind, so a file existing
     # afterwards is evidence that this attempt wrote it. Otherwise a stale
     # episode satisfies the retry check and the agent gets no second chance.
     for path in wanted:
-        path.unlink(missing_ok=True)
+        archive(path)
 
-    if rural_prompts.enabled():
-        from skilltrain.agent import AgentError
-
-        try:
-            return rural_prompts.forward(pool=pool, story_path=story_path,
-                                         out_dir=out_dir, wanted=wanted, first=first,
-                                         last=last, model=model, timeout=timeout, retries=retries)
-        except AgentError as error:
-            print(f"[forward] {work.name}: {error}", flush=True)
-            return False
-
+    prompt_name = "forward_zh" if language == "zh" else "forward"
+    if pool is None:
+        prompt_name += "_no_skill"
     prompt = prompts.render(
-        "forward",
+        prompt_name,
         episode_range=f"{first}-{last}",
         episode_count=last - first + 1,
         pool_dir=pool,
-        memory_headers=memory.headers(pool),
+        memory_headers=memory.headers(pool) if pool is not None else "",
         output_paths="\n".join(f"- {p}" for p in wanted),
         story_path=story_path,
         chapters=dataset.chapters_from(story_path, first, last),
@@ -72,23 +67,23 @@ def run(*, work: dataset.Work, out_dir: Path, pool: Path, first: int, last: int,
 
     print(f"[forward] {work.name} ep{first:02d}-{last:02d}", flush=True)
     rc = run_agent(role="forward", prompt=prompt, workdir=out_dir, out_dir=out_dir,
-              model=model, timeout=timeout, expect=wanted, retries=retries)
+              model=model, timeout=timeout, expect=wanted, retries=retries,
+              read_paths=[story_path] + ([pool] if pool is not None else []), write_paths=wanted,
+              off_limits=off_limits or ())
 
     written = [p for p in wanted if p.exists()]
     print(f"[forward] {len(written)}/{len(wanted)} episodes written", flush=True)
     if not check_closed_book(out_dir / "forward_reads.txt", off_limits or ()):
         return False
-    return rc == 0 and len(written) == len(wanted)
+    return rc == 0 and all(p.stat().st_size > 0 for p in written) and len(written) == len(wanted)
 
 
 def check_closed_book(reads_path: Path, off_limits: Sequence[Path]) -> bool:
     """Fail the pass if the writer opened anything it was told to stay out of.
 
-    The prompt asks the agent not to hunt for the human screenplay, and the run
-    directory is arranged so it is not lying around. Neither is a guarantee: the
-    agent runs with permissions skipped and can read the disk. This is the part
-    that would actually notice. A pass that saw the answer is not a measurement
-    of anything, so it fails loudly rather than quietly scoring well.
+    The API worker restricts file access to explicitly supplied paths. This
+    trace check independently rejects attempts to read the answer key. A pass
+    that saw the answer fails rather than silently scoring well.
     """
     if not reads_path.exists():
         return True
@@ -102,7 +97,7 @@ def check_closed_book(reads_path: Path, off_limits: Sequence[Path]) -> bool:
         if not line.strip():
             return False
         forms = {line, str(Path(line).resolve())}
-        return (any(f.startswith(b) for f in forms for b in banned)
+        return (any(Path(f) == Path(b) or Path(b) in Path(f).parents for f in forms for b in banned)
                 or any(marker in line for marker in ("loss_report", "loss_prompt", "/loss/")))
 
     caught = [line for line in reads_path.read_text(encoding="utf-8").splitlines()
@@ -122,18 +117,6 @@ def is_done(out_dir: Path, first: int, last: int) -> bool:
     optimizer could never attribute anything to this work. A half-finished pass
     is worth less than no pass at all.
     """
-    log = out_dir / 'forward.jsonl'
-    if log.exists():
-        finished = False
-        for line in log.read_text(encoding='utf-8').splitlines():
-            try:
-                event = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if event.get('type') == 'result':
-                finished = not event.get('is_error', False)
-        if not finished:
-            return False
     scripts = all((out_dir / "scripts" / f"ep{n:02d}.txt").exists()
                   for n in range(first, last + 1))
     return scripts and (out_dir / "forward_reads.txt").exists()
@@ -144,19 +127,23 @@ def main(argv: list[str] | None = None) -> None:
         prog="python -m skilltrain forward", description=__doc__.split("\n")[2])
     parser.add_argument("--work", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--pool", required=True, type=Path)
+    skills = parser.add_mutually_exclusive_group(required=True)
+    skills.add_argument("--pool", type=Path)
+    skills.add_argument("--no-skill", action="store_true", help="reconstruct without skill instructions or access")
     parser.add_argument("--first", type=int, required=True)
     parser.add_argument("--last", type=int, required=True)
-    parser.add_argument("--model", default=None)
+    parser.add_argument("--model", default="deepseek_flash",
+                        help="model selector: deepseek_flash (default), deepseek_v4_pro, GPT_6.1_sol")
+    parser.add_argument("--language", choices=("en", "zh"), default="zh",
+                        help="screenplay language; zh uses Chinese writing instructions")
     parser.add_argument("--timeout", type=int, default=2400)
     args = parser.parse_args(argv)
     work = dataset.load(args.work)
-    ok = run(work=work, out_dir=args.out.resolve(), pool=args.pool.resolve(),
+    ok = run(work=work, out_dir=args.out.resolve(), pool=args.pool.resolve() if args.pool else None,
              first=args.first, last=args.last, model=args.model,
-             timeout=args.timeout, off_limits=[work.human_dir])
+             timeout=args.timeout, language=args.language, off_limits=list(work.human_episodes().values()))
     raise SystemExit(0 if ok else 1)
 
 
 if __name__ == "__main__":
     main()
-

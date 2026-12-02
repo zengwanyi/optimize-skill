@@ -33,8 +33,9 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from skilltrain import memory, prompts, rural_prompts
+from skilltrain import memory, prompts
 from skilltrain.agent import AgentError, run_agent, run_text
+from skilltrain.files import archive
 
 REQUIRED_KEYS = ("work", "first", "last", "loss_report", "reads", "trajectory")
 
@@ -51,28 +52,14 @@ def load_batch(path: Path) -> list[dict]:
     return samples
 
 
-def reduce(*, samples: list[dict], out_path: Path, model: str | None = None,
+def reduce(*, samples: list[dict], out_path: Path, model: str = "deepseek_flash",
            timeout: int = 1800) -> Path:
     """Fold a group's loss reports into one commonality report."""
-    if rural_prompts.enabled():
-        sections = []
-        for sample in samples:
-            report = Path(sample["loss_report"]).read_text(encoding="utf-8")
-            prompt = rural_prompts.render("reduce_work", work=sample["work"],
-                                          first=sample["first"], last=sample["last"], report=report)
-            sections.append({"work": sample["work"], "report": rural_prompts.run_text(
-                prompt, model=model, timeout=timeout)})
-        result = sections[0]["report"] if len(sections) == 1 else rural_prompts.run_text(
-            rural_prompts.render("reduce_batch", works=sections), model=model, timeout=timeout)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(result + "\n", encoding="utf-8")
-        return out_path
-
     sections = []
     for sample in samples:
         text = Path(sample["loss_report"]).read_text(encoding="utf-8")
-        sections.append(f"## {sample['work']} (episodes "
-                        f"{sample['first']}-{sample['last']})\n\n{text.strip()}")
+        sections.append(f"## {sample['work']}（集数 "
+                        f"{sample['first']}-{sample['last']}）\n\n{text.strip()}")
     prompt = prompts.render("reduce", n=len(samples),
                             reports_section="\n\n".join(sections))
     names = ", ".join(s["work"] for s in samples)
@@ -92,17 +79,15 @@ def batch_section(samples: list[dict], summary: Path | None = None) -> str:
     blocks = []
     if summary is not None:
         blocks.append(
-            f"### Commonality report for this micro-step\n"
+            f"### 本微步归并报告\n"
             f"- `{summary}`\n\n"
-            "Start here. It folds the loss reports below into one summary and "
-            "names the works behind every pattern. Open an individual loss report "
-            "only when you need the original evidence.")
+            "先读此报告，其中标明每项规律来自哪些作品；需要原始证据时再打开单独差异报告。")
     for sample in samples:
         blocks.append(
-            f"### {sample['work']} (episodes {sample['first']}-{sample['last']})\n"
-            f"- loss report: `{sample['loss_report']}`\n"
-            f"- files the writer read: `{sample['reads']}`\n"
-            f"- full trajectory: `{sample['trajectory']}`"
+            f"### {sample['work']}（第{sample['first']}-{sample['last']}集）\n"
+            f"- 差异报告： `{sample['loss_report']}`\n"
+            f"- 编剧读取记录： `{sample['reads']}`\n"
+            f"- 完整轨迹： `{sample['trajectory']}`"
         )
     return "\n\n".join(blocks)
 
@@ -110,20 +95,19 @@ def batch_section(samples: list[dict], summary: Path | None = None) -> str:
 def lint_section(pool: Path, report_path: Path) -> str:
     """Tell the optimizer about entries that are already over the limits."""
     if memory.lint(pool, report_path) == 0:
-        return "## Existing lint problems\n\nNone -- the pool is within limits."
-    return ("## Existing lint problems\n\nThese are already in the pool. Fix any "
-            "entry you touch; you do not have to fix the rest.\n\n```\n"
+        return "## 现有格式问题\n\n无，技能库符合限制。"
+    return ("## 现有格式问题\n\n以下问题已存在于技能库。修复你修改的条目；"
+            "其余条目无需一并修复。\n\n```\n"
             + report_path.read_text(encoding="utf-8") + "```")
 
 
 def snapshot(pool: Path, dest: Path) -> None:
-    if dest.exists():
-        shutil.rmtree(dest)
+    archive(dest)
     shutil.copytree(pool, dest, ignore=shutil.ignore_patterns(".git"))
 
 
 def run(*, pool: Path, samples: list[dict], out_dir: Path, label: str,
-        summary: Path | None = None, model: str | None = None,
+        summary: Path | None = None, model: str = "deepseek_flash",
         timeout: int = 5400, retries: int = 2) -> bool:
     """Run one backward pass. True when every check passed."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -142,45 +126,37 @@ def run(*, pool: Path, samples: list[dict], out_dir: Path, label: str,
         memory.reset(pool, before)
     snapshot(pool, out_dir / "memory_before")
 
-    subject = f"train {label}"
+    subject = f"训练更新 {label}"
     body = "\n".join(f"{s['work']} ep{s['first']:02d}-{s['last']:02d}" for s in samples)
-    if rural_prompts.enabled():
-        try:
-            rc = rural_prompts.update(pool=pool, samples=samples, summary=summary,
-                                      out_dir=out_dir, subject=subject, body=body,
-                                      model=model, timeout=timeout, retries=retries)
-        except (AgentError, OSError) as error:
-            print(f"[backward] {label}: {error}", flush=True)
-            rc = 1
-        if rc:
-            memory.reset(pool, before)
-    else:
-        prompt = prompts.render(
-            "backward",
-            pool_dir=pool,
-            batch_section=batch_section(samples, summary),
-            memory_headers=memory.headers(pool),
-            lint_section=lint_section(pool, lint_report),
-            memory_policy=prompts.render(
-                "memory_policy",
-                folder_guide=memory.folder_guide(),
-                body_heading=memory.BODY_HEADING,
-                max_lines=memory.MAX_LINES,
-                max_body_chars=memory.MAX_BODY_CHARS,
-                max_description_chars=memory.MAX_DESCRIPTION_CHARS,
-            ),
-            folder_add_targets=" ".join(memory.FOLDER_NAMES),
-            commit_subject=subject,
-            commit_body=body,
-        )
+    prompt = prompts.render(
+        "backward",
+        pool_dir=pool,
+        batch_section=batch_section(samples, summary),
+        memory_headers=memory.headers(pool),
+        lint_section=lint_section(pool, lint_report),
+        memory_policy=prompts.render(
+            "memory_policy",
+            folder_guide=memory.folder_guide(),
+            body_heading=memory.BODY_HEADING,
+            max_lines=memory.MAX_LINES,
+            max_body_chars=memory.MAX_BODY_CHARS,
+            max_description_chars=memory.MAX_DESCRIPTION_CHARS,
+        ),
+        folder_add_targets=" ".join(memory.FOLDER_NAMES),
+        commit_subject=subject,
+        commit_body=body,
+    )
 
-        print(f"[backward] {label}: {len(samples)} works", flush=True)
-        # Work inside the pool. The prompt spells out `git -C <pool>`, but if the
-        # agent ever drops the `-C`, a bare git command should still land on the
-        # pool rather than on whatever repository the run directory sits inside.
-        rc = run_agent(role="backward", prompt=prompt, workdir=pool, out_dir=out_dir,
-                       model=model, timeout=timeout, retries=retries, retry_on_error=True,
-                       before_retry=lambda: memory.reset(pool, before))
+    print(f"[backward] {label}: {len(samples)} works", flush=True)
+    # The local Git tool is bound to this pool and always runs its lint hook.
+    rc = run_agent(role="backward", prompt=prompt, workdir=pool, out_dir=out_dir,
+                   model=model, timeout=timeout, retries=retries, retry_on_error=True,
+                   before_retry=lambda: memory.reset(pool, before),
+                   read_paths=[pool, *[Path(s[k]) for s in samples
+                                      for k in ("loss_report", "reads", "trajectory")],
+                               *([summary] if summary else [])],
+                   write_paths=[pool / name for name in memory.FOLDER_NAMES],
+                   git_pool=pool)
 
     ok = rc == 0
     if ok and memory.lint(pool, lint_report) != 0:
@@ -222,7 +198,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--label", default="manual")
     parser.add_argument("--summary", type=Path, default=None,
                         help="a commonality report from reduce, if there is one")
-    parser.add_argument("--model", default=None)
+    parser.add_argument("--model", default="deepseek_flash",
+                        help="model selector: deepseek_flash (default), deepseek_v4_pro, GPT_6.1_sol")
     parser.add_argument("--timeout", type=int, default=5400)
     args = parser.parse_args(argv)
     ok = run(pool=args.pool.resolve(), samples=load_batch(args.batch.resolve()),
@@ -235,4 +212,3 @@ def main(argv: list[str] | None = None) -> None:
 
 if __name__ == "__main__":
     main()
-

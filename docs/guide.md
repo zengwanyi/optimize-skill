@@ -1,193 +1,83 @@
 # Usage guide
 
-[Project overview](../README.md) · English · [简体中文](guide.zh-CN.md)
+Run commands from the project root. Model credentials and settings live in [`config/model_api.py`](../config/model_api.py).
 
-Start with the [quick start](../README.md#quick-start) to prepare the environment and run the example. This guide covers your own data, individual stages, run artifacts, and controlled comparisons.
-
-Run the commands below from the repository root. The unified entry point is `python -m skilltrain`; no package installation is needed. Run `python -m skilltrain --help` to list commands, or append `--help` to a command to see its options.
-
-**For existing users:** the numbered scripts have moved from the repository root into `skilltrain/workflows/`. Use the unified commands below in place of the old script paths. Stage options and the locations of `data/` and `runs/` remain the same.
-
-## Prepare your own material
-
-Use source material you have permission to process. Each work has a separate directory:
+## Prepare source episodes
 
 ```text
-data/my-work/
-├── human/
-│   ├── ep01.txt
-│   ├── ep02.txt
-│   └── ...
-└── story.md
+data/<text-name>/
+├── ep01.txt
+├── ep02.txt
+├── story.md
+└── .cache/heavy/ch01.md
 ```
 
-The `human/` files are the reference episodes. `story.md` is the corrupted input produced by `python -m skilltrain diffuse`. You can prepare episodes from a PDF or a text file:
+Place existing episode TXT files directly in the work directory, without a `human/` subdirectory. The first line of each episode is `EP n`. Extract Word documents to TXT first. Long TXT and PDF inputs can be split at scene boundaries:
 
 ```bash
-python -m skilltrain prepare --text /path/to/source.txt \
-  --work data/my-work --episodes 20
-python -m skilltrain diffuse --work data/my-work --only 1 --force
+python -m skilltrain prepare --text /path/to/example.txt --episodes 20
+python -m skilltrain diffuse --work data/example --noise heavy
 ```
 
-Inspect the split and one outline before processing the rest. The splitter is a convenience; check that its episode boundaries suit your source. After reviewing or editing `prompts/diffuse_heavy.md`, run:
+Without `--work`, preparation writes to `data/<source filename without extension>/`. Check the episode boundaries before training. Re-splitting archives old episode files, outlines and caches, preserving source documents and unrelated files. `diffuse --only 1` only writes the chapter cache; omit `--only` to assemble `story.md`. `--force` regenerates selected outlines.
+
+## Train
 
 ```bash
-python -m skilltrain diffuse --work data/my-work --noise heavy --force
+python -m skilltrain train --work data/example \
+  --run-id demo --steps 4 --episodes-per-step 5 --epochs 1
 ```
 
-`heavy` produces a sparse story outline; `light` keeps more prose detail. Noising caches chapter outputs. `--force` refreshes them, including after prompt edits. `--only` writes the selected chapter cache and prints its output, but does not replace the assembled `story.md`.
+Repeat `--work` for multiple works. Each step reconstructs episodes, produces loss feedback, reduces grouped feedback, and updates one shared skill library. `--workers` and `--group-size` default to 4. `--group-size 0` groups all works together. `--require-all-works` stops before updating if any work fails.
 
-## Train on several works
+The writer can access only the outline, skill library and its own outputs. Source episodes and loss reports are blocked. Loss feedback remains part of training. Independent judge scripts are available and do not run automatically during training.
 
-Prepare each work separately, then repeat `--work`:
+## Output locations
+
+Runs default to `runs/<run-id>/`; override the parent with `--runs-dir`.
+
+| Path within a run | Contents |
+| --- | --- |
+| `memory/` | Cumulative skill cards and independent Git history |
+| `input/<work>.md` | Frozen training outline |
+| `config.json` | Run settings |
+| `loss/epoch_XX/step_XX/` | Per-work loss reports, prompt records and grouped feedback |
+| `epoch_XX/step_XX/<work>/scripts/epNN.txt` | Reconstructed episodes |
+| `epoch_XX/step_XX/<work>/forward*` | Prompt, JSONL log, trajectory and read trace |
+| `epoch_XX/step_XX/backward/gNN/` | Update inputs, logs, before/after snapshots, patch, lint report and completion commit |
+
+Reconstruction scripts are generated before the corresponding skill update. They are not a complete rewrite using the final library. To generate that rewrite after training:
 
 ```bash
-python -m skilltrain train \
-  --work data/work-a --work data/work-b \
-  --run-id two-works --steps 4 --episodes-per-step 5 \
-  --epochs 3 --workers 4 --group-size 4
+python -m skilltrain forward --work data/example \
+  --pool runs/demo/memory --out output/example --first 1 --last 20
 ```
 
-For each step, the writer reconstructs the selected episodes using the current library. A comparison agent reads each reconstruction and its human reference. Works are grouped for feedback reduction, and each group's backward pass updates the shared library in sequence. A single-work group uses its loss report directly. Each completed backward micro-step produces a Git commit.
+The rewritten scripts are `output/example/scripts/epNN.txt`; prompts and logs live beside `scripts/`. The skill library remains at `runs/demo/memory/`. Use `--no-skill` instead of `--pool` to generate without skills. Neither command performs scoring.
 
-`--workers` controls concurrent work-level jobs; `--group-size` controls how many works contribute to each library update. Both default to four. `--group-size 0` places all works in one group. The `diffuse` command has a separate `--workers` option, defaulting to eight.
+## Skills, resuming and configuration
 
-Re-run the **same command** to resume an interrupted run. The orchestrator checks completed artifacts and skips those stages. Start a new `--run-id` when changing the experiment, its prompts, or its input. A run stores a copy of its corrupted input and rejects a changed input on resume.
+Skill cards live in `00_general_rules/`, `01_craft_elements/`, and `02_genre_specifics/`. Each Markdown card starts with YAML `description`, followed by `## Rules`. Defaults limit cards to 50 lines, 4800 body characters and 800 description characters. Completion requires linting and a Git commit.
 
-## The skill library
+Re-run the same training command to resume. Changed pinned settings require a different run ID. `--init-pool` copies a seed library; `--no-backward` freezes it. Model selectors include `deepseek_flash`, `deepseek_v4_pro`, and `GPT_6.1_sol`; choose one with `--model`. Training uses the training profile from the API configuration.
 
-The trainable artifact is a folder of Markdown cards, with its own Git history:
+Supported commands are `prepare`, `diffuse`, `forward`, `loss`, `backward`, and `train`. Use `python -m skilltrain <command> --help` for individual options. Templates live in `prompts/`.
 
-```text
-memory/
-├── 00_general_rules/     General writing rules
-├── 01_craft_elements/    Dialogue, hooks, action, and other techniques
-└── 02_genre_specifics/   Rules with a genre-specific scope
-```
-
-Each card has a YAML `description` field followed by a `## Rules` section. The description states **when the rule applies**; the body explains **what to do**. The writer is instructed to read general rules and select relevant craft and genre cards. Its file-read trace records the rules it actually opened, providing evidence for backward credit assignment.
-
-The update agent can reinforce useful rules, correct misleading ones, create missing rules, and merge duplicates. A format checker enforces card structure and size limits, including 50 lines, 4,800 body characters, and 800 description characters by default. It also rejects specified episode-specific or model-versus-human comparison patterns. See [`skilltrain/memory.py`](../skilltrain/memory.py) for the exact checks.
-
-The checker is installed as a pre-commit hook inside the library. A backward step is marked complete only after validation passes, a commit exists, and the working tree is clean.
+## Offline checks and archives
 
 ```bash
-git -C runs/demo/memory log --oneline
-git -C runs/demo/memory show HEAD
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
-## Inspect a run
+Tests mock model calls and retain fixtures in the system temporary directory. Normal Python execution may create `__pycache__`. Reruns archive replaced artifacts as `.name.archive-<identifier>` rather than automatically deleting them.
 
-```text
-runs/demo/
-├── config.json
-├── memory/                         Skill cards and their Git history
-├── input/example.md                The input used by this run
-├── loss/epoch_00/step_00/
-│   ├── example.md                  Comparison with the human reference
-│   └── summary_g01.md              Reduced feedback for a multi-work group
-└── epoch_00/step_00/
-    ├── example/
-    │   ├── scripts/ep01.txt ...    Reconstructed episodes
-    │   ├── forward_prompt.md
-    │   ├── forward.jsonl
-    │   ├── forward_trajectory.md
-    │   └── forward_reads.txt
-    └── backward/g01/
-        ├── batch.json
-        ├── backward_prompt.md
-        ├── backward.jsonl
-        ├── backward_trajectory.md
-        ├── memory_before/
-        ├── memory_after/
-        ├── memory.patch
-        ├── lint_report.txt
-        └── commit.txt
-```
+## Optional judges
 
-Loss reports contain the human reference and live outside the writer's step directory. After a forward pass, the recorded read trace is checked for reads from the human-reference and loss directories; a detected read makes the pass fail. This trace check is not an operating-system sandbox.
-
-To investigate a bad rule, follow its `memory.patch` back to the corresponding loss report, backward trajectory, and writer read trace. `commit.txt` is the completion marker used when resuming updates.
-
-## Run individual stages
-
-These commands use the library created by the quick-start run. They write to a separate `runs/manual/` directory and, unlike the orchestrator, rerun the selected stage each time:
+`judge_example.py`, `judge_chinese.py`, and `judge_rural_first10.py` retain the upstream names and blind-scoring logic from [zengwanyi/optimize-skill](https://github.com/zengwanyi/optimize-skill). They use `JUDGE_MODEL` in `config/model_api.py` and the corresponding local provider configuration.
 
 ```bash
-mkdir -p runs/manual
-python -m skilltrain forward --work data/example --pool runs/demo/memory \
-  --out runs/manual/forward --first 1 --last 5
-python -m skilltrain loss --work data/example --scripts runs/manual/forward/scripts \
-  --out runs/manual/loss.md --first 1 --last 5
+python scripts/judge_example.py --before output/empty/scripts --after output/trained/scripts \
+  --outline data/example/story.md --run runs/judge-example --first 1 --last 20
 ```
 
-For an update, create `runs/manual/batch.json` with the following content, replacing `/absolute/path/to/skill-training` with your checkout path:
-
-```json
-[
-  {
-    "work": "example",
-    "first": 1,
-    "last": 5,
-    "loss_report": "/absolute/path/to/skill-training/runs/manual/loss.md",
-    "reads": "/absolute/path/to/skill-training/runs/manual/forward/forward_reads.txt",
-    "trajectory": "/absolute/path/to/skill-training/runs/manual/forward/forward_trajectory.md"
-  }
-]
-```
-
-Then run the update. This **modifies the demo library**:
-
-```bash
-python -m skilltrain backward --pool runs/demo/memory \
-  --batch runs/manual/batch.json --out runs/manual/backward
-```
-
-For a batch with several works, add one entry per work. The standalone backward command uses the batch's loss reports directly; you can provide an existing reduced report with `--summary /path/to/summary.md`. In ordinary training, `python -m skilltrain train` prepares the batch and automatically reduces feedback for multi-work groups.
-
-## Compare updating and frozen libraries
-
-To isolate continued library updating, give both runs the **same initial library**, inputs, model, and prompts, and use separate run IDs. Here `runs/seed/memory` is an existing library that neither run modifies:
-
-```bash
-python -m skilltrain train --work data/example --run-id updating \
-  --steps 4 --episodes-per-step 5 --init-pool runs/seed/memory
-
-python -m skilltrain train --work data/example --run-id frozen \
-  --steps 4 --episodes-per-step 5 --init-pool runs/seed/memory --no-backward
-```
-
-The first run copies the seed and updates its own copy; the second keeps its copy fixed. Omitting `--init-pool` from both runs compares learning from an empty library against a library that stays empty. Comparing an empty-start adaptive run with a final-library frozen run answers a different question because their starting points differ.
-
-For claims about generalization, evaluate on held-out material. Loss reports on the training examples alone do not establish held-out improvement. This example workflow does not include the paper's proprietary benchmark corpus.
-
-## Prompts and adaptation
-
-| Template | Purpose |
-| :--- | :--- |
-| [`diffuse_heavy.md`](../prompts/diffuse_heavy.md) | Remove screenplay craft and retain a sparse outline. |
-| [`diffuse_light.md`](../prompts/diffuse_light.md) | Produce a less destructive prose transformation. |
-| [`forward.md`](../prompts/forward.md) | Reconstruct episodes with the skill library. |
-| [`loss.md`](../prompts/loss.md) | Compare generated and human episodes. |
-| [`reduce.md`](../prompts/reduce.md) | Consolidate evidence across works. |
-| [`backward.md`](../prompts/backward.md) | Turn feedback into library edits. |
-| [`memory_policy.md`](../prompts/memory_policy.md) | Define card structure and update operations. |
-
-The released implementation is tailored to screenplays. Moving to another domain may also require changes to data parsing and output validation, including the expected `epNN.txt` files. Other domains are not evaluated in this release.
-
-## Configuration and cost
-
-Run a command such as `python -m skilltrain train --help` for its full options. `--model` is passed through to Claude Code; if omitted, the CLI determines the model. Authentication also comes from that CLI installation and its environment.
-
-| Environment variable | Default | Meaning |
-| :--- | :--- | :--- |
-| `SKILLTRAIN_SETTING_SOURCES` | Empty | CLI settings layers to load; empty disables those layers. |
-| `SKILLTRAIN_API_TIMEOUT_MS` | `600000` | Timeout for an individual API request, in milliseconds. |
-| `SKILLTRAIN_MAX_LINES` | `50` | Maximum lines per skill card. |
-| `SKILLTRAIN_MAX_BODY_CHARS` | `4800` | Maximum card-body characters. |
-| `SKILLTRAIN_MAX_DESCRIPTION_CHARS` | `800` | Maximum description characters. |
-
-An empty settings-source list is not a guarantee that every personal instruction source is excluded. The runner also disables Claude Code auto-memory for its child processes. Check the recorded prompts and trajectories when diagnosing unexpected behavior.
-
-Training time and cost depend on the model, work count, episode length, retries, and agent tool turns. A CLI invocation can contain many model requests, so invocation counts are not token or billing estimates. Agents run with `--dangerously-skip-permissions`, as noted in the quick start.
-
+`--prepare-only` freezes inputs without calling a model. The other two judges retain their upstream historical experiment layouts. Judging is opt-in and never starts automatically after training. Outline headers use `# Chapter N:`, and skill bodies use `## Rules`; Chinese prose is supported.

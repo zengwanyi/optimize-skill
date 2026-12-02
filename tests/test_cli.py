@@ -2,13 +2,21 @@
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+@contextmanager
+def preserved_directory():
+    """Retain fixtures instead of recursively deleting them."""
+    yield tempfile.mkdtemp(prefix="skilltrain-cli-test-")
 
 
 class TestCLI(unittest.TestCase):
@@ -38,15 +46,33 @@ class TestCLI(unittest.TestCase):
                 self.assertIn(option, result.stdout)
 
     def test_invalid_command_and_stage_arguments_fail(self):
-        for args in [("unknown",), ("train",), ("prepare", "--unknown")]:
+        for args in [("unknown",), ("train",), ("prepare", "--unknown"),
+                     ("evaluate",), ("evaluate-paper",), ("evaluate-six",)]:
             with self.subTest(args=args):
                 result = self.command(*args)
                 self.assertEqual(result.returncode, 2)
                 self.assertIn("error:", result.stderr)
                 self.assertNotIn("Traceback", result.stderr)
 
+    def test_prepare_defaults_to_data_and_source_name(self):
+        with preserved_directory() as directory:
+            folder = Path(directory)
+            source = folder / "示例作品.txt"
+            source.write_text("\n\n".join(
+                f"INT. ROOM {n} - DAY\nA visitor enters." for n in range(1, 9)))
+            result = subprocess.run(
+                [sys.executable, "-m", "skilltrain", "prepare", "--text", str(source), "--episodes", "2"],
+                cwd=folder, env={**os.environ, "PYTHONPATH": str(ROOT), "PYTHONDONTWRITEBYTECODE": "1"},
+                capture_output=True, text=True, timeout=15, check=False)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            work = folder / "data" / "示例作品"
+            self.assertTrue((work / "ep01.txt").is_file())
+            self.assertTrue((work / "ep02.txt").is_file())
+            self.assertFalse((work / "human").exists())
+            self.assertTrue(source.is_file())
+
     def test_prepare_writes_episodes_through_public_command(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with preserved_directory() as directory:
             source = Path(directory) / "source.txt"
             work = Path(directory) / "example"
             source.write_text("\n\n".join(
@@ -57,8 +83,7 @@ class TestCLI(unittest.TestCase):
                 "prepare", "--text", str(source), "--work", str(work), "--episodes", "2",
             )
             self.assertEqual(result.returncode, 0, result.stderr)
-            episodes = sorted((work / "human").glob("*.txt"))
+            episodes = sorted(work.glob("*.txt"))
             self.assertEqual([p.name for p in episodes], ["ep01.txt", "ep02.txt"])
             self.assertTrue(episodes[0].read_text().startswith("EP 1\n"))
             self.assertIn("ROOM 8", episodes[1].read_text())
-

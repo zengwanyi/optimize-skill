@@ -1,63 +1,25 @@
-Two screenplays were written from the same story. One is by a professional
-screenwriter, the other by a model. Report where they differ as craft.
+你将看到同一故事的人类原剧本和模型重构剧本。分析两者的写作技巧差异，为下一轮技能更新提供具体、可归因的反馈。
 
-Work: {{work}}, episodes {{episode_range}}.
+作品：{{work}}；集数：{{episode_range}}。
+重点比较相同素材如何被不同地呈现。情节改编本身不作为写作优劣的直接依据；若遗漏或篡改关键事实造成错误，应单独说明，不把它伪装成风格差异。
 
-Both cover the same events, so plot differences are not interesting and you
-should ignore them. What matters is everything the two writers did differently
-with the same material.
+可从以下方面入手，但不必机械填满清单：
+- 对白是否像具体人物在说话：整句或碎句、打断、话没说完、各说各话。
+- 台词承载的信息、潜台词与情绪，是否用更少字表达更多有效内容。
+- 动作是否具体、明确、可拍摄，还是抽象心理与形容词堆砌。
+- 节奏：场景变化、信息释放、场景结束位置、爆点后是否多余收尾。
+- 道具和环境细节如何参与情节，以及细节的数量与作用。
+- 其他实际出现的差异。
 
-## What to look at
+先说明双方实际怎么写，再判断在当前情境中哪个更有效及原因。不要预设人类一定更好；模型写得更多或更少都要如实报告。
+忽略页边距、缩进、分页和标题大小写等排版差异，比较文本呈现的写作效果。
+每条发现都引用双方具体原文，说明采用了什么方法、造成什么效果，以及属于缺失的技巧、节奏判断还是不良习惯。避免“需要润色”等空泛结论。
+用简体中文输出Markdown报告，标题和分析均为中文。只写报告，不写寒暄。原文中的必要技术标记可在引用中保留。
 
-For each of these, first describe what each screenplay actually does -- who
-writes longer, who writes denser, who cuts sooner. Only then say which of them
-works better here, and why:
-
-- **Dialogue as speech.** Complete sentences or fragments? Interruptions,
-  trailing off, people talking past each other?
-- **What a line carries.** Information, subtext, feeling. Which writer packs
-  more into fewer words?
-- **Action lines.** Concrete and specific, or abstract and adjectival?
-- **Pacing.** How often the scene heading changes, how fast information is
-  released, how a scene is left.
-- **Physical detail.** How props and environment are used, and how much of it
-  there is.
-- **Anything else that shows up.** The five above are a starting point, not a
-  checklist to fill in.
-
-Ignore layout. Margins, indentation, how scene headings are capitalised, where
-the page breaks: none of that is craft, and reporting it would crowd out the
-things that are. Compare what was written, not how it was typeset.
-
-Do not assume you know which direction the gap runs. Report it as you find it:
-where the model writes more than the human, say so; where it writes less, say
-so. Both directions matter equally.
-
-For each difference you find, get concrete:
-
-- Quote the specific lines from both screenplays.
-- Say what the human writer was doing that the model was not, or vice versa.
-- Say what kind of gap it is: a convention the model does not know, a pacing
-  instinct it lacks, or a habit it has that professionals do not.
-
-## Output
-
-A markdown report in English, sections as you see fit. Another agent reads this
-to decide what to change in a pool of writing rules, so vague observations are
-wasted. The more specific you are, the more precisely it can attribute the
-difference.
-
-Write the report only. Nothing else.
-
----
-
-## Human screenplay (the reference)
+## 人类原稿（参照）
 
 {{human_scripts}}
 
----
-
-## Model screenplay (under review)
+## 模型重构稿（待分析）
 
 {{model_scripts}}
-

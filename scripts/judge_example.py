@@ -1,50 +1,35 @@
-"""Blind judging using an independent OpenAI-compatible Chat Completions API."""
+"""保留上游盲评、顺序互换和证据校验，使用本项目统一模型配置。"""
 from pathlib import Path
+import argparse
+import hashlib
 import json
+import random
 import os
 import re
 import sys
-import http.client
-import time
-import urllib.request
-import urllib.error
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from skilltrain.dataset import chapters_from
+from skilltrain import agent
+from config.model_api import JUDGE_MODEL, get_model_api
+
+
+def judge_api(model=None):
+    """复用本项目模型配置，允许选择模型别名或已配置的实际型号。"""
+    configured = get_model_api(JUDGE_MODEL)
+    if model is None or model == configured.api_model:
+        return JUDGE_MODEL, configured
+    return model, get_model_api(model)
 
 
 def request_judge(prompt, model, response_path):
-    base = os.environ.get('SKILLTRAIN_JUDGE_BASE_URL', 'https://llmtoken.io/v1').rstrip('/')
-    payload = {'model': model, 'messages': [{'role': 'user', 'content': prompt}]}
-    request = urllib.request.Request(base + '/chat/completions',
-        data=json.dumps(payload).encode(),
-        headers={'Content-Type': 'application/json',
-                 'Authorization': 'Bearer ' + os.environ['SKILLTRAIN_JUDGE_API_KEY']})
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(request, timeout=600) as response:
-                data = json.load(response)
-            break
-        except urllib.error.HTTPError as error:
-            if error.code not in (408, 429, 500, 502, 503, 504):
-                raise SystemExit(f'Judge API HTTP {error.code}; verify endpoint, model access and key.') from None
-            failure = f'HTTP {error.code}'
-        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError):
-            failure = 'connection interrupted or timed out'
-        if attempt == 2:
-            raise SystemExit(f'Judge API unavailable after 3 attempts ({failure}). Rerun to resume.')
-        delay = 5 * (attempt + 1)
-        print(f'Judge API {failure}; retrying in {delay}s ({attempt + 2}/3)', flush=True)
-        time.sleep(delay)
-    response_path.write_text(json.dumps(data, ensure_ascii=False, indent=2))
-    choice = data['choices'][0]
-    if choice.get('finish_reason') == 'length':
-        raise SystemExit('Judge response truncated; inspect saved API response.')
-    content = choice['message'].get('content')
-    if not isinstance(content, str) or not content.strip():
-        raise SystemExit('Judge returned no text; inspect saved API response.')
-    return content
+    selector, api = judge_api(model)
+    answer = agent.run_text(prompt, model=selector, timeout=1800, retries=2, min_chars=1)
+    response_path.parent.mkdir(parents=True, exist_ok=True)
+    response_path.write_text(json.dumps({"model": api.api_model, "content": answer},
+                                       ensure_ascii=False, indent=2), encoding="utf-8")
+    return answer
 
 
 def quote_matches(quote, text):
@@ -97,22 +82,74 @@ def parse_judgment(text):
             return json.loads(repaired[:error.pos] + ']' + repaired[error.pos:])
 
 
+def prepare_inputs(run, before, after, outline, first, last):
+    """把本项目两组 scripts/ 转成上游 judge 的冻结匿名输入格式。"""
+    sources = {f"{arm}/ep{n:02d}.txt": (folder / f"ep{n:02d}.txt").read_bytes()
+               for arm, folder in (("empty", before), ("trained", after))
+               for n in range(first, last + 1)}
+    sources["input/story.md"] = outline.read_bytes()
+    hashes = {name: hashlib.sha256(body).hexdigest() for name, body in sources.items()}
+    run.mkdir(parents=True, exist_ok=True)
+    manifest = run / "judge-inputs.json"
+    if manifest.exists():
+        plan = json.loads(manifest.read_text())
+        if plan["hashes"] != hashes:
+            raise ValueError("评审输入已变化，请使用新的 --run 目录")
+    else:
+        if any(run.iterdir()):
+            raise ValueError("新评审需要空的 --run 目录，已有评审可省略 --before/--after/--outline 续跑")
+        key = {}
+        for n in range(first, last + 1):
+            arms = ["empty", "trained"]
+            random.SystemRandom().shuffle(arms)
+            key[f"ep{n:02d}"] = {label: {"arm": arm} for label, arm in zip(("A", "B"), arms)}
+        plan = {"hashes": hashes, "key": key}
+        manifest.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    snapshots = {"input/story.md": sources["input/story.md"]}
+    for episode, labels in plan["key"].items():
+        for label, item in labels.items():
+            snapshots[f"blind-review/{episode}/{label}.txt"] = sources[f"{item['arm']}/{episode}.txt"]
+    for name, body in snapshots.items():
+        target = run / name
+        if target.exists() and target.read_bytes() != body:
+            raise ValueError("冻结的评审文件已变化：" + name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(body)
+    (run / "blind-review-key.json").write_text(json.dumps(plan["key"], ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def main():
-    if not os.environ.get('SKILLTRAIN_JUDGE_API_KEY'):
-        raise SystemExit('Set SKILLTRAIN_JUDGE_API_KEY in this terminal first.')
-    run = Path(os.environ.get('SKILLTRAIN_JUDGE_RUN', str(ROOT / 'runs/compare-example-deepseek'))).resolve()
-    model = os.environ.get('SKILLTRAIN_JUDGE_MODEL', 'gpt-6.2-sol')
-    base = os.environ.get('SKILLTRAIN_JUDGE_BASE_URL', 'https://llmtoken.io/v1').rstrip('/')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run', type=Path, default=Path(os.environ.get('SKILLTRAIN_JUDGE_RUN', str(ROOT / 'runs/compare-example-deepseek'))))
+    parser.add_argument('--before', type=Path, help='无技能改写稿所在的 scripts/ 目录')
+    parser.add_argument('--after', type=Path, help='有技能改写稿所在的 scripts/ 目录')
+    parser.add_argument('--outline', type=Path, help='统一使用 # Chapter N: 标题的大纲')
+    parser.add_argument('--first', type=int, default=1)
+    parser.add_argument('--last', type=int, default=5)
+    parser.add_argument('--prepare-only', action='store_true')
+    args = parser.parse_args()
+    if args.first < 1 or args.last < args.first:
+        parser.error('集数范围无效')
+    provided = [args.before, args.after, args.outline]
+    if any(provided) and not all(provided):
+        parser.error('--before、--after、--outline 必须一起提供')
+    run = args.run.resolve()
+    if all(provided):
+        prepare_inputs(run, args.before, args.after, args.outline, args.first, args.last)
+    if args.prepare_only:
+        return
+    model = judge_api()[1].api_model
+    base = judge_api()[1].base_url
     out = run / ('llm-judge-' + re.sub(r'[^\w.-]', '_', model) + '-context-v2')
     out.mkdir(exist_ok=True)
     extra = os.environ.get('SKILLTRAIN_JUDGE_EXTRA', '')
-    config = {'model': model, 'base_url': base, 'protocol': 'chat/completions', 'context': 'chapters 1-5', 'version': 2, 'extra': extra}
+    config = {'model': model, 'base_url': base, 'protocol': judge_api()[1].provider, 'context': f'chapters {args.first}-{args.last}', 'version': 2, 'extra': extra}
     config_path = out / 'config.json'
     if config_path.exists() and json.loads(config_path.read_text()) != config:
         raise SystemExit('Judge settings changed; use a different output directory.')
     config_path.write_text(json.dumps(config, indent=2))
     records = []
-    for n in range(1, 6):
+    for n in range(args.first, args.last + 1):
         pair = run / 'blind-review' / f'ep{n:02d}'
         for reverse in (False, True):
             order = ['B', 'A'] if reverse else ['A', 'B']
@@ -131,7 +168,7 @@ def main():
 {"scores":{"A":{"voice":3,"dialogue":3,"pacing":3,"fidelity":3,"overall":3,"medium":null},"B":{"voice":3,"dialogue":3,"pacing":3,"fidelity":3,"overall":3,"medium":null}},"evidence":{"A":[{"quote":"原文","reason":"中文解释"}],"B":[{"quote":"原文","reason":"中文解释"}]},"winner":"A或B或tie","reason":"中文解释"}
 '''
                 prompt += '\n' + extra
-                prompt += '\n跨集背景（第1至5集；只评分指定集，不要求该集重述其他集事实）：\n' + chapters_from(run / 'input/story.md', 1, 5)
+                prompt += '\n跨集背景（只评分指定集，不要求该集重述其他集事实）：\n' + chapters_from(run / 'input/story.md', args.first, args.last)
                 prompt += f'\n本次只评第{n}集，目标集大纲：\n' + chapters_from(run / 'input/story.md', n, n)
                 texts = {label: (pair / f'{original}.txt').read_text() for label, original in zip(['A', 'B'], order)}
                 for label, text in texts.items():
@@ -188,7 +225,7 @@ def main():
         winner = 'tie' if winner == 'tie' else mapping[record['order'][['A', 'B'].index(winner)]]['arm']
         summary.append({'episode': record['episode'], 'order': record['order'], 'winner': winner, 'scores': scores, 'reason': result['reason']})
     (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
-    print(f'Finished 10 judgments: {out / "summary.json"}', flush=True)
+    print(f'Finished {2 * (args.last - args.first + 1)} judgments: {out / "summary.json"}', flush=True)
 
 
 if __name__ == '__main__':

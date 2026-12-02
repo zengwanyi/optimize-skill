@@ -34,8 +34,10 @@ import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import s1_diffuse, s2_forward, s3_loss, s4_backward
-from skilltrain import rural_prompts, dataset, memory, run as runlib
+from . import s2_forward, s3_loss, s4_backward
+from skilltrain import dataset, memory, run as runlib
+from contextvars import copy_context
+from config.model_api import TRAIN_MODEL, get_training_api, use_model_api
 
 
 def forward_and_loss(work: dataset.Work, run: runlib.Run, epoch: int, step: int,
@@ -58,8 +60,9 @@ def _forward_and_loss(work: dataset.Work, run: runlib.Run, out_dir: Path,
         print(f"[skip] forward {work.name} ep{first:02d}-{last:02d}", flush=True)
     elif not s2_forward.run(work=work, out_dir=out_dir, pool=run.pool, first=first,
                             last=last, model=args.model,
+                            language=args.language,
                             story_path=run.story_path(work.name),
-                            off_limits=[work.human_dir, run.loss_dir],
+                            off_limits=[*work.human_episodes().values(), run.loss_dir],
                             timeout=args.forward_timeout):
         print(f"[warn] forward failed for {work.name}; it sits out this step",
               flush=True)
@@ -83,7 +86,7 @@ def adopt_story(run: runlib.Run, work: dataset.Work) -> None:
 
     Two reasons. The run becomes self-contained, so it still explains itself
     after the data directory has moved on. And the only story path the forward
-    agent is ever handed lives inside the run, nowhere near `data/<work>/human/`.
+    agent is ever handed lives inside the run, nowhere near `data/<work>/epNN.txt`.
 
     Re-noising a work mid-run would change what earlier steps were trained on
     and make the pool's history a lie, so that is refused rather than absorbed.
@@ -135,7 +138,7 @@ def backward_step(run: runlib.Run, active: list[dataset.Work], batch: list[dict]
     # so a resume after a failed forward pass rebuilds the same groups.
     plan = make_groups([w.name for w in active], args.group_size)
     for group_id, names in enumerate(plan, 1):
-        label = f"epoch {epoch} step {step} micro {group_id}/{len(plan)}"
+        label = f"第{epoch+1}轮 第{step+1}步 第{group_id}/{len(plan)}次共享更新"
         samples = [done[name] for name in names if name in done]
         out_dir = run.backward_dir(epoch, step, group_id)
         if not samples:
@@ -147,7 +150,7 @@ def backward_step(run: runlib.Run, active: list[dataset.Work], batch: list[dict]
             continue
 
         summary = None
-        if len(samples) > 1 or rural_prompts.enabled():
+        if len(samples) > 1:
             # A single report has nothing to find in common with, and the
             # backward prompt already knows how to read one on its own.
             summary = run.summary_path(epoch, step, group_id)
@@ -173,18 +176,7 @@ def train(run: runlib.Run, works: list[dataset.Work], args) -> None:
     if args.init_pool:
         seed_pool(run, args.init_pool.resolve())
     for work in works:
-        if rural_prompts.enabled():
-            destination = run.story_path(work.name)
-            if not destination.exists():
-                numbers = sorted(work.human_episodes())
-                chapters = s1_diffuse.run(work, noise="heavy", model=args.model,
-                                          workers=args.workers, only=numbers, force=True)
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                temporary = destination.with_suffix(".tmp")
-                temporary.write_text("\n\n".join(chapters.values()) + "\n", encoding="utf-8")
-                temporary.replace(destination)
-        else:
-            adopt_story(run, work)
+        adopt_story(run, work)
 
     for epoch in range(args.epochs):
         for step in range(args.steps):
@@ -197,75 +189,26 @@ def train(run: runlib.Run, works: list[dataset.Work], args) -> None:
                       f"moving on after {step} steps ===", flush=True)
                 break
 
-            groups = make_groups([w.name for w in active], args.group_size)
-            if not args.no_backward and all(
-                (run.backward_dir(epoch, step, group_id) / 'commit.txt').exists()
-                for group_id in range(1, len(groups) + 1)
-            ):
-                print(f'[skip] committed epoch {epoch} step {step}', flush=True)
-                continue
-
             print(f"\n=== epoch {epoch} step {step} | episodes {first}-{last} | "
                   f"{len(active)} works ===", flush=True)
 
             with ThreadPoolExecutor(max_workers=args.workers) as threads:
+                jobs = [(copy_context(), w) for w in active]
                 batch = [s for s in threads.map(
-                    lambda w: forward_and_loss(w, run, epoch, step, first, last,
-                                               args), active) if s]
+                    lambda job: job[0].run(forward_and_loss, job[1], run, epoch, step, first, last,
+                                          args), jobs) if s]
 
             if not batch:
                 raise SystemExit("every work failed this step; stopping")
-            if len(batch) != len(active):
-                raise SystemExit('Some works failed; stopping before skill update. '
-                                 'Rerun to retry missing work; successful reports are cached.')
+            if getattr(args, "require_all_works", False) and len(batch) != len(active):
+                raise SystemExit("some works failed; stopping before updating the shared skill pool. "
+                                 "Resume the same command to retry missing work.")
             if args.no_backward:
                 print("[backward] skipped (--no-backward)", flush=True)
                 continue
             backward_step(run, active, batch, epoch, step, args)
 
-    repair_omissions(run, works, args)
     print(f"\n=== done: {run.root} ===", flush=True)
-
-
-def repair_omissions(run, works, args):
-    """Supplement legacy partial commits, without rewriting their history.
-
-    Supplemental work uses the current pool, not the historical pool. Each
-    supplemental update is recorded separately in epoch_<epochs>.
-    """
-    if args.no_backward:
-        return
-    repairs = []
-    for epoch in range(args.epochs):
-        for step in range(args.steps):
-            first, last = run.episodes(step)
-            active = [w for w in works if last in w.human_episodes()]
-            for group_id, names in enumerate(make_groups([w.name for w in active], args.group_size), 1):
-                folder = run.backward_dir(epoch, step, group_id)
-                if not (folder / 'commit.txt').exists():
-                    continue
-                batch_path = folder / 'batch.json'
-                if not batch_path.exists():
-                    raise SystemExit(f'Cannot audit committed update without {batch_path}')
-                included = {s['work'] for s in json.loads(batch_path.read_text())}
-                for name in names:
-                    if name not in included:
-                        repairs.append({'epoch': epoch, 'step': step, 'work': name,
-                                        'first': first, 'last': last})
-    audit = run.root / 'supplemental_plan.json'
-    if audit.exists() and json.loads(audit.read_text()) != repairs:
-        raise SystemExit('Supplemental plan changed; inspect history before continuing.')
-    audit.write_text(json.dumps(repairs, ensure_ascii=False, indent=2) + '\n')
-    for index, item in enumerate(repairs):
-        work = next(w for w in works if w.name == item['work'])
-        epoch = args.epochs
-        if (run.backward_dir(epoch, index, 1) / 'commit.txt').exists():
-            continue
-        print(f'[supplement] {item}; using current pool, separate update', flush=True)
-        sample = forward_and_loss(work, run, epoch, index, item['first'], item['last'], args)
-        if sample is None:
-            raise SystemExit('Supplemental generation failed; rerun to resume.')
-        backward_step(run, [work], [sample], epoch, index, args)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -283,10 +226,15 @@ def main(argv: list[str] | None = None) -> None:
                              "in one")
     parser.add_argument("--no-backward", action="store_true",
                         help="freeze the pool: no backward pass, no updates")
+    parser.add_argument("--require-all-works", action="store_true",
+                        help="stop before skill updates unless every scheduled work succeeds")
     parser.add_argument("--init-pool", type=Path, default=None,
                         help="start from a copy of an existing memory/ pool; "
                              "with --no-backward this is the frozen-pool control")
-    parser.add_argument("--model", default=None, help="passed through to the CLI")
+    parser.add_argument("--model", default=TRAIN_MODEL,
+                        help="model selector: deepseek_flash (default), deepseek_v4_pro, GPT_6.1_sol")
+    parser.add_argument("--language", choices=("en", "zh"), default="zh",
+                        help="language for reconstructed training scripts (default: zh)")
     parser.add_argument("--runs-dir", type=Path, default=Path("runs"))
     parser.add_argument("--run-id", default=None, help="default: derived from the settings")
     parser.add_argument("--forward-timeout", type=int, default=2400)
@@ -294,6 +242,13 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--backward-timeout", type=int, default=5400)
     args = parser.parse_args(argv)
 
+    try:
+        api = get_training_api(model=args.model)
+    except ValueError as e:
+        raise SystemExit(str(e)) from None
+    # Keep the concrete DeepSeek selector: replacing Pro with its provider
+    # would resolve model="deepseek" again and silently pick the configured default.
+    args.model = "openai" if api.provider == "openai" else args.model.strip().lower()
     works = [dataset.load(path) for path in args.works]
     if len({w.name for w in works}) != len(works):
         # Work directories are identified by their basename, so two named
@@ -301,21 +256,26 @@ def main(argv: list[str] | None = None) -> None:
         raise SystemExit("two --work directories have the same name; "
                          "give them distinct basenames")
     for work in works:
-        if not rural_prompts.enabled() and not work.story_path.exists():
+        if not work.story_path.exists():
             raise SystemExit(f"{work.story_path} is missing -- run python -m skilltrain diffuse first")
 
     config = {"works": sorted(w.name for w in works),
               "episodes_per_step": args.episodes_per_step,
               "steps": args.steps, "epochs": args.epochs,
-              "model": args.model, "no_backward": args.no_backward,
+              "model": args.model, "backend": api.provider,
+              "api_model": api.api_model, "api_base_url": api.base_url,
+              "thinking": api.thinking, "max_tokens": api.max_tokens,
+              "language": args.language,
+              "no_backward": args.no_backward,
+              "require_all_works": args.require_all_works,
               "group_size": args.group_size,
               "init_pool": str(args.init_pool.resolve()) if args.init_pool else None}
     run_id = args.run_id or runlib.auto_run_id(config)
     run = runlib.open_run(args.runs_dir.resolve() / run_id, config)
     print(f"run: {run.root}", flush=True)
-    train(run, works, args)
+    with use_model_api(api):
+        train(run, works, args)
 
 
 if __name__ == "__main__":
     main()
-

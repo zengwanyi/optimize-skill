@@ -1,11 +1,11 @@
 """Training data: one screenplay, split into episodes, plus its noised version.
 
     data/<work>/
-      human/ep01.txt ...   the human screenplay, split into equal stretches
+      ep01.txt ...         the human screenplay, split into equal stretches
       story.md             the same story after noising -- the training input
       .cache/heavy/ch01.md per-chapter noising cache, keyed by noise level
 
-`human/` is the ground truth: it is what the loss compares against, and the
+`epNN.txt` files are the ground truth: they are what the loss compares against, and the
 writer never sees it. `story.md` is one markdown file with `# Chapter N:`
 headings, one chapter per episode, same numbering.
 """
@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 EPISODE = re.compile(r"^ep(\d+)$", re.IGNORECASE)
-CHAPTER = re.compile(r"^# Chapter (\d+)", re.MULTILINE)
+CHAPTER = re.compile(r"^# Chapter\s+(\d+)\b", re.MULTILINE)
 
 
 @dataclass(frozen=True)
@@ -32,7 +32,8 @@ class Work:
 
     @property
     def human_dir(self) -> Path:
-        return self.root / "human"
+        """原稿直接保存在作品目录中。"""
+        return self.root
 
     @property
     def story_path(self) -> Path:
@@ -43,7 +44,7 @@ class Work:
         return self.root / ".cache"
 
     def human_episodes(self) -> dict[int, Path]:
-        """Episode number -> file, for every `epNN.txt` in `human/`."""
+        """Episode number -> file, for every `epNN.txt` in the work directory."""
         found = {}
         for path in sorted(self.human_dir.glob("ep*.txt")):
             if match := EPISODE.fullmatch(path.stem):
@@ -53,7 +54,7 @@ class Work:
     def human_text(self, first: int, last: int) -> str:
         """The human screenplay for a range of episodes, concatenated."""
         episodes = self.human_episodes()
-        parts = [f"=== Human EP {n:02d} ===\n\n{episodes[n].read_text(encoding='utf-8')}"
+        parts = [f"=== 人类原稿 第{n}集 ===\n\n{episodes[n].read_text(encoding='utf-8')}"
                  for n in range(first, last + 1) if n in episodes]
         return "\n\n".join(parts)
 
@@ -87,5 +88,6 @@ def load(root: Path) -> Work:
     work = Work(root=root.resolve())
     if not work.human_dir.is_dir():
         raise SystemExit(f"{work.human_dir} does not exist -- run python -m skilltrain prepare first")
+    if not work.human_episodes():
+        raise SystemExit(f"no epNN.txt files in {work.root} -- run python -m skilltrain prepare first")
     return work
-

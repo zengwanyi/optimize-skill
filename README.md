@@ -1,4 +1,4 @@
-<h1 align="center">Skill Training</h1>
+<h1 align="center">optimize-skill</h1>
 
 <p align="center">Let your agent become a real expert in any domain.</p>
 
@@ -113,36 +113,46 @@ The figures and numbers above are reported in the [paper](https://skilltraining-
 
 ## Quick start
 
-### 1. Prepare the environment
+### 1. Environment and DeepSeek API
 
-Use Python 3.10+, Git, and an authenticated [Claude Code](https://claude.com/claude-code) command-line installation. The framework uses **only Python’s standard library**. Run all commands from the repository root; no package installation is needed. The commands below use [uv](https://docs.astral.sh/uv/) to create a local environment.
+This modified checkout calls **DeepSeek or OpenAI directly** (default: DeepSeek) and no longer needs Claude Code. The paper's reported results still refer to the authors' original models; they have not been reproduced with this backend.
+
+Use Python 3.10+, Git and a DeepSeek API key. Only Python's standard library is needed; no GPU or third-party Python packages. Run from this modified checkout. On this machine use the Conda `python`, rather than the older system `python3`.
+
+After cloning, copy the credential-free template, then edit the local configuration (which is ignored by Git):
 
 ```bash
-git clone https://github.com/skilltraining-project/skill-training
-cd skill-training
-uv venv --python 3.12
-source .venv/bin/activate
+cp config/model_api.example.py config/model_api.py
+```
 
+Edit `config/model_api.py`:
+
+```python
+DEEPSEEK_API_KEY = "your-api-key"
+DEEPSEEK_BASE_URL = "https://api.deepseek.com"
+DEEPSEEK_MODEL = "deepseek-flash"
+```
+
+No terminal environment variables are needed. Every stage defaults to `model="deepseek_flash"`; use `model="deepseek_v4_pro"` or `--model deepseek_v4_pro` to select Pro. These explicit selectors map directly to the official API model IDs. The legacy `model="deepseek"` selector still reads `DEEPSEEK_MODEL`.
+
+Keys are excluded from run configuration and logs. Create a key at the [DeepSeek platform](https://platform.deepseek.com/) and see the [official API documentation](https://api-docs.deepseek.com/). Offline tests need no real key:
+
+```bash
 python -m unittest discover tests
 ```
 
-The offline checks do not call a model. PDF extraction requires `pdftotext` (`brew install poppler` on macOS or `sudo apt install poppler-utils` on Ubuntu). The example workflow also uses Bash, curl, and the system `diff` command. macOS and Linux are supported.
+PDF extraction needs Poppler's `pdftotext`; pre-split TXT inputs bypass extraction. Snapshot comparison also uses diff. Offline tests do not call models and retain their temporary artifacts instead of recursively deleting them.
 
-### 2. Prepare an example and inspect one outline
+### 2. Prepare episodes and outlines
 
-```bash
-bash data/get_example.sh
-python -m skilltrain prepare --pdf data/example/source.pdf --episodes 20
-python -m skilltrain diffuse --work data/example --only 1 --force
-```
-
-The example screenplay is **Valkaama**, licensed under CC BY-SA 3.0. See [data sources and attribution](data/README.md). Inspect the extracted episodes and the printed outline before continuing. If needed, adjust [`prompts/diffuse_heavy.md`](prompts/diffuse_heavy.md), then regenerate the full input:
+Episodes live directly at `data/<text-name>/ep01.txt`, without a `human/` subdirectory. Extract Word documents to TXT first, or place existing episode TXT files in the work directory.
 
 ```bash
-python -m skilltrain diffuse --work data/example --noise heavy --force
+python -m skilltrain prepare --text /path/to/example.txt --work data/example --episodes 20
+python -m skilltrain diffuse --work data/example --noise heavy
 ```
 
-`--only 1 --force` refreshes the chapter cache and prints the result without replacing the assembled `story.md`. The full command uses `--force` so prompt changes also reach previously cached chapters.
+Without `--work`, preparation uses `data/<source filename without extension>/`.
 
 ### 3. Train and inspect the learned skills
 
@@ -154,21 +164,22 @@ git -C runs/demo/memory log --oneline
 git -C runs/demo/memory show HEAD
 ```
 
-Re-run the training command with the same arguments to resume. Use a new `--run-id` for a new experiment. Training calls Claude Code and uses its configured authentication and usage allowance. The agents run with `--dangerously-skip-permissions`; their intended working directories are not a security sandbox.
+Re-run the same command to resume; use a new `--run-id` for a new experiment. All model stages support `--model deepseek` or `--model GPT_6.1_sol`. Agent stages use local Read, List, Write, Delete and Git functions with explicit path permissions and no arbitrary shell. Previous splits, retry outputs and snapshots are archived rather than recursively deleted.
 
 For multi-work training, individual stages, frozen-library controls, and configuration, see the **[usage guide](docs/guide.md)**.
 
 ## Inside the repository
 
 ```text
-skill-training/
+optimize-skill/
+├── config/model_api.py            Central model API settings
 ├── skilltrain/              Training package and shared utilities
 │   ├── __main__.py         Unified command-line entry point
 │   ├── workflows/          Ordered workflow implementations
 │   └── …                   Agent runner, data, memory, and trace utilities
 ├── prompts/                Seven editable task and training templates
 ├── tests/                  Offline checks
-├── data/                   Example downloader and data instructions
+├── data/                   Originals, episodes and outlines grouped by text name
 ├── docs/                   Usage guides and paper figures
 └── pyproject.toml          Project metadata
 ```
@@ -202,3 +213,15 @@ Code is released under the **[PolyForm Noncommercial License 1.0.0](LICENSE)**: 
 
 [NeurIPS 2026] [Learning to Commit](https://github.com/LearningToCommit/LearningToCommit) learns repository-specific coding skills from commit history, without updating model weights.
 
+
+### OpenAI configuration
+
+Create a key at [OpenAI API Keys](https://platform.openai.com/api-keys) and put it in `GPT_6_1_SOL_API_KEY` in `config/model_api.py`. Set `GPT_6_1_SOL_MODEL` and `GPT_6_1_SOL_REASONING_EFFORT` for your account. Call `run_text(prompt, model="GPT_6.1_sol")` or use `--model GPT_6.1_sol` in any model workflow. The Responses transport uses only Python's standard library and supports text and bounded local function tools.
+
+```bash
+python -m skilltrain train --work data/example --model GPT_6.1_sol --run-id openai_trial
+```
+
+Use a separate evaluation directory or training run ID for a different provider. Keys are not included in logs or run metadata. See the [configuration guide](docs/guide.md#openai).
+
+The cumulative skill library is stored at `runs/<run-id>/memory/`. Training reconstructions are stored at `runs/<run-id>/epoch_XX/step_XX/<work>/scripts/epNN.txt`. Run `forward --out <directory>` with the final library to generate a new rewrite at `<directory>/scripts/epNN.txt`. Independent judge scripts are available under scripts/ and run only when requested.

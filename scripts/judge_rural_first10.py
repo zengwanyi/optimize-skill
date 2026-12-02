@@ -6,7 +6,6 @@ import csv
 import fcntl
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import statistics
@@ -15,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from skilltrain.dataset import chapters_from
-from judge_example import parse_judgment, request_judge
+from judge_example import parse_judgment, request_judge, judge_api
 
 RUN = ROOT / 'runs/compare-rural-first10-gpt-6.2-sol'
 METRICS = ('voice', 'dialogue', 'pacing', 'fidelity', 'filmability', 'overall')
@@ -203,17 +202,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', default='runs/compare-rural-first10-gpt-6.2-sol',
                         help='compare 测试的输出目录')
-    parser.add_argument('--model', default='gpt-6.2-astra')
+    parser.add_argument('--model', default=None, help='默认读取 config/model_api.py 的 JUDGE_MODEL')
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
     RUN = ROOT / args.run
+    args.model = judge_api(args.model)[1].api_model
     key, hashes = inputs()
     out = RUN / ('ai-score-' + re.sub(r'[^\w.-]', '_', args.model))
     out.mkdir(parents=True, exist_ok=True)
     with (out / '.lock').open('a') as lock:
         try:fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:raise SystemExit('Scoring is already running') from None
-        config = {'model': args.model, 'base_url': 'https://llmtoken.io/v1', 'pairs': 20,
+        config = {'model': args.model, 'base_url': judge_api(args.model)[1].base_url, 'pairs': 20,
                   'orders': ['AB', 'BA'], 'metrics': list(METRICS), 'workers': 2,
                   'rubric_sha256': hashlib.sha256(RUBRIC.encode()).hexdigest(), 'hashes': hashes}
         path = out / 'config.json'
@@ -223,10 +223,6 @@ def main():
         (out / 'rubric.txt').write_text(RUBRIC)
         print(f'Plan: 20 blind pairs × 2 presentation orders = 40 judgments; judge={args.model}', flush=True)
         if args.prepare_only:return
-        secret = os.environ.get('SKILLTRAIN_JUDGE_API_KEY') or os.environ.get('OPENAI_API_KEY')
-        if not secret:raise SystemExit('Set OPENAI_API_KEY or SKILLTRAIN_JUDGE_API_KEY in this terminal')
-        os.environ['SKILLTRAIN_JUDGE_API_KEY'] = secret
-        os.environ['SKILLTRAIN_JUDGE_BASE_URL'] = config['base_url']
         records = []; failures = []
         with ThreadPoolExecutor(max_workers=config['workers']) as pool:
             futures = [pool.submit(score, out, config, pair, order) for pair in key for order in ('AB', 'BA')]

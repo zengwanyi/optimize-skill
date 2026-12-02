@@ -1,94 +1,54 @@
 # 使用指南
 
-[项目介绍](../README.zh-CN.md) · [English](guide.md) · 简体中文
+所有命令在项目根目录运行。API 参数和密钥填写在 [`config/model_api.py`](../config/model_api.py)。
 
-先按[快速开始](../README.zh-CN.md#快速开始)准备环境、跑通示例。这里介绍如何使用自己的材料、单独运行各个阶段、检查训练记录，以及设计对照实验。
+## 准备原稿
 
-以下命令均在仓库根目录运行，统一入口为 `python -m skilltrain`，不需要安装项目本身。运行 `python -m skilltrain --help` 查看命令列表，在具体命令后加 `--help` 查看该阶段的选项。
-
-**旧版迁移：**原来放在仓库根目录的编号脚本已移入 `skilltrain/workflows/`。请将旧脚本路径替换为下文的统一命令；各阶段的选项，以及 `data/`、`runs/` 的位置均不变。
-
-## 准备自己的材料
-
-使用你有权处理的材料，每部作品放在独立目录中：
+每部作品直接使用以下目录，不创建 `human/` 子目录：
 
 ```text
-data/my-work/
-├── human/
-│   ├── ep01.txt
-│   ├── ep02.txt
-│   └── ...
-└── story.md
+data/<文本名>/
+├── ep01.txt              分集原稿，第一行是 EP 1
+├── ep02.txt
+├── story.md              全部集数的大纲
+└── .cache/heavy/ch01.md   逐集大纲缓存
 ```
 
-`human/` 中保存作为参考的人类剧本；`story.md` 是 `python -m skilltrain diffuse` 生成的、去掉创作细节后的输入。可以从 PDF 或纯文本开始：
+已有分集 TXT 时直接放入作品目录。长篇 TXT 或 PDF 可以切分；Word 原稿需先提取为 TXT：
 
 ```bash
-python -m skilltrain prepare --text /path/to/source.txt \
-  --work data/my-work --episodes 20
-python -m skilltrain diffuse --work data/my-work --only 1 --force
+python -m skilltrain prepare --text /path/to/example.txt --episodes 20
+# 默认写入 data/example/；也可显式指定 --work data/作品名
+python -m skilltrain diffuse --work data/example --noise heavy
 ```
 
-先检查分集结果和第一份故事概要。自动切分只是辅助，需要确认边界适合你的材料。检查或调整 `prompts/diffuse_heavy.md` 后，再生成完整输入：
+`prepare` 按场景切分，分集边界应人工核对。重分集时旧 epNN.txt 逐个归档，同目录的大纲与缓存也归档，原始文档及其他文件保留。`diffuse --only 1` 只处理指定集的缓存，不生成完整 `story.md`；`--force` 重新生成选定大纲。
+
+## 开始训练
 
 ```bash
-python -m skilltrain diffuse --work data/my-work --noise heavy --force
+python -m skilltrain train --work data/example \
+  --run-id demo --steps 4 --episodes-per-step 5 --epochs 1
 ```
 
-`heavy` 生成精简的故事概要，`light` 保留更多叙述细节。程序会缓存各章结果；修改提示词后，用 `--force` 刷新缓存。`--only` 会写入所选章节的缓存并打印结果，但不会替换拼接后的 `story.md`。
+多作品训练重复传入 `--work`。同一步先并行重构各作品，再分别生成差异反馈，按组归并后依次更新共享技能库。`--workers` 和 `--group-size` 默认均为 4；`--group-size 0` 将全部作品放入一组。`--require-all-works` 要求该步全部作品成功后才更新技能。
 
-## 同时训练多部作品
+写作模型只读取大纲、当前技能和自己的输出，原稿文件与差异报告不允许读取。训练所需的 `loss` 差异反馈保留，用于技能更新；judge 作为独立脚本按需运行，不在训练中自动执行。
 
-分别准备各部作品，然后重复传入 `--work`：
+## 剧本与技能的保存位置
 
-```bash
-python -m skilltrain train \
-  --work data/work-a --work data/work-b \
-  --run-id two-works --steps 4 --episodes-per-step 5 \
-  --epochs 3 --workers 4 --group-size 4
-```
-
-每一步先用当前技能库重建选定集数，再让比较智能体阅读生成剧本与人类原作。随后，程序按作品分组归并反馈，各组依次更新同一个技能库。只有一部作品的分组直接使用该作品的差异报告。每次完成的技能库更新都有独立的 Git 提交。
-
-`--workers` 控制作品级任务的并发数，`--group-size` 控制每次技能更新汇总多少部作品，两者默认都是 4。`--group-size 0` 将全部作品放在同一组。生成概要的 `diffuse` 命令另有 `--workers` 参数，默认是 8。
-
-中断后用**同一条命令**继续，程序会检查产物并跳过已完成阶段。更换实验设置、提示词或输入时，请使用新的 `--run-id`。每次训练会保存当时的概要副本，续跑时若发现输入改变，会拒绝继续。
-
-## 技能库
-
-训练得到的是一组 Markdown 规则卡片，它们有独立的 Git 历史：
-
-```text
-memory/
-├── 00_general_rules/     通用写作规则
-├── 01_craft_elements/    对话、悬念、动作等具体技巧
-└── 02_genre_specifics/   只在特定类型中适用的规则
-```
-
-每张卡片先写 YAML 格式的 `description` 字段，再写 `## Rules` 正文。前者说明**何时使用**，后者说明**如何做**。写作智能体被要求阅读通用规则，再选择适用的技巧和类型规则。程序记录它实际打开了哪些文件，为后续判断哪些规则有帮助、哪些需要修改提供依据。
-
-更新智能体可以保留有效规则、纠正误导规则、补充缺失规则，或合并重复规则。格式检查器限制卡片结构和长度，默认每张最多 50 行、正文 4,800 字符、描述 800 字符，也会拒绝特定的集数引用和“模型与人类对比”表述模式。具体检查见 [`skilltrain/memory.py`](../skilltrain/memory.py)。
-
-格式检查会作为提交前检查安装在技能库中。只有检查通过、存在提交且工作区干净时，这次更新才被标记为完成。
-
-```bash
-git -C runs/demo/memory log --oneline
-git -C runs/demo/memory show HEAD
-```
-
-## 查看训练记录
+默认保存于 `runs/<run-id>/`，可通过 `--runs-dir` 更换根目录：
 
 ```text
 runs/demo/
 ├── config.json
-├── memory/                         技能卡片及其 Git 历史
-├── input/example.md                本次训练使用的输入
-├── loss/epoch_00/step_00/
-│   ├── example.md                  与人类参考剧本的差异报告
-│   └── summary_g01.md              多作品分组的归并报告
+├── lint_report.txt
+├── memory/                         累计技能库，含独立 Git 历史
+├── input/example.md                本次训练使用的大纲副本
+├── loss/epoch_00/step_00/           差异反馈与多作品归并反馈
 └── epoch_00/step_00/
     ├── example/
-    │   ├── scripts/ep01.txt ...    重建的剧本
+    │   ├── scripts/ep01.txt         本步重构剧本
     │   ├── forward_prompt.md
     │   ├── forward.jsonl
     │   ├── forward_trajectory.md
@@ -98,6 +58,7 @@ runs/demo/
         ├── backward_prompt.md
         ├── backward.jsonl
         ├── backward_trajectory.md
+        ├── backward_reads.txt
         ├── memory_before/
         ├── memory_after/
         ├── memory.patch
@@ -105,89 +66,64 @@ runs/demo/
         └── commit.txt
 ```
 
-差异报告包含人类原作的信息，因此放在写作步骤目录之外。每次写作后，程序会检查已记录的文件读取轨迹；如果发现读取了人类参考剧本或差异报告目录，就判定失败。这种轨迹检查并不是操作系统级别的隔离。
+`memory/` 是训练完成后使用的技能库。每步 `scripts/` 是更新该步技能前生成的重构稿；即使取最后一轮，也不是全部使用最终技能库重写的结果。
 
-想追查某条规则为什么写错，可以从 `memory.patch` 找到对应的差异报告、更新过程记录，以及写作时实际读取的规则。`commit.txt` 是续跑时判断技能更新已经完成的标记。
-
-## 单独运行各个阶段
-
-下面使用快速开始中生成的技能库，产物放在独立的 `runs/manual/` 目录。与完整训练入口不同，单独运行时每次都会重跑相应阶段：
+如需用最终技能库改写整部作品，训练结束后单独运行：
 
 ```bash
-mkdir -p runs/manual
-python -m skilltrain forward --work data/example --pool runs/demo/memory \
-  --out runs/manual/forward --first 1 --last 5
-python -m skilltrain loss --work data/example --scripts runs/manual/forward/scripts \
-  --out runs/manual/loss.md --first 1 --last 5
+python -m skilltrain forward --work data/example \
+  --pool runs/demo/memory --out output/example --first 1 --last 20
 ```
 
-若要更新技能库，创建 `runs/manual/batch.json`，将下面的 `/absolute/path/to/skill-training` 替换为仓库的绝对路径：
+最终改写稿位于 `output/example/scripts/ep01.txt` 等；提示词、调用记录、执行轨迹与读取记录位于 `output/example/`。这一步只读取技能，不更新技能。`--no-skill` 可代替 `--pool` 生成空库稿，不自动执行打分。
 
-```json
-[
-  {
-    "work": "example",
-    "first": 1,
-    "last": 5,
-    "loss_report": "/absolute/path/to/skill-training/runs/manual/loss.md",
-    "reads": "/absolute/path/to/skill-training/runs/manual/forward/forward_reads.txt",
-    "trajectory": "/absolute/path/to/skill-training/runs/manual/forward/forward_trajectory.md"
-  }
-]
-```
+## 技能库
 
-然后运行更新。注意，这会**修改 demo 的技能库**：
+卡片按 `00_general_rules/`、`01_craft_elements/`、`02_genre_specifics/` 分类。每张 Markdown 卡片以 YAML `description` 开头，正文统一使用 `## Rules`。默认最多 50 行、正文 4800 字符、描述 800 字符。更新通过格式检查并提交后才写入 `commit.txt`。
+
+## 续跑与模型配置
+
+相同参数重跑训练命令即可续跑。作品、模型、语言、初始技能库等配置不符时拒绝续跑，应换 `--run-id`。`--init-pool` 复制现有技能库作为起点，`--no-backward` 冻结技能，不更新卡片。
+
+模型选择支持 `deepseek_flash`、`deepseek_v4_pro`、`GPT_6.1_sol`，通过 `--model` 指定。普通调用使用 API 配置中的常规设置，`train` 使用训练专用设置。密钥无需写入命令行或环境变量。
+
+压缩提纲使用 `prompts/new.md`，通过 `outline` 入口逐集生成。它只读取当前集、上一集和截至上一集的事实表，不输入后续集数；每集正文通常150—250字，最多300字，当前事实最多20条。生成后按 `prompts/new_review.md` 由同模型核查事实与认知边界，再进行格式、行号和状态迁移校验。模型核查不能保证任意剧本完全不泄密。
 
 ```bash
-python -m skilltrain backward --pool runs/demo/memory \
-  --batch runs/manual/batch.json --out runs/manual/backward
+python -m skilltrain outline --source test/旧站回执/旧站回执_4集测试剧本.txt --name 旧站回执
 ```
 
-多作品批次中，每部作品添加一条记录。单独运行更新命令时，会直接使用批次中的差异报告；也可以通过 `--summary /path/to/summary.md` 传入已有归并报告。正常训练时，`python -m skilltrain train` 会自动准备批次，并对多作品分组归并反馈。
+也可使用 `--work data/作品名` 读取分集数据。默认结果在 `output/dagang/作品名_new/`：`作品名_new.txt` 只含提纲，`作品名_事实表.json` 保存最新有效事实，`作品名_历史变更.jsonl` 单独归档历史。三者位于同一文件夹；逐集原始请求、回复和核查记录在其 `.记录/` 中。相同输入和提示词可续跑，改变输入或提示词需用新的 `--out`。
 
-## 对比持续更新与固定技能库
+旧事实若需订正，必须在历史变更中显式标记“纠正”并提供原因和来源；程序会保留旧条目原文。通常的状态变化应归档旧编号并使用新编号。失败后重新运行会从上一次模型回复继续修订，保留此前失败记录。
 
-要单独观察“继续更新技能库”带来的效果，两组应使用**同一份初始技能库**、相同输入、模型和提示词，并使用不同运行名称。下面的 `runs/seed/memory` 是已有技能库，两次运行都不会修改它：
+该入口独立使用 `config/model_api.py` 中的 `OUTLINE_MODEL="deepseek_flash"`、`OUTLINE_THINKING="disabled"` 和 `OUTLINE_MAX_TOKENS=8192`；生成与核查都关闭 thinking。训练专用模型配置保持独立。
+
+可用入口：`prepare`、`diffuse`、`outline`、`forward`、`loss`、`backward`、`train`。各入口的参数见 `python -m skilltrain <命令> --help`。提示词位于 `prompts/`，其中 `loss.md`、`reduce.md` 和 `backward.md` 分别负责差异反馈、归并和技能更新。
+
+## 自动化测试与归档
 
 ```bash
-python -m skilltrain train --work data/example --run-id updating \
-  --steps 4 --episodes-per-step 5 --init-pool runs/seed/memory
-
-python -m skilltrain train --work data/example --run-id frozen \
-  --steps 4 --episodes-per-step 5 --init-pool runs/seed/memory --no-backward
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
-第一组复制初始技能库并持续更新自己的副本，第二组保持自己的副本不变。如果两组都去掉 `--init-pool`，对比的就是“从空库开始学习”与“始终使用空库”。从空库开始训练，再拿最终技能库做固定对照，是另一种比较，因为两组起点不同。
+自动化测试模拟 API，不调用真实模型；测试临时文件保存在系统临时目录。正常 Python 运行可能生成 `__pycache__`。重跑产生的旧文件以 `.名称.archive-随机标识` 归档，不自动批量清除。
 
-如果要判断能否推广到新材料，需要在未参与训练的材料上评估。训练样本上的差异报告本身不能证明这种提升。示例流程不包含论文使用的专有评测语料。
+大纲标题格式统一为 `# Chapter 1: 中文标题`，技能卡正文标题统一为 `## Rules`；正文、description 值和评审理由继续使用中文。
 
-## 提示词与任务适配
+## 独立 judge
 
-| 模板 | 用途 |
-| :--- | :--- |
-| [`diffuse_heavy.md`](../prompts/diffuse_heavy.md) | 去掉剧本创作细节，保留精简概要。 |
-| [`diffuse_light.md`](../prompts/diffuse_light.md) | 生成保留更多细节的叙述文本。 |
-| [`forward.md`](../prompts/forward.md) | 利用技能库重建剧本。 |
-| [`loss.md`](../prompts/loss.md) | 比较生成剧本与人类剧本。 |
-| [`reduce.md`](../prompts/reduce.md) | 归并多部作品的反馈。 |
-| [`backward.md`](../prompts/backward.md) | 根据反馈修改技能库。 |
-| [`memory_policy.md`](../prompts/memory_policy.md) | 规定卡片格式与更新操作。 |
+保留自 [zengwanyi/optimize-skill](https://github.com/zengwanyi/optimize-skill) 的 `judge_example.py`、`judge_chinese.py`、`judge_rural_first10.py` 文件名与盲评、位置互换、引文校验和汇总逻辑。评审 API 使用本项目 `config/model_api.py` 的 `JUDGE_MODEL`，密钥和地址复用对应的 DeepSeek/OpenAI 配置；不需要另配环境变量密钥。
 
-当前实现面向剧本。换到其他任务时，除了提示词，还可能需要修改数据解析和输出检查，包括 `epNN.txt` 文件约定。本次发布没有评估其他领域。
+使用本项目改写稿时，可直接将两组 scripts 目录和共同大纲交给通用 judge：
 
-## 配置与运行开销
+```bash
+python scripts/judge_example.py --before output/empty/scripts --after output/trained/scripts \
+  --outline data/example/story.md --run runs/judge-example --first 1 --last 20
+```
 
-可以运行 `python -m skilltrain train --help` 等命令查看各阶段的完整选项。`--model` 原样传给 Claude Code；省略时由该命令行工具决定模型。身份认证同样使用现有的命令行登录状态及环境配置。
+`--prepare-only` 只冻结输入和匿名映射，不调用模型。评审结果、原始文本回复和汇总保存在所选 `--run` 内；来源文件保持不变，输入改变时拒绝混用缓存。judge 不会在训练结束后自动启动。
 
-| 环境变量 | 默认值 | 含义 |
-| :--- | :--- | :--- |
-| `SKILLTRAIN_SETTING_SOURCES` | 空 | 要加载的命令行设置层；空值表示不加载这些设置层。 |
-| `SKILLTRAIN_API_TIMEOUT_MS` | `600000` | 单次模型请求超时时间，单位为毫秒。 |
-| `SKILLTRAIN_MAX_LINES` | `50` | 每张卡片的最大行数。 |
-| `SKILLTRAIN_MAX_BODY_CHARS` | `4800` | 卡片正文的最大字符数。 |
-| `SKILLTRAIN_MAX_DESCRIPTION_CHARS` | `800` | 卡片描述的最大字符数。 |
+`judge_chinese.py` 保留对方三次重复、每次五集的中文迁移测试目录约定；`judge_rural_first10.py --run <目录>` 保留对方两部作品各十集的冻结输入及盲评键约定。普通目录改写结果使用上面的通用 judge，不需要恢复这些历史实验目录。
 
-设置层列表为空，并不代表所有个人指令来源都一定被排除。运行器还会关闭子进程中的 Claude Code 自动记忆。遇到行为异常时，可以检查保存的提示词和执行记录。
-
-时间和费用取决于模型、作品数量、集长、重试次数及工具交互轮次。一次命令行调用可能包含多次模型请求，不能直接拿调用次数估算费用。智能体使用 `--dangerously-skip-permissions` 运行，相关说明见快速开始。
-
+旧的中文章节标题缓存不会直接复用；遇到提示时使用 `diffuse --force` 重新生成 Chapter 格式的大纲。
