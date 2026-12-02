@@ -18,22 +18,19 @@ TRAIN = {
 }
 OUTLINE = {
     **DEFAULT, "thinking": "disabled", "timeout": 1800, "retries": 2,
-    "attempts": 6, "review": True, "workers": 8, "noise": "heavy",
+    "attempts": 6, "review": True,
 }
 REWRITE = {**DEFAULT, "timeout": 2400, "retries": 2, "language": "zh"}
 EVALUATE = {
     "model": "GPT_6.1_sol", "thinking": None, "max_tokens": None,
     "max_turns": None, "temperature": None, "timeout": 1800, "retries": 2,
 }
-LOSS = {**DEFAULT, "timeout": 1800}
-BACKWARD = {**DEFAULT, "timeout": 5400}
 
 
 def get(stage: str, overrides: dict | None = None) -> dict:
     """每次读取并检查配置；失败时在发起模型调用前给出错误。"""
     names = {"default": DEFAULT, "train": TRAIN, "outline": OUTLINE,
-             "rewrite": REWRITE, "evaluate": EVALUATE, "loss": LOSS,
-             "backward": BACKWARD}
+             "rewrite": REWRITE, "evaluate": EVALUATE}
     if stage not in names:
         raise ValueError(f"未知配置阶段：{stage}")
     value = dict(names[stage])
@@ -55,8 +52,6 @@ def get(stage: str, overrides: dict | None = None) -> dict:
         raise ValueError(f"config/model.py {stage}.language 必须为zh/en")
     if "review" in value and type(value["review"]) is not bool:
         raise ValueError(f"config/model.py {stage}.review 必须为布尔值")
-    if "noise" in value and value["noise"] not in ("light", "heavy"):
-        raise ValueError(f"config/model.py {stage}.noise 必须为light/heavy")
     return value
 
 

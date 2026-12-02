@@ -1,9 +1,8 @@
-"""Training data: one screenplay, split into episodes, plus its noised version.
+"""Training data: one screenplay, split into episodes, plus its compact outline.
 
     data/<work>/
       ep01.txt ...         the human screenplay, split into equal stretches
-      story.md             the same story after noising -- the training input
-      .cache/heavy/ch01.md per-chapter noising cache, keyed by noise level
+      story.md             the same story as a compact outline -- the training input
 
 `epNN.txt` files are the ground truth: they are what the loss compares against, and the
 writer never sees it. `story.md` is one markdown file with `# Chapter N:`
@@ -39,10 +38,6 @@ class Work:
     def story_path(self) -> Path:
         return self.root / "story.md"
 
-    @property
-    def cache_dir(self) -> Path:
-        return self.root / ".cache"
-
     def human_episodes(self) -> dict[int, Path]:
         """Episode number -> file, for every `epNN.txt` in the work directory."""
         found = {}
@@ -59,12 +54,12 @@ class Work:
         return "\n\n".join(parts)
 
     def chapters(self, first: int, last: int) -> str:
-        """The noised story for a range of chapters, concatenated."""
+        """The outline for a range of chapters, concatenated."""
         return chapters_from(self.story_path, first, last)
 
 
 def chapters_from(story_path: Path, first: int, last: int) -> str:
-    """Chapters `first..last` of a noised story file."""
+    """Chapters `first..last` of a outline file."""
     text = story_path.read_text(encoding="utf-8")
     bounds = [(int(m.group(1)), m.start()) for m in CHAPTER.finditer(text)]
     numbers = [n for n, _ in bounds]

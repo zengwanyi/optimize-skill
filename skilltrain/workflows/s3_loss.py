@@ -16,9 +16,6 @@ is allowed to learn from.
 
 from __future__ import annotations
 
-import argparse
-from config import model as model_config
-from config.model_api import get_stage_api, use_model_api
 from pathlib import Path
 
 from skilltrain import dataset, prompts
@@ -68,29 +65,3 @@ def run(*, work: dataset.Work, scripts_dir: Path, report_path: Path,
     report_path.write_text(report + "\n", encoding="utf-8")
     print(f"[loss] wrote {report_path} ({report_path.stat().st_size:,} bytes)", flush=True)
     return report_path
-
-
-def main(argv: list[str] | None = None) -> None:
-    defaults = model_config.get("loss")
-    parser = argparse.ArgumentParser(
-        prog="python -m skilltrain loss", description=__doc__.split("\n")[2])
-    parser.add_argument("--work", required=True, type=Path)
-    parser.add_argument("--scripts", required=True, type=Path)
-    parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--first", type=int, required=True)
-    parser.add_argument("--last", type=int, required=True)
-    parser.add_argument("--model", default=defaults["model"],
-                        help="model selector: deepseek_flash (default), deepseek_v4_pro, GPT_6.1_sol")
-    parser.add_argument("--timeout", type=int, default=defaults["timeout"])
-    args = parser.parse_args(argv)
-    effective = model_config.get("loss", {key: getattr(args, key, value) for key, value in defaults.items()})
-    model_config.save_snapshot(args.out.with_name(args.out.stem + "_model_config.json"), "loss", get_stage_api("loss", args.model), effective)
-    api = get_stage_api("loss", args.model)
-    with use_model_api(api):
-        run(work=dataset.load(args.work), scripts_dir=args.scripts.resolve(),
-            report_path=args.out.resolve(), first=args.first, last=args.last,
-            model=args.model, timeout=args.timeout)
-
-
-if __name__ == "__main__":
-    main()

@@ -15,7 +15,7 @@ from unittest.mock import patch
 from config import model_api
 from skilltrain import agent, memory, run
 from skilltrain.local_tools import LocalTools
-from skilltrain.workflows import s0_prepare_data, s1_diffuse, s5_train
+from skilltrain.workflows import s0_prepare_data, s5_train
 
 CARD = "---\ndescription: Read for scenes with an abrupt ending.\n---\n\n## Rules\nCut on the action.\n"
 
@@ -291,24 +291,6 @@ class TestLocalTools(FilesCase):
 
 
 class TestAgentAndTraining(FilesCase):
-    def test_outline_resume_keeps_completed_chapters_after_api_failure(self):
-        work = self.root / "outline_resume"
-        work.mkdir(parents=True)
-        for n in (1, 2):
-            (work / f"ep{n:02}.txt").write_text(f"EP {n}\nA scene.")
-        chapters = [f"# Chapter {n}: Arrival\n" + "A conflict unfolds. " * 20 for n in (1, 2)]
-        args = ["--work", str(work), "--workers", "1"]
-        with patch.object(agent, "_complete", side_effect=[answer(chapters[0]), agent.AgentError("HTTP 402")]):
-            with self.assertRaises(agent.AgentError):
-                s1_diffuse.main(args)
-        self.assertTrue((work / ".cache/heavy/ch01.md").is_file())
-        self.assertFalse((work / "story.md").exists())
-        with patch.object(agent, "_complete", return_value=answer(chapters[1])) as api:
-            s1_diffuse.main(args)
-        self.assertEqual(api.call_count, 1)
-        text = (work / "story.md").read_text()
-        self.assertEqual(text.count("# Chapter 1:"), 1)
-        self.assertEqual(text.count("# Chapter 2:"), 1)
 
     def test_joint_training_stops_before_update_if_any_work_fails(self):
         works = []
@@ -397,20 +379,6 @@ class TestAgentAndTraining(FilesCase):
         self.assertNotEqual(rc, 0)
         self.assertIn("DEEPSEEK_MAX_TURNS", (self.root / "out" / "test.stderr").read_text())
 
-    def test_diffuse_defaults_to_deepseek_and_creates_story(self):
-        work = self.root / "work"
-        work.mkdir(parents=True)
-        (work / "ep01.txt").write_text("EP 1\nA professional scene.")
-        chapter = "# Chapter 1: Arrival\n" + "A conflict unfolds between two characters. " * 10
-        with patch.object(agent, "_complete", return_value=answer(chapter)) as api:
-            s1_diffuse.main(["--work", str(work), "--workers", "1"])
-            original_story = (work / "story.md").read_bytes()
-            calls = api.call_count
-            s1_diffuse.main(["--work", str(work), "--workers", "1"])
-            self.assertEqual(api.call_count, calls)
-            self.assertEqual((work / "story.md").read_bytes(), original_story)
-        self.assertEqual(api.call_args.kwargs["model"], "deepseek_flash")
-        self.assertEqual((work / "story.md").read_text().strip(), chapter.strip())
 
     def test_resume_refuses_changed_actual_api_model(self):
         root = self.root / "run"

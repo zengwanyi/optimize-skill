@@ -6,7 +6,7 @@ from dataclasses import replace
 from unittest.mock import patch
 from config.model_api import get_outline_api,get_model_api,use_model_api
 from skilltrain import agent
-from skilltrain.workflows import s6_outline_compact as c
+from skilltrain.workflows import s1_outline as c
 
 def sample():
  return {'集数':1,'标题':'交接','提纲':'顾安接收物品后将其锁好，对未经证实的指控提出质疑。对方没有拿出交接凭据，她决定保留物品，等有明确证据后再处理。',
@@ -29,6 +29,25 @@ class TestCompactOutline(unittest.TestCase):
   self.assertIn(good['提纲'],outline)
   self.assertEqual(json.loads((out/'样例_事实表.json').read_text()),good['事实表'])
   self.assertEqual(json.loads((out/'生成状态.json').read_text())['状态'],'完成')
+
+ def test_work_outline_exports_training_input_only_after_success(self):
+  root=Path(tempfile.mkdtemp(prefix='outline-training-link-'));work=root/'作品';work.mkdir()
+  (work/'ep01.txt').write_text('EP 1\n顾安保管钥匙。')
+  (work/'story.md').write_text('旧提纲')
+  out=root/'output';reply=json.dumps(sample(),ensure_ascii=False)
+  with patch.object(c.agent,'run_text',side_effect=[reply,'{"通过":true,"问题":[]}']):
+   c.main(['--work',str(work),'--out',str(out)])
+  self.assertEqual((work/'story.md').read_text(),(out/'作品_new.txt').read_text())
+  self.assertEqual(next(work.glob('.story.md.archive-*')).read_text(),'旧提纲')
+  from skilltrain.dataset import chapters_from
+  self.assertIn('顾安',chapters_from(work/'story.md',1,1))
+
+ def test_failed_outline_does_not_publish_partial_training_story(self):
+  root=Path(tempfile.mkdtemp(prefix='outline-training-failure-'));work=root/'作品';work.mkdir()
+  (work/'ep01.txt').write_text('EP 1\n顾安保管钥匙。')
+  with patch.object(c.agent,'run_text',side_effect=c.agent.AgentError('network')):
+   with self.assertRaises(c.agent.AgentError):c.main(['--work',str(work),'--out',str(root/'out')])
+  self.assertFalse((work/'story.md').exists())
 
  def test_future_or_missing_source_lines_are_rejected(self):
   sources={1:'EP 1\n顾安保管钥匙。',2:'EP 2\n归还钥匙。'}

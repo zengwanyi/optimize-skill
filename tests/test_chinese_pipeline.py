@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from skilltrain import dataset,memory,prompts
-from skilltrain.workflows import s1_diffuse,s2_forward
+from skilltrain.workflows import s2_forward
 
 class TestChinesePipeline(unittest.TestCase):
     def test_flat_source_blocks_episodes_but_allows_sibling_outline(self):
@@ -34,23 +34,10 @@ class TestChinesePipeline(unittest.TestCase):
         folder=Path(tempfile.mkdtemp(prefix='skilltrain-chinese-'))
         story=folder/'story.md';story.write_text('# Chapter 1:开场\n甲。\n\n# Chapter 2:冲突\n乙。\n')
         self.assertEqual(dataset.CHAPTER.findall(story.read_text()),['1','2'])
-        self.assertEqual(s1_diffuse.HEADING.match(story.read_text()).group(1),'1')
         self.assertNotIn('甲。',dataset.chapters_from(story,2,2))
         story.write_text('# Chapter 1: 开场\n甲。\n\n# Chapter 1: Old\n乙。\n')
         with self.assertRaises(SystemExit):dataset.chapters_from(story,1,1)
 
-    def test_old_chinese_header_cache_requires_explicit_regeneration(self):
-        root = Path(tempfile.mkdtemp(prefix="chapter-cache-"))
-        source = root / "ep01.txt"
-        source.write_text("EP 1\n原稿")
-        cached = root / ".cache/heavy/ch01.md"
-        cached.parent.mkdir(parents=True)
-        cached.write_text("# 第1章：旧缓存\n旧提纲")
-        with patch.object(s1_diffuse, "run_text") as api:
-            with self.assertRaisesRegex(s1_diffuse.AgentError, "--force"):
-                s1_diffuse.diffuse_episode(dataset.load(root), 1, source,
-                                          noise="heavy", model="deepseek_flash", timeout=10)
-        api.assert_not_called()
 
     def test_cards_require_rules_header_with_chinese_body(self):
         folder=Path(tempfile.mkdtemp(prefix='skilltrain-chinese-card-'))/'01_craft_elements';folder.mkdir()
@@ -62,8 +49,6 @@ class TestChinesePipeline(unittest.TestCase):
         self.assertTrue(memory.lint_entry(p))
 
     def test_prompts_require_chinese_and_do_not_inject_unrelated_foreign_settings(self):
-        heavy=prompts.render('diffuse_heavy',episode_number=3,screenplay='原稿')
-        self.assertIn('# Chapter 3:',heavy);self.assertIn('简体中文',heavy)
         for name in ['forward','forward_no_skill']:
             text=(prompts.PROMPT_DIR/(name+'.md')).read_text()
             self.assertIn('简体中文',text)

@@ -5,6 +5,7 @@ from pathlib import Path
 from config.model_api import get_outline_api,use_model_api
 from config import model as model_config
 from skilltrain import agent,prompts,dataset
+from skilltrain.files import archive
 
 def save(path,value):
  path.parent.mkdir(parents=True,exist_ok=True)
@@ -142,7 +143,7 @@ def run(sources,name,out,check=None):
  return out
 
 def main(argv=None):
- parser=argparse.ArgumentParser(description=__doc__)
+ parser=argparse.ArgumentParser(prog="python -m skilltrain outline",description=__doc__)
  group=parser.add_mutually_exclusive_group(required=True);group.add_argument('--source',type=Path);group.add_argument('--work',type=Path)
  parser.add_argument('--name');parser.add_argument('--out',type=Path);args=parser.parse_args(argv)
  if args.source:
@@ -153,6 +154,10 @@ def main(argv=None):
  else:
   work=dataset.load(args.work);sources={n:p.read_text() for n,p in work.human_episodes().items()};name=args.name or work.name
  out=args.out or Path('output/dagang')/(name+'_new')
- run(sources,name,out)
+ result=run(sources,name,out)
+ if args.work:
+  text=(result/f"{name}_new.txt").read_text()
+  if work.story_path.exists() and work.story_path.read_text()!=text:archive(work.story_path)
+  work.story_path.write_text(text)
 
 if __name__=='__main__':main()

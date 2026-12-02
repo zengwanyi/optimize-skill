@@ -260,7 +260,7 @@ def main(argv: list[str] | None = None) -> None:
                          "give them distinct basenames")
     for work in works:
         if not work.story_path.exists():
-            raise SystemExit(f"{work.story_path} is missing -- run python -m skilltrain diffuse first")
+            raise SystemExit(f"{work.story_path} is missing -- run python -m skilltrain outline --work <作品目录> first")
 
     config = {"works": sorted(w.name for w in works),
               "episodes_per_step": args.episodes_per_step,

@@ -16,7 +16,6 @@ _SLOT = re.compile(r"\{\{(\w+)\}\}")
 
 def render(name: str, **values: object) -> str:
     """Fill `prompts/<name>.md`. Every slot must be given a value."""
-    name = {"forward_zh": "forward", "forward_zh_no_skill": "forward_no_skill"}.get(name, name)
     template = (PROMPT_DIR / f"{name}.md").read_text(encoding="utf-8")
     missing = {slot for slot in _SLOT.findall(template)} - set(values)
     if missing:

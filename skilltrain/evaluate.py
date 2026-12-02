@@ -122,16 +122,16 @@ def prepare_inputs(run, before, after, outline, first, last):
     (run / "blind-review-key.json").write_text(json.dumps(plan["key"], ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run', type=Path, default=Path(os.environ.get('SKILLTRAIN_JUDGE_RUN', str(ROOT / 'runs/compare-example-deepseek'))))
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="python -m skilltrain evaluate", description=__doc__)
+    parser.add_argument('--run', type=Path, default=Path(os.environ.get('SKILLTRAIN_JUDGE_RUN', str(ROOT / 'output/evaluate'))))
     parser.add_argument('--before', type=Path, help='无技能改写稿所在的 scripts/ 目录')
     parser.add_argument('--after', type=Path, help='有技能改写稿所在的 scripts/ 目录')
     parser.add_argument('--outline', type=Path, help='统一使用 # Chapter N: 标题的大纲')
     parser.add_argument('--first', type=int, default=1)
     parser.add_argument('--last', type=int, default=5)
     parser.add_argument('--prepare-only', action='store_true')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.first < 1 or args.last < args.first:
         parser.error('集数范围无效')
     provided = [args.before, args.after, args.outline]

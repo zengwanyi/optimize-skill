@@ -20,7 +20,4 @@ runs/
 
 /test/
 
-/scripts/*
-!/scripts/judge_example.py
-!/scripts/judge_chinese.py
-!/scripts/judge_rural_first10.py
+/scripts/

@@ -36,8 +36,8 @@ class TestCLI(unittest.TestCase):
 
     def test_all_stage_help_uses_public_command(self):
         for command, option in {
-            "prepare": "--text", "diffuse": "--noise", "forward": "--pool",
-            "loss": "--scripts", "backward": "--batch", "train": "--init-pool",
+            "prepare": "--text", "outline": "--source", "forward": "--pool",
+            "evaluate": "--before", "train": "--init-pool",
         }.items():
             with self.subTest(command=command):
                 result = self.command(command, "--help")
@@ -47,7 +47,7 @@ class TestCLI(unittest.TestCase):
 
     def test_invalid_command_and_stage_arguments_fail(self):
         for args in [("unknown",), ("train",), ("prepare", "--unknown"),
-                     ("evaluate",), ("evaluate-paper",), ("evaluate-six",)]:
+                     ("diffuse",), ("evaluate-paper",), ("evaluate-six",)]:
             with self.subTest(args=args):
                 result = self.command(*args)
                 self.assertEqual(result.returncode, 2)

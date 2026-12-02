@@ -7,11 +7,9 @@ from importlib import import_module
 
 COMMANDS = {
     "prepare": ("s0_prepare_data", "Extract text and split it into episodes"),
-    "diffuse": ("s1_diffuse", "Build story outlines from human scripts"),
-    "outline": ("s6_outline_compact", "生成压缩中文提纲与独立事实表（Flash，无thinking）"),
+    "outline": ("s1_outline", "生成压缩中文提纲与独立事实表（Flash，无thinking）"),
     "forward": ("s2_forward", "Reconstruct scripts using the skill library"),
-    "loss": ("s3_loss", "Compare reconstructions with human scripts"),
-    "backward": ("s4_backward", "Update the skill library from feedback"),
+    "evaluate": ("evaluate", "AB盲评、位置互换和逐集汇总"),
     "train": ("s5_train", "Run or resume the complete training loop"),
 }
 
@@ -32,7 +30,7 @@ def main(argv: list[str] | None = None) -> None:
         parser.print_help()
         return
     module_name, _ = COMMANDS[args.command]
-    module = import_module(f".workflows.{module_name}", package="skilltrain")
+    module = import_module(".evaluate" if module_name == "evaluate" else f".workflows.{module_name}", package="skilltrain")
     module.main(args.args)
 
 

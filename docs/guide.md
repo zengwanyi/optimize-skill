@@ -1,83 +1,84 @@
-# Usage guide
+# 使用说明
 
-Run commands from the project root. Run settings live in [`config/model.py`](../config/model.py); local credentials and endpoints live in [`config/model_api.py`](../config/model_api.py).
+所有命令在项目根目录执行。模型和训练参数编辑 `config/model.py`，密钥、接口地址和实际模型名称映射编辑本地 `config/model_api.py`。
 
-## Prepare source episodes
+## 数据与提纲
 
-```text
-data/<text-name>/
-├── ep01.txt
-├── ep02.txt
-├── story.md
-└── .cache/heavy/ch01.md
-```
-
-Place existing episode TXT files directly in the work directory, without a `human/` subdirectory. The first line of each episode is `EP n`. Extract Word documents to TXT first. Long TXT and PDF inputs can be split at scene boundaries:
+已有分集直接放入 `data/作品名/ep01.txt` 等文件。PDF 或普通长剧本也可先整理：
 
 ```bash
-python -m skilltrain prepare --text /path/to/example.txt --episodes 20
-python -m skilltrain diffuse --work data/example --noise heavy
+python -m skilltrain prepare --text 原稿.txt --work data/作品名 --episodes 20
 ```
 
-Without `--work`, preparation writes to `data/<source filename without extension>/`. Check the episode boundaries before training. Re-splitting archives old episode files, outlines and caches, preserving source documents and unrelated files. `diffuse --only 1` only writes the chapter cache; omit `--only` to assemble `story.md`. `--force` regenerates selected outlines.
-
-## Train
+自动分集依据场景边界，处理后应核对集数和边界。已有分集的原稿无需重新切分。PDF 输入使用 `--pdf`，并需要安装 `pdftotext`。
 
 ```bash
-python -m skilltrain train --work data/example \
-  --run-id demo --steps 4 --episodes-per-step 5 --epochs 1
+python -m skilltrain outline --work data/作品名
 ```
 
-Repeat `--work` for multiple works. Each step reconstructs episodes, produces loss feedback, reduces grouped feedback, and updates one shared skill library. `--workers` and `--group-size` default to 4. `--group-size 0` groups all works together. `--require-all-works` stops before updating if any work fails.
+输出默认位于 `output/dagang/作品名_new/`：
 
-The writer can access only the outline, skill library and its own outputs. Source episodes and loss reports are blocked. Loss feedback remains part of training. Independent judge scripts are available and do not run automatically during training.
+- `作品名_new.txt`：只有提纲。
+- `作品名_事实表.json`：截至最新已完成集的有效事实与认知边界。
+- `作品名_历史变更.jsonl`：失效、纠正和已解问题的历史。
+- `.记录/`：逐集请求、模型回复与核查记录。
+- `生成配置.json`、`生成状态.json`：实际配置、输入校验和进度。
 
-## Output locations
+支持对按 `EP 1`、`EP 2` 等分集的合并 TXT 使用 `--source 文件.txt`。此方式只生成输出文件；`--work` 方式还会在整部成功后写入作品目录的 `story.md`，供训练和重构使用。更新已有不同内容的 `story.md` 时先归档旧文件。
 
-Runs default to `runs/<run-id>/`; override the parent with `--runs-dir`.
+生成按集进行，模型只接收当前集、上一集和此前有效事实。观众认知与角色认知分别记录，未揭露秘密保留为问题。生成后进行结构检查与模型核查，再保存结果。模型核查仍可能误判，不能保证任意剧本完全不泄密。
 
-| Path within a run | Contents |
-| --- | --- |
-| `memory/` | Cumulative skill cards and independent Git history |
-| `input/<work>.md` | Frozen training outline |
-| `config.json` | Run settings |
-| `loss/epoch_XX/step_XX/` | Per-work loss reports, prompt records and grouped feedback |
-| `epoch_XX/step_XX/<work>/scripts/epNN.txt` | Reconstructed episodes |
-| `epoch_XX/step_XX/<work>/forward*` | Prompt, JSONL log, trajectory and read trace |
-| `epoch_XX/step_XX/backward/gNN/` | Update inputs, logs, before/after snapshots, patch, lint report and completion commit |
+相同配置、提示词和输入可续跑；发生变化时使用新的 `--out` 目录。失败回复保留，续跑从上一版模型回复继续修订。
 
-Reconstruction scripts are generated before the corresponding skill update. They are not a complete rewrite using the final library. To generate that rewrite after training:
+## 训练
+
+训练前为每部作品完成 `outline --work`。多部作品重复传入 `--work`，共同更新一个技能库：
 
 ```bash
-python -m skilltrain forward --work data/example \
-  --pool runs/demo/memory --out output/example --first 1 --last 20
+python -m skilltrain train --work data/作品甲 --work data/作品乙 \
+  --work data/作品丙 --work data/作品丁 --require-all-works --run-id experiment01
 ```
 
-The rewritten scripts are `output/example/scripts/epNN.txt`; prompts and logs live beside `scripts/`. The skill library remains at `runs/demo/memory/`. Use `--no-skill` instead of `--pool` to generate without skills. Neither command performs scoring.
+训练内部顺序为：依据提纲和当前技能重构 → 对照原稿分析差异 → 合并多部剧的共同反馈 → 更新共享技能卡。每个 step 处理每部作品相同的集数区间；每个 epoch 从第一段重新开始。
 
-## Skills, resuming and configuration
+`TRAIN` 中默认 `steps=4`、`episodes_per_step=5`、`epochs=1`、`group_size=4`、`workers=4`。这适用于4部各20集的作品、每轮4次共享更新。集数不满整步时，当前代码不会自动处理尾部，需先调整每步集数或实现尾集调度。
 
-Skill cards live in `00_general_rules/`, `01_craft_elements/`, and `02_genre_specifics/`. Each Markdown card starts with YAML `description`, followed by `## Rules`. Defaults limit cards to 50 lines, 4800 body characters and 800 description characters. Completion requires linting and a Git commit.
+相同参数与运行编号可续跑；模型、语言、数据等关键配置变化时需要新编号。训练不会重新生成提纲。`--require-all-works` 要求当前批次所有作品成功后再更新技能；`--no-backward` 可冻结技能，`--init-pool` 可指定已有技能库作为起点。
 
-Re-run the same training command to resume. Changed pinned settings require a different run ID. `--init-pool` copies a seed library; `--no-backward` freezes it. Model selectors include `deepseek_flash`, `deepseek_v4_pro`, and `GPT_6.1_sol`; choose one with `--model`. Training uses the training profile from the API configuration.
+输出位于 `runs/<运行编号>/`。最终技能库在 `memory/`，各步重构稿和技能变更分别保留。`steps` 和 `epochs` 控制更新次数，不是大模型权重训练参数。
 
-Supported commands are `prepare`, `diffuse`, `forward`, `loss`, `backward`, and `train`. Use `python -m skilltrain <command> --help` for individual options. Templates live in `prompts/`.
-
-## Offline checks and archives
+## 重构与评估
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+python -m skilltrain forward --work data/作品名 --pool runs/experiment01/memory \
+  --out output/作品名 --first 1 --last 20
 ```
 
-Tests mock model calls and retain fixtures in the system temporary directory. Normal Python execution may create `__pycache__`. Reruns archive replaced artifacts as `.name.archive-<identifier>` rather than automatically deleting them.
-
-## Optional judges
-
-`judge_example.py`, `judge_chinese.py`, and `judge_rural_first10.py` retain the upstream names and blind-scoring logic from [zengwanyi/optimize-skill](https://github.com/zengwanyi/optimize-skill). They use `EVALUATE["model"]` in `config/model.py` and the corresponding local provider configuration.
+`--no-skill` 可代替 `--pool`，用于生成无技能对照。重构只读取提纲及指定技能，不读取原稿、差异报告或其他训练重构稿。
 
 ```bash
-python scripts/judge_example.py --before output/empty/scripts --after output/trained/scripts \
-  --outline data/example/story.md --run runs/judge-example --first 1 --last 20
+python -m skilltrain evaluate --before output/无技能/scripts \
+  --after output/有技能/scripts --outline data/作品名/story.md \
+  --run output/作品名/evaluate --first 1 --last 20
 ```
 
-`--prepare-only` freezes inputs without calling a model. The other two judges retain their upstream historical experiment layouts. Judging is opt-in and never starts automatically after training. Outline headers use `# Chapter N:`, and skill bodies use `## Rules`; Chinese prose is supported.
+评估对同一集随机安排匿名标签，并分别以 AB、BA 顺序比较；核对原文引证和评分范围，输出逐集分数、整体偏好及汇总。`--prepare-only` 只冻结输入，不发起评估。`EVALUATE` 单独选择评估模型，复用相应提供商的密钥和接口地址。
+
+## 提示词与配置
+
+| 文件或配置 | 用途 |
+|---|---|
+| `prompts/new.md` | 压缩提纲与事实表更新 |
+| `prompts/new_review.md` | 事实与知情边界核查 |
+| `prompts/forward.md` | 使用技能重构 |
+| `prompts/forward_no_skill.md` | 无技能重构 |
+| `prompts/loss.md` | 原稿与重构的差异反馈 |
+| `prompts/reduce.md` | 合并多部作品的反馈 |
+| `prompts/backward.md` | 根据反馈更新技能 |
+| `prompts/memory_policy.md` | 技能卡格式和容量限制 |
+| `TRAIN` | 整个训练循环的共享模型、调度及超时 |
+| `OUTLINE`、`REWRITE`、`EVALUATE` | 三个独立阶段的运行参数 |
+
+`DEFAULT` 提供 DeepSeek 的默认值，`OPENAI` 控制 OpenAI 默认推理级别与预算。各阶段配置在下一次启动时读取，显式命令行参数优先。`max_tokens` 是回复上限，正文目标长度由提示词和检查规则控制。运行记录只保存公开参数。
+
+章节标题统一为 `# Chapter N: 中文标题`，剧本文件首行为 `EP N`，技能卡正文标题为 `## Rules`，正文和说明使用中文。

@@ -136,8 +136,6 @@ class TestPoolGit(TempCase):
 class TestPrompts(unittest.TestCase):
     def test_every_template_renders(self):
         slots = {
-            "diffuse_heavy": dict(episode_number=1, screenplay="INT. ROOM - DAY"),
-            "diffuse_light": dict(episode_number=1, screenplay="INT. ROOM - DAY"),
             "forward": dict(episode_range="1-5", episode_count=5, pool_dir="/p",
                             memory_headers="none", output_paths="- /a", story_path="/s",
                             chapters="# Chapter 1"),
