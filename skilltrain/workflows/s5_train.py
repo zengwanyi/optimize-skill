@@ -35,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import s2_forward, s3_loss, s4_backward
-from skilltrain import dataset, memory, run as runlib
+from skilltrain import dataset, memory, prompts, run as runlib
 from contextvars import copy_context
 from config import model as model_config
 from config.model_api import get_training_api, use_model_api
@@ -274,6 +274,7 @@ def main(argv: list[str] | None = None) -> None:
               "group_size": args.group_size,
               "init_pool": str(args.init_pool.resolve()) if args.init_pool else None}
     config["parameters"] = effective
+    config["prompts"] = prompts.fingerprints(["forward", "forward_no_skill", "loss", "reduce", "backward", "memory_policy"])
     run_id = args.run_id or runlib.auto_run_id(config)
     run = runlib.open_run(args.runs_dir.resolve() / run_id, config)
     print(f"run: {run.root}", flush=True)

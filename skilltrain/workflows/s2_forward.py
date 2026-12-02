@@ -53,11 +53,8 @@ def run(*, work: dataset.Work, out_dir: Path, pool: Path | None, first: int, las
     for path in wanted:
         archive(path)
 
-    prompt_name = "forward"
-    if pool is None:
-        prompt_name += "_no_skill"
-    prompt = prompts.render(
-        prompt_name,
+    prompt = prompts.render_selected(
+        "forward_no_skill" if pool is None else "forward",
         episode_range=f"{first}-{last}",
         episode_count=last - first + 1,
         pool_dir=pool,

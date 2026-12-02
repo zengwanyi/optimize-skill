@@ -59,7 +59,7 @@ def reduce(*, samples: list[dict], out_path: Path, model: str = "deepseek_flash"
         text = Path(sample["loss_report"]).read_text(encoding="utf-8")
         sections.append(f"## {sample['work']}（集数 "
                         f"{sample['first']}-{sample['last']}）\n\n{text.strip()}")
-    prompt = prompts.render("reduce", n=len(samples),
+    prompt = prompts.render_selected("reduce", n=len(samples),
                             reports_section="\n\n".join(sections))
     names = ", ".join(s["work"] for s in samples)
     print(f"[reduce] {names}, prompt {len(prompt):,} chars", flush=True)
@@ -127,13 +127,13 @@ def run(*, pool: Path, samples: list[dict], out_dir: Path, label: str,
 
     subject = f"训练更新 {label}"
     body = "\n".join(f"{s['work']} ep{s['first']:02d}-{s['last']:02d}" for s in samples)
-    prompt = prompts.render(
+    prompt = prompts.render_selected(
         "backward",
         pool_dir=pool,
         batch_section=batch_section(samples, summary),
         memory_headers=memory.headers(pool),
         lint_section=lint_section(pool, lint_report),
-        memory_policy=prompts.render(
+        memory_policy=prompts.render_selected(
             "memory_policy",
             folder_guide=memory.folder_guide(),
             body_heading=memory.BODY_HEADING,

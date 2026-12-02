@@ -42,7 +42,7 @@ DEFAULT_GROUP_SIZE = 4
 # Changing any of these mid-run would make the pool's history meaningless, so a
 # resume that disagrees on them stops instead of silently continuing.
 PINNED = ("works", "episodes_per_step", "model", "no_backward", "init_pool",
-          "group_size", "backend", "api_model", "api_base_url", "thinking", "max_tokens", "language", "require_all_works")
+          "group_size", "backend", "api_model", "api_base_url", "thinking", "max_tokens", "language", "require_all_works", "prompts")
 
 
 @dataclass(frozen=True)

@@ -17,7 +17,7 @@ class TestCompactOutline(unittest.TestCase):
  def test_retry_repairs_model_draft_and_keeps_facts_out_of_outline(self):
   out=Path(tempfile.mkdtemp(prefix='compact-outline-check-'))
   good=sample();long=deepcopy(good);long['提纲']='这是一段重复的剧情介绍。'*40
-  replies=[json.dumps(long,ensure_ascii=False),json.dumps(good,ensure_ascii=False),'{"通过":true,"问题":[]}']
+  replies=[json.dumps(long,ensure_ascii=False),json.dumps(good,ensure_ascii=False)]
   with patch.object(c.agent,'run_text',side_effect=replies) as call:
    c.run({1:'EP 1\n顾安保管钥匙。'},'样例',out)
   repair=call.call_args_list[1].args[0]
@@ -30,12 +30,28 @@ class TestCompactOutline(unittest.TestCase):
   self.assertEqual(json.loads((out/'样例_事实表.json').read_text()),good['事实表'])
   self.assertEqual(json.loads((out/'生成状态.json').read_text())['状态'],'完成')
 
+ def test_renamed_prompt_is_used_without_a_review_call(self):
+  out=Path(tempfile.mkdtemp(prefix='outline-no-review-'))
+  raw=json.dumps(sample(),ensure_ascii=False)
+  with patch.object(c.agent,'run_text',return_value=raw) as call:
+   c.run({1:'EP 1\n顾安保管钥匙。'},'样例',out)
+  call.assert_called_once()
+  prompt=call.call_args.args[0]
+  self.assertIn('目标5—8条',prompt)
+  self.assertIn('不超过40字',prompt)
+  self.assertFalse(list(out.rglob('核查*.txt')))
+  config=json.loads((out/'生成配置.json').read_text())
+  self.assertEqual(config['prompt'],'diffuse_fact')
+  self.assertNotIn('review',config['parameters'])
+  self.assertEqual(json.loads((out/'样例_事实表.json').read_text()),sample()['事实表'])
+  self.assertFalse((out/'样例_事实表.txt').exists())
+
  def test_work_outline_exports_training_input_only_after_success(self):
   root=Path(tempfile.mkdtemp(prefix='outline-training-link-'));work=root/'作品';work.mkdir()
   (work/'ep01.txt').write_text('EP 1\n顾安保管钥匙。')
   (work/'story.md').write_text('旧提纲')
   out=root/'output';reply=json.dumps(sample(),ensure_ascii=False)
-  with patch.object(c.agent,'run_text',side_effect=[reply,'{"通过":true,"问题":[]}']):
+  with patch.object(c.agent,'run_text',side_effect=[reply]):
    c.main(['--work',str(work),'--out',str(out)])
   self.assertEqual((work/'story.md').read_text(),(out/'作品_new.txt').read_text())
   self.assertEqual(next(work.glob('.story.md.archive-*')).read_text(),'旧提纲')

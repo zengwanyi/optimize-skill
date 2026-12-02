@@ -45,14 +45,14 @@ def run(*, work: dataset.Work, scripts_dir: Path, report_path: Path,
 
     fields = dict(work=work.name, episode_range=f"{first}-{last}",
                   model_scripts=written)
-    prompt = prompts.render("loss", human_scripts=human, **fields)
+    prompt = prompts.render_selected("loss", human_scripts=human, **fields)
 
     report_path.parent.mkdir(parents=True, exist_ok=True)
     # Archive the prompt with the human screenplay left out. Keeping a verbatim
     # copy of the answer key inside the run directory is how a later epoch's
     # closed-book writer would find it.
     report_path.with_name(f"{report_path.stem}_prompt.md").write_text(
-        prompts.render("loss", human_scripts="[归档中已省略人类原稿]", **fields),
+        prompts.render_selected("loss", human_scripts="[归档中已省略人类原稿]", **fields),
         encoding="utf-8")
 
     print(f"[loss] {work.name} ep{first:02d}-{last:02d}, "

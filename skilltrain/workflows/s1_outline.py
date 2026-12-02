@@ -83,14 +83,14 @@ def validate(d,n,sources,old,retired):
  if errors:raise ValueError('\n'.join(errors))
  return d
 
-def run(sources,name,out,check=None):
+def run(sources,name,out):
  settings=model_config.get("outline")
- if check is None:check=settings["review"]
  if sorted(sources)!=list(range(1,len(sources)+1)):raise ValueError('需要从第一集开始的连续原稿')
  api=get_outline_api();out=out.resolve();out.mkdir(parents=True,exist_ok=True)
- template=(prompts.PROMPT_DIR/'new.md').read_text()
- config={'schema':'compact-outline-v1','source_hashes':{str(n):digest(t) for n,t in sources.items()},'prompt_sha256':digest(template),
-         'model':api.api_model,'thinking':api.thinking,'max_tokens':api.max_tokens,'base_url':api.base_url,'review':check,'parameters':settings}
+ prompt_name=prompts.selected('outline')
+ template=(prompts.PROMPT_DIR/f'{prompt_name}.md').read_text()
+ config={'schema':'compact-outline-v2-no-review','source_hashes':{str(n):digest(t) for n,t in sources.items()},'prompt_sha256':digest(template),
+         'model':api.api_model,'thinking':api.thinking,'max_tokens':api.max_tokens,'base_url':api.base_url,'prompt':prompt_name,'parameters':settings}
  cfgpath=out/'生成配置.json'
  if cfgpath.exists() and json.loads(cfgpath.read_text())!=config:raise ValueError('本目录已有不同配置或输入，请使用新的输出文件夹')
  save(cfgpath,config);old=empty();retired=set();chapters=[];history=[]
@@ -101,31 +101,22 @@ def run(sources,name,out,check=None):
   else:
    refs={ref for f in old['事实'] for ref in f['来源']}
    memory={**old,'已归档编号':sorted(retired),'历史证据':{r:evidence(r,sources,n-1) for r in sorted(refs)}}
-   base=prompts.render('new',episode_number=n,screenplay=numbered(n,source),previous_screenplay=numbered(n-1,sources[n-1]) if n>1 else '无，第一集。',fact_memory=json.dumps(memory,ensure_ascii=False,separators=(',',':')))
+   base=prompts.render_selected('outline',episode_number=n,screenplay=numbered(n,source),previous_screenplay=numbered(n-1,sources[n-1]) if n>1 else '无，第一集。',fact_memory=json.dumps(memory,ensure_ascii=False,separators=(',',':')))
    issue='';draft='';start=1
    prior=sorted(case.glob('回复_*.txt'),key=lambda p:int(p.stem.split('_')[-1]))
    if prior:
     last=prior[-1];draft=last.read_text();start=int(last.stem.split('_')[-1])+1
     try:
      validate(parse(draft),n,sources,old,retired)
-     errorpath=case/f'问题_{start-1}.txt';issue=errorpath.read_text() if errorpath.exists() else '上次生成未完成核查，请保持原稿依据并重试'
+     errorpath=case/f'问题_{start-1}.txt';issue=errorpath.read_text() if errorpath.exists() else '上次生成未保存完成，请保持原稿依据并重试'
     except ValueError as e:issue=str(e)
    for attempt in range(start,start+settings["attempts"]):
-    prompt=base+'\n最后核对：提纲字段含标点控制在180字左右，只写关键因果、行动和结尾，不超过300字。每条事实最多3个来源。'+('\n此前校验问题（全部修正）：'+issue+'。修订下方上一版JSON，只修正明确错误，保留正确字段及编号，不要重新扩写正文。重新输出完整JSON，不得补写未来答案。\n待修订JSON：'+draft if issue else '')
+    prompt=base+('\n此前校验问题（全部修正）：'+issue+'。修订下方上一版JSON，只修正明确错误，保留正确字段及编号，不要重新扩写正文。重新输出完整JSON，不得补写未来答案。\n待修订JSON：'+draft if issue else '')
     (case/f'请求_{attempt}.txt').write_text(prompt)
     with use_model_api(api):raw=agent.run_text(prompt,model=api.api_model,timeout=settings["timeout"],retries=settings["retries"],min_chars=80)
     response=case/f'回复_{attempt}.txt';response.write_text(raw);draft=raw
     try:
      d=validate(parse(raw),n,sources,old,retired)
-     if check:
-      allrefs={r for f in d['事实表']['事实']+old['事实'] for r in f['来源']}
-      payload={'本集':n,'当前原稿':source,'上一集':sources.get(n-1,''),'历史证据':{r:evidence(r,sources,n) for r in allrefs},'上一步状态':old,'候选输出':d}
-      review=prompts.render('new_review',payload=json.dumps(payload,ensure_ascii=False)).rstrip('\n')
-      (case/f'核查请求_{attempt}.txt').write_text(review)
-      with use_model_api(api):reviewraw=agent.run_text(review,model=api.api_model,timeout=settings["timeout"],retries=settings["retries"],min_chars=10)
-      (case/f'核查回复_{attempt}.txt').write_text(reviewraw);verdict=parse(reviewraw)
-      if type(verdict.get('通过')) is not bool or not isinstance(verdict.get('问题'),list):raise ValueError('核查结果结构无效')
-      if not verdict['通过'] or verdict['问题']:raise ValueError('核查发现：'+str(verdict['问题']))
     except ValueError as e:
      error=str(e);issue=error;(case/f'问题_{attempt}.txt').write_text(error);continue
     save(cached,d);save(case/'来源记录.json',{'模型':api.api_model,'thinking':api.thinking,'回复':str(response),'回复sha256':digest(raw)})
