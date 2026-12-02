@@ -1,0 +1,394 @@
+{
+  "libraries": [
+    {
+      "source": "emotion",
+      "archive": "memory_emotion.zip",
+      "archive_sha256": "644b4cedfec7a020b86ede899c62d8de96d0f63b4f371bed4cd318bc2901d193",
+      "card_count": 13,
+      "cards": [
+        {
+          "path": "00_general_rules/audience-supplies-gaps.md",
+          "archive_member": "memory_emotion/00_general_rules/audience-supplies-gaps.md",
+          "raw_sha256": "e37383b12fff777ab4b57dffb28d7331b210768ed2608ec9549bd7811185b3ff",
+          "normalized_sha256": "e37383b12fff777ab4b57dffb28d7331b210768ed2608ec9549bd7811185b3ff"
+        },
+        {
+          "path": "00_general_rules/short-form-episode-contract.md",
+          "archive_member": "memory_emotion/00_general_rules/short-form-episode-contract.md",
+          "raw_sha256": "a30d617c364445a4738d1bc27b4c008296771f06b0b8d380ab149bf15fa9c0c0",
+          "normalized_sha256": "a30d617c364445a4738d1bc27b4c008296771f06b0b8d380ab149bf15fa9c0c0"
+        },
+        {
+          "path": "02_genre_specifics/serialized-thriller.md",
+          "archive_member": "memory_emotion/02_genre_specifics/serialized-thriller.md",
+          "raw_sha256": "41633f20c1bdc130f037a4bdf73f873b7152146524d70b7e326bbb235b817c12",
+          "normalized_sha256": "41633f20c1bdc130f037a4bdf73f873b7152146524d70b7e326bbb235b817c12"
+        },
+        {
+          "path": "02_genre_specifics/female-power-reversal.md",
+          "archive_member": "memory_emotion/02_genre_specifics/female-power-reversal.md",
+          "raw_sha256": "17a0e6722ae3f6b01854d439f747b9d53f756f242de0ae4ccb3d9369d2af74fa",
+          "normalized_sha256": "17a0e6722ae3f6b01854d439f747b9d53f756f242de0ae4ccb3d9369d2af74fa"
+        },
+        {
+          "path": "02_genre_specifics/urban-status-revenge.md",
+          "archive_member": "memory_emotion/02_genre_specifics/urban-status-revenge.md",
+          "raw_sha256": "cef8db432f04e533f1729c26cd2332720b18608340d3349c010286063aeb1817",
+          "normalized_sha256": "cef8db432f04e533f1729c26cd2332720b18608340d3349c010286063aeb1817"
+        },
+        {
+          "path": "02_genre_specifics/vo-driven-comeback.md",
+          "archive_member": "memory_emotion/02_genre_specifics/vo-driven-comeback.md",
+          "raw_sha256": "15b7ee62e2bfcb9640c42a2b2e99ea86879185bcc7c76192151b0fa7b2d95ad5",
+          "normalized_sha256": "15b7ee62e2bfcb9640c42a2b2e99ea86879185bcc7c76192151b0fa7b2d95ad5"
+        },
+        {
+          "path": "01_craft_elements/scene-cut-rhythm.md",
+          "archive_member": "memory_emotion/01_craft_elements/scene-cut-rhythm.md",
+          "raw_sha256": "e736ee1bc2060719c5c2862d24b9efc06585723d731fb8bbf4fe1edbe5d8f4e7",
+          "normalized_sha256": "e736ee1bc2060719c5c2862d24b9efc06585723d731fb8bbf4fe1edbe5d8f4e7"
+        },
+        {
+          "path": "01_craft_elements/dialogue-line-economy.md",
+          "archive_member": "memory_emotion/01_craft_elements/dialogue-line-economy.md",
+          "raw_sha256": "fda516a9ab4d68e8ba100bba3a6f4bd43bb8b1ca541d17a8e72ec4f6eb8b4d30",
+          "normalized_sha256": "fda516a9ab4d68e8ba100bba3a6f4bd43bb8b1ca541d17a8e72ec4f6eb8b4d30"
+        },
+        {
+          "path": "01_craft_elements/exposition-channels.md",
+          "archive_member": "memory_emotion/01_craft_elements/exposition-channels.md",
+          "raw_sha256": "f53e355d349173c6a13930342180be993b6d2f1ad19c1cd6074a91ccc848cd11",
+          "normalized_sha256": "f53e355d349173c6a13930342180be993b6d2f1ad19c1cd6074a91ccc848cd11"
+        },
+        {
+          "path": "01_craft_elements/montage-accumulation.md",
+          "archive_member": "memory_emotion/01_craft_elements/montage-accumulation.md",
+          "raw_sha256": "a9d4231383fbfc9fe0b950c5719c63c16fa9f34ba24ba28832d7150278daa32e",
+          "normalized_sha256": "a9d4231383fbfc9fe0b950c5719c63c16fa9f34ba24ba28832d7150278daa32e"
+        },
+        {
+          "path": "01_craft_elements/dialogue-as-speech.md",
+          "archive_member": "memory_emotion/01_craft_elements/dialogue-as-speech.md",
+          "raw_sha256": "e65ae74a7ef72b7fd1f7bfa8637ba027fb17219d5d3764f4969909c114581b67",
+          "normalized_sha256": "e65ae74a7ef72b7fd1f7bfa8637ba027fb17219d5d3764f4969909c114581b67"
+        },
+        {
+          "path": "01_craft_elements/playable-action.md",
+          "archive_member": "memory_emotion/01_craft_elements/playable-action.md",
+          "raw_sha256": "47a066344f3487ef333f2548fb43bba146b6c83b22d500218e380fc6bf21110d",
+          "normalized_sha256": "47a066344f3487ef333f2548fb43bba146b6c83b22d500218e380fc6bf21110d"
+        },
+        {
+          "path": "01_craft_elements/concrete-stakes.md",
+          "archive_member": "memory_emotion/01_craft_elements/concrete-stakes.md",
+          "raw_sha256": "85f5903293290f7604e224afeb8823d0987048a92d137971215248c55ef21d5f",
+          "normalized_sha256": "85f5903293290f7604e224afeb8823d0987048a92d137971215248c55ef21d5f"
+        }
+      ]
+    },
+    {
+      "source": "nixi",
+      "archive": "nixiskill.zip",
+      "archive_sha256": "fc86418d208234b935c679ce55278120ab95f4de6a937e0f4cb12c812db76dc1",
+      "card_count": 24,
+      "cards": [
+        {
+          "path": "00_general_rules/scene-heading-filmability.md",
+          "archive_member": "逆袭skill/共享技能库/00_general_rules/scene-heading-filmability.md",
+          "raw_sha256": "8868e159a47e75db897fb436e7ed578a31e3795cf0c0a61f51e90da7142e9a68",
+          "normalized_sha256": "68eafd93a90078198724e9db9573e3a756ba262fc8c8cba7da78db44148651b5"
+        },
+        {
+          "path": "00_general_rules/story-fidelity.md",
+          "archive_member": "逆袭skill/共享技能库/00_general_rules/story-fidelity.md",
+          "raw_sha256": "1b09ec13ae5122b7773c0a436d7b54ebffcfe111cad4407411587b6582dcb2f7",
+          "normalized_sha256": "67eabbc76f25c72b0401dab6a409638677c7524f512236568c6e59311b54e06f"
+        },
+        {
+          "path": "01_craft_elements/actionable-action-lines.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/actionable-action-lines.md",
+          "raw_sha256": "d74a41562acf58466ed5ad13dbbd94ce8fbd0c2771f435d20cd8a739e7359ca9",
+          "normalized_sha256": "69036f7f4c22b9cdc59d6de6069d39fbd556714b62da748ac70dfc88cbdd0e22"
+        },
+        {
+          "path": "01_craft_elements/boundary-statement-line.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/boundary-statement-line.md",
+          "raw_sha256": "0e89e139b76c1016a9f9c22fd2829768981bd8bb32c8374a04f2edf8e2e43074",
+          "normalized_sha256": "b95a1fb37bcdb09650f326e5d8e2aaf13d83346e257b6c2042708a68dc4d205e"
+        },
+        {
+          "path": "01_craft_elements/camera-continuity-blocking.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/camera-continuity-blocking.md",
+          "raw_sha256": "b903a91ed07b407d3e03f26b44fdb10cdfafeac6b28389731b20fdd7dfcdc778",
+          "normalized_sha256": "166193b96375a421db8824a1e46c28426740ed83f0a4f7d71f799870ee1c74e8"
+        },
+        {
+          "path": "01_craft_elements/comeback-opponent-collapse-stages.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/comeback-opponent-collapse-stages.md",
+          "raw_sha256": "bfbadfc157cc294d23e609ca472687e816aea7f196ed3d978a580df663047876",
+          "normalized_sha256": "eaf528bd88f5d4a0afb0849c7f5eb40219f68f316ce96812bdfcee3af7ddddef"
+        },
+        {
+          "path": "01_craft_elements/comeback-pressure-to-counter.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/comeback-pressure-to-counter.md",
+          "raw_sha256": "eaf8d6aea8c7e048322960629e85a9cf2f78f872a9757078fc413001182b5a64",
+          "normalized_sha256": "af2be3aa5ff19ddcdcb4d7174778e89bfc5531d7e544a06e55135eb719785886"
+        },
+        {
+          "path": "01_craft_elements/concrete-detail-dialogue.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/concrete-detail-dialogue.md",
+          "raw_sha256": "7082d047d619b98ecca5f915d5d3528b238b90154e77352b9195fbb2c5975e02",
+          "normalized_sha256": "2a518927dc82375900647fb1387310b38ceb4bba1d95861fb564c5b2caa1c2f5"
+        },
+        {
+          "path": "01_craft_elements/conflict-dialogue-rally.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/conflict-dialogue-rally.md",
+          "raw_sha256": "81d5c84e10dbcc6af894e6d71a681b729578e96381fadefe656e735c107ce06d",
+          "normalized_sha256": "772ae3281a080c852e85c114faa867a1707d443d6e77fc9fbb836db2943fb410"
+        },
+        {
+          "path": "01_craft_elements/layered-reaction-progression.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/layered-reaction-progression.md",
+          "raw_sha256": "e3d4fcc1951bc006abed2e49e2a35238a2018da8522ab400cb2b6d97a403a44b",
+          "normalized_sha256": "238d298691309b5f22b462c2836c141f334b0c40a26eaebc6aa06336c68f988b"
+        },
+        {
+          "path": "01_craft_elements/on-screen-text-cards.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/on-screen-text-cards.md",
+          "raw_sha256": "219052dce18f8ad54eaeb1b147995125761f9f949cc921fb83fdc5b1d2c43b58",
+          "normalized_sha256": "28dcc876f366f105dffd6c5509b0cf9cf03145e504586927b442038efcedf184"
+        },
+        {
+          "path": "01_craft_elements/pressure-before-counterattack.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/pressure-before-counterattack.md",
+          "raw_sha256": "b82269e6808e142ab5b2ab5caf2f462b32f6861f3f6d5e48e9c10e7b2d70b41a",
+          "normalized_sha256": "0b50346eeed1371f8604866e94fc6d7ec0cf7d7337ac4c4c7b9f2b143fe8e9b1"
+        },
+        {
+          "path": "01_craft_elements/prop-offer-refusal.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/prop-offer-refusal.md",
+          "raw_sha256": "fcd7b7a15baca3c95247f8f48718decd04d7015f36ad1868df81dc2d6cc643eb",
+          "normalized_sha256": "29c5d7f53c0388bc4a1286a27eac71b91dcb58c0416d4ceccbe4e9367c14c2b8"
+        },
+        {
+          "path": "01_craft_elements/question-line-endings.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/question-line-endings.md",
+          "raw_sha256": "212a8ecc98219c753ab340c79191d7274a8cadf1ff9fd8d7b6e915183739022b",
+          "normalized_sha256": "6452b9210d1a53d60ddc1fb02183e4e32f83d11eb72b92d40e66d4c68733fdd3"
+        },
+        {
+          "path": "01_craft_elements/reversal-anchor-setup.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/reversal-anchor-setup.md",
+          "raw_sha256": "766a6d97ee5f070ad42a4ad8456d2f57d4786750c09069b1200e8483f75b9e41",
+          "normalized_sha256": "e831a67ad26d67c311db1b3a42402d35ef720cb5c6c84d54d6503cbc0c794e41"
+        },
+        {
+          "path": "01_craft_elements/scene-beat-splitting.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/scene-beat-splitting.md",
+          "raw_sha256": "d0420778bc53e216f51e7c931154ea48a79d0fd675886765d53bca50694447bc",
+          "normalized_sha256": "bd2896befd0e70e3e1012f33186361fa2397ab0ae7d83e9148506616bb03e71e"
+        },
+        {
+          "path": "01_craft_elements/shootable-action-and-lens-beats.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/shootable-action-and-lens-beats.md",
+          "raw_sha256": "fda33598fa353a502fab8173fc8f5a8bfae8046a377fa5eb1aed4027d597ee50",
+          "normalized_sha256": "9c4731f097f4912c2806f8041d66d1c9b1a3959698cb35ac32b1637fb9d42565"
+        },
+        {
+          "path": "01_craft_elements/short-exchange-compression.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/short-exchange-compression.md",
+          "raw_sha256": "99de1948bd62fa05580f7ed2ebdea65f1ee554fead433402618cf3c231ed655d",
+          "normalized_sha256": "5f45b60315930db99b78c52da4231a3b2c70963f4b6809daa977c76efeb30db9"
+        },
+        {
+          "path": "01_craft_elements/spoken-dialogue-exchange.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/spoken-dialogue-exchange.md",
+          "raw_sha256": "fd09b24dfbda06a857959ea212c17bb4f36439bc799bb060524a93cf3e3d2d23",
+          "normalized_sha256": "bcad9b1aea0d5e21ea61a7b1812eaa63dae53182ec0c40267d6b6e3122617218"
+        },
+        {
+          "path": "01_craft_elements/understated-endings.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/understated-endings.md",
+          "raw_sha256": "3110302998042e42652fb61b98d7e5af59e7192974ae5267b9c534057edf5580",
+          "normalized_sha256": "977896d7e972d2eb4eb55f16bdc2784271eb978adf14a065b573487d5d0c076d"
+        },
+        {
+          "path": "01_craft_elements/visual-anchor-objects.md",
+          "archive_member": "逆袭skill/共享技能库/01_craft_elements/visual-anchor-objects.md",
+          "raw_sha256": "d697e7d9bc73d32441cd1c827c909e85c3ab34df6dbbf37788df2474871c96a6",
+          "normalized_sha256": "dd86c4cf9fa1a4e01fd286e9539ad5b90391f742756b1eba143ba25cac8884c0"
+        },
+        {
+          "path": "02_genre_specifics/comeback-accounting-reset.md",
+          "archive_member": "逆袭skill/共享技能库/02_genre_specifics/comeback-accounting-reset.md",
+          "raw_sha256": "fca21175a5ca08a0d305605b84895fabddd602c17fa821a60f199c953976df79",
+          "normalized_sha256": "fcc2f8e2dc99e04b757491753944de64bb0e33f14f5e01b24b8cddcdfd5c4aba"
+        },
+        {
+          "path": "02_genre_specifics/comeback-reversal-and-exit.md",
+          "archive_member": "逆袭skill/共享技能库/02_genre_specifics/comeback-reversal-and-exit.md",
+          "raw_sha256": "cc9eb0083fdcbef70b8d543f066941c72c39ea02dfd10e5d13d443ccc6243912",
+          "normalized_sha256": "b3851c594beae498a5a2054500843f0c428a26ccc49306a7ec0646378704aa27"
+        },
+        {
+          "path": "02_genre_specifics/comeback-witness-and-finale.md",
+          "archive_member": "逆袭skill/共享技能库/02_genre_specifics/comeback-witness-and-finale.md",
+          "raw_sha256": "275102d93a2e827e8946f29efdc6019dc0e65844351a3f6c9c2c94c04f701922",
+          "normalized_sha256": "b05fa76170cb8d4e65e5e5eb95b66d93919022c701be9434c7f501e28c0944f1"
+        }
+      ]
+    },
+    {
+      "source": "rural",
+      "archive": "rural_memory.zip",
+      "archive_sha256": "58233be328db7532df6f38edcc8805c5d263fcbc99daeea66a79875f669cee14",
+      "card_count": 11,
+      "cards": [
+        {
+          "path": "00_general_rules/screen-audience.md",
+          "archive_member": "rural_memory/00_general_rules/screen-audience.md",
+          "raw_sha256": "99949d9cc66b87427251595453a0ecf0ab1b17c2979d6f6ea044b79c2a45dd4c",
+          "normalized_sha256": "99949d9cc66b87427251595453a0ecf0ab1b17c2979d6f6ea044b79c2a45dd4c"
+        },
+        {
+          "path": "02_genre_specifics/rural-trade.md",
+          "archive_member": "rural_memory/02_genre_specifics/rural-trade.md",
+          "raw_sha256": "0f4c6ab9a2cf1d28b369b2b018d5a7b33060ce823412d1a7a7e3ba1b98d70d61",
+          "normalized_sha256": "0f4c6ab9a2cf1d28b369b2b018d5a7b33060ce823412d1a7a7e3ba1b98d70d61"
+        },
+        {
+          "path": "02_genre_specifics/rural-everyday-speech.md",
+          "archive_member": "rural_memory/02_genre_specifics/rural-everyday-speech.md",
+          "raw_sha256": "bf69bc7bf586a908cb75df36eafcb709843b68e0c41a78a21e320044d268539a",
+          "normalized_sha256": "bf69bc7bf586a908cb75df36eafcb709843b68e0c41a78a21e320044d268539a"
+        },
+        {
+          "path": "02_genre_specifics/rural-labor-growth.md",
+          "archive_member": "rural_memory/02_genre_specifics/rural-labor-growth.md",
+          "raw_sha256": "7c43c16596761151052764715f6d6f86540a59afe4c6886facc41acc1cf0c2d4",
+          "normalized_sha256": "7c43c16596761151052764715f6d6f86540a59afe4c6886facc41acc1cf0c2d4"
+        },
+        {
+          "path": "02_genre_specifics/road-incident-accountability.md",
+          "archive_member": "rural_memory/02_genre_specifics/road-incident-accountability.md",
+          "raw_sha256": "12a10b95bc4700ea744868e78c2632eab63b2d839a8cb7f80e88577bdf8db324",
+          "normalized_sha256": "12a10b95bc4700ea744868e78c2632eab63b2d839a8cb7f80e88577bdf8db324"
+        },
+        {
+          "path": "02_genre_specifics/rural-neighbor-disputes.md",
+          "archive_member": "rural_memory/02_genre_specifics/rural-neighbor-disputes.md",
+          "raw_sha256": "b3a34a40ca62962a2e2a0e8a2a57c589fc3ac21c70248811ad8557732459fe37",
+          "normalized_sha256": "b3a34a40ca62962a2e2a0e8a2a57c589fc3ac21c70248811ad8557732459fe37"
+        },
+        {
+          "path": "01_craft_elements/dialogue-turns.md",
+          "archive_member": "rural_memory/01_craft_elements/dialogue-turns.md",
+          "raw_sha256": "1101bedfab1a9025a621323d683180af9585f87eb5d19938dd51cda88e6a5585",
+          "normalized_sha256": "1101bedfab1a9025a621323d683180af9585f87eb5d19938dd51cda88e6a5585"
+        },
+        {
+          "path": "01_craft_elements/scene-boundaries.md",
+          "archive_member": "rural_memory/01_craft_elements/scene-boundaries.md",
+          "raw_sha256": "c0f0e7234faceca5ff98ab769eb15e1d95077380f3986b3c337ca11b3657a6f6",
+          "normalized_sha256": "c0f0e7234faceca5ff98ab769eb15e1d95077380f3986b3c337ca11b3657a6f6"
+        },
+        {
+          "path": "01_craft_elements/audience-information.md",
+          "archive_member": "rural_memory/01_craft_elements/audience-information.md",
+          "raw_sha256": "5840e8fac83706a69fed0a47ea17d464fa6ab7dd2b52035e460ee1a48c372a8c",
+          "normalized_sha256": "5840e8fac83706a69fed0a47ea17d464fa6ab7dd2b52035e460ee1a48c372a8c"
+        },
+        {
+          "path": "01_craft_elements/playable-action.md",
+          "archive_member": "rural_memory/01_craft_elements/playable-action.md",
+          "raw_sha256": "c6c30960d10703bc4eadaab7825e1334b9efdfa56559749ffebf5ad8763de4a0",
+          "normalized_sha256": "c6c30960d10703bc4eadaab7825e1334b9efdfa56559749ffebf5ad8763de4a0"
+        },
+        {
+          "path": "01_craft_elements/continuity-and-agency.md",
+          "archive_member": "rural_memory/01_craft_elements/continuity-and-agency.md",
+          "raw_sha256": "7e8041f56f0e8fb603f22f7a3c298c53add819b2b9d5d9fc6f68d153cbcf9e53",
+          "normalized_sha256": "7e8041f56f0e8fb603f22f7a3c298c53add819b2b9d5d9fc6f68d153cbcf9e53"
+        }
+      ]
+    },
+    {
+      "source": "family",
+      "from_run": "five_rounds_v2",
+      "card_count": 17,
+      "cards": [
+        {
+          "path": "01_craft_elements/action_and_props.md",
+          "raw_sha256": "7910edeb149609711fed06b7916442b53c8fd87ac890d3720f0d6da3535dc31c"
+        },
+        {
+          "path": "01_craft_elements/character_voice.md",
+          "raw_sha256": "b67bef758ccb3c11bdbdf6e197234bf50130b0ae8553e1d5261e9569a993662b"
+        },
+        {
+          "path": "01_craft_elements/colloquial_dialogue.md",
+          "raw_sha256": "1df35efb130e3003660dbf4991ed68117227735bc4e0724e34602d1f72c19467"
+        },
+        {
+          "path": "01_craft_elements/conflict_escalation.md",
+          "raw_sha256": "646931c380be626e72635040dbbc4d79d3503ba64a6370e86a79d6f0f718b8b8"
+        },
+        {
+          "path": "01_craft_elements/information_release.md",
+          "raw_sha256": "3c9df0a652f5c450a6c79ce2f2a1a69fc40d0e0bf426b0806a01a5e01e2ae287"
+        },
+        {
+          "path": "01_craft_elements/subtext.md",
+          "raw_sha256": "f8976cbab6e7447edb69399f735226611ebabe22ec1f380d4d3128a13f19fd39"
+        },
+        {
+          "path": "02_genre_specifics/campus_conflict_dialogue.md",
+          "raw_sha256": "b9df2637648ba4ea67622d797ce6d3c92f9ad5a05231f1219df001b92fe7df17"
+        },
+        {
+          "path": "02_genre_specifics/child_perspective_family_power.md",
+          "raw_sha256": "cf581c57d4d86b23d6615f1ab3d80dc26df0f51929672605956143935c1a5e05"
+        },
+        {
+          "path": "02_genre_specifics/clan_expulsion_symbol.md",
+          "raw_sha256": "5072764b7113bb7e54e647212967de9ad7acc5ed939c8524909102ab34165720"
+        },
+        {
+          "path": "02_genre_specifics/colloquial_vulgarity_marker.md",
+          "raw_sha256": "12bd1bd4151360b06f068d950920bcde2b11d0fd50f70d79b33606aaf31de930"
+        },
+        {
+          "path": "02_genre_specifics/dependent_child_labor_exchange.md",
+          "raw_sha256": "aa4d7a00b1815e9e78f40a8684a4268a82283d91a93f43bb4703282292eb0e63"
+        },
+        {
+          "path": "02_genre_specifics/family_ethics_debt_account.md",
+          "raw_sha256": "a62f7a0256ded7ac03b94781810ebb90eef49b61b6bb251f0a2096c3d0e9a642"
+        },
+        {
+          "path": "02_genre_specifics/family_humor_defuse.md",
+          "raw_sha256": "1c1f8704e7c33d78eaa6d0171cfc274ac7d6618c7a9b4c6287210a7615509337"
+        },
+        {
+          "path": "02_genre_specifics/inner_monologue_emotional_climax.md",
+          "raw_sha256": "e6deea45f82248865533547f6be778489e93c078b7655bb3722e132bbc69a766"
+        },
+        {
+          "path": "02_genre_specifics/neighbor_old_ties_witness.md",
+          "raw_sha256": "b11d9bb617aba4b18db9cb19d31530937be62dd9d646a64f59428c30ba33a16f"
+        },
+        {
+          "path": "02_genre_specifics/poverty_verb_omission.md",
+          "raw_sha256": "55a050dabdaf6601b20597e305aae1b15973fa5ff9c7c2e95dcad27b7f640ece"
+        },
+        {
+          "path": "02_genre_specifics/stepmother_birthmother_hostility.md",
+          "raw_sha256": "db92b7f38a0ef93fde2f03bfbc323ed6599f062837de6054196b41c31d364104"
+        }
+      ]
+    }
+  ],
+  "nixi_baseline_normalization": "只统一UTF-8及CRCRLF/CRLF/CR至LF，不改规则措辞；原始卡片另存并保留哈希。",
+  "upstream_hooks_or_programs_executed": false,
+  "raw_source_card_count": 65
+}

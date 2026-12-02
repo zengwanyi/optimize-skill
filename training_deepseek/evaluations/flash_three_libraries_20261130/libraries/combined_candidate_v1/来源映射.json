@@ -1,0 +1,1057 @@
+{
+  "cards": [
+    {
+      "target_path": "00_general_rules/story-fidelity-and-state.md",
+      "sources": [
+        {
+          "source": "nixi",
+          "path": "00_general_rules/story-fidelity.md",
+          "sha256": "1b09ec13ae5122b7773c0a436d7b54ebffcfe111cad4407411587b6582dcb2f7"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/continuity-and-agency.md",
+          "sha256": "7e8041f56f0e8fb603f22f7a3c298c53add819b2b9d5d9fc6f68d153cbcf9e53"
+        },
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/concrete-stakes.md",
+          "sha256": "85f5903293290f7604e224afeb8823d0987048a92d137971215248c55ef21d5f"
+        }
+      ],
+      "editorial_decision": "合并事实与行动归属检查；删去必须靠动作而不能靠台词交代的绝对要求。"
+    },
+    {
+      "target_path": "00_general_rules/screen-audience-and-inference.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "00_general_rules/audience-supplies-gaps.md",
+          "sha256": "e37383b12fff777ab4b57dffb28d7331b210768ed2608ec9549bd7811185b3ff"
+        },
+        {
+          "source": "rural",
+          "path": "00_general_rules/screen-audience.md",
+          "sha256": "99949d9cc66b87427251595453a0ecf0ab1b17c2979d6f6ea044b79c2a45dd4c"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/audience-information.md",
+          "sha256": "5840e8fac83706a69fed0a47ea17d464fa6ab7dd2b52035e460ee1a48c372a8c"
+        }
+      ],
+      "editorial_decision": "纠正“丢事实可以稍后补”等过强留白倾向，明确事实与推断边界。"
+    },
+    {
+      "target_path": "00_general_rules/short-form-episode-contract.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "00_general_rules/short-form-episode-contract.md",
+          "sha256": "a30d617c364445a4738d1bc27b4c008296771f06b0b8d380ab149bf15fa9c0c0"
+        },
+        {
+          "source": "nixi",
+          "path": "00_general_rules/scene-heading-filmability.md",
+          "sha256": "8868e159a47e75db897fb436e7ed578a31e3795cf0c0a61f51e90da7142e9a68"
+        },
+        {
+          "source": "rural",
+          "path": "00_general_rules/screen-audience.md",
+          "sha256": "99949d9cc66b87427251595453a0ecf0ab1b17c2979d6f6ea044b79c2a45dd4c"
+        }
+      ],
+      "editorial_decision": "保留短剧任务意识，取消一律硬切、固定时长与强制额外镜头字段。"
+    },
+    {
+      "target_path": "01_craft_elements/dialogue-as-speech.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/dialogue-as-speech.md",
+          "sha256": "e65ae74a7ef72b7fd1f7bfa8637ba027fb17219d5d3764f4969909c114581b67"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/dialogue-turns.md",
+          "sha256": "1101bedfab1a9025a621323d683180af9585f87eb5d19938dd51cda88e6a5585"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/spoken-dialogue-exchange.md",
+          "sha256": "fd09b24dfbda06a857959ea212c17bb4f36439bc799bb060524a93cf3e3d2d23"
+        },
+        {
+          "source": "family",
+          "path": "01_craft_elements/colloquial_dialogue.md",
+          "sha256": "1df35efb130e3003660dbf4991ed68117227735bc4e0724e34602d1f72c19467"
+        }
+      ],
+      "editorial_decision": "以当场言语目的统合口语技巧，取消每场必须问号、每句三五字等配额。"
+    },
+    {
+      "target_path": "01_craft_elements/dialogue-economy.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/dialogue-line-economy.md",
+          "sha256": "fda516a9ab4d68e8ba100bba3a6f4bd43bb8b1ca541d17a8e72ec4f6eb8b4d30"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/short-exchange-compression.md",
+          "sha256": "99de1948bd62fa05580f7ed2ebdea65f1ee554fead433402618cf3c231ed655d"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/dialogue-turns.md",
+          "sha256": "1101bedfab1a9025a621323d683180af9585f87eb5d19938dd51cda88e6a5585"
+        }
+      ],
+      "editorial_decision": "化解一句一功能与多层含义的冲突，保留长句及重复的功能性例外。"
+    },
+    {
+      "target_path": "01_craft_elements/character-voice-and-address.md",
+      "sources": [
+        {
+          "source": "family",
+          "path": "01_craft_elements/character_voice.md",
+          "sha256": "b67bef758ccb3c11bdbdf6e197234bf50130b0ae8553e1d5261e9569a993662b"
+        },
+        {
+          "source": "family",
+          "path": "02_genre_specifics/colloquial_vulgarity_marker.md",
+          "sha256": "12bd1bd4151360b06f068d950920bcde2b11d0fd50f70d79b33606aaf31de930"
+        },
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/dialogue-as-speech.md",
+          "sha256": "e65ae74a7ef72b7fd1f7bfa8637ba027fb17219d5d3764f4969909c114581b67"
+        },
+        {
+          "source": "rural",
+          "path": "02_genre_specifics/rural-everyday-speech.md",
+          "sha256": "bf69bc7bf586a908cb75df36eafcb709843b68e0c41a78a21e320044d268539a"
+        }
+      ],
+      "editorial_decision": "移除保持不可见原稿称呼的要求，保留粗口适用边界并避免阶层刻板化。"
+    },
+    {
+      "target_path": "01_craft_elements/subtext-and-misunderstanding.md",
+      "sources": [
+        {
+          "source": "family",
+          "path": "01_craft_elements/subtext.md",
+          "sha256": "f8976cbab6e7447edb69399f735226611ebabe22ec1f380d4d3128a13f19fd39"
+        },
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/dialogue-line-economy.md",
+          "sha256": "fda516a9ab4d68e8ba100bba3a6f4bd43bb8b1ca541d17a8e72ec4f6eb8b4d30"
+        },
+        {
+          "source": "emotion",
+          "path": "00_general_rules/audience-supplies-gaps.md",
+          "sha256": "e37383b12fff777ab4b57dffb28d7331b210768ed2608ec9549bd7811185b3ff"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/dialogue-turns.md",
+          "sha256": "1101bedfab1a9025a621323d683180af9585f87eb5d19938dd51cda88e6a5585"
+        }
+      ],
+      "editorial_decision": "将含蓄与明确表态分工，删除训练原句和具体角色名。"
+    },
+    {
+      "target_path": "01_craft_elements/conflict-and-negotiation.md",
+      "sources": [
+        {
+          "source": "family",
+          "path": "01_craft_elements/conflict_escalation.md",
+          "sha256": "646931c380be626e72635040dbbc4d79d3503ba64a6370e86a79d6f0f718b8b8"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/conflict-dialogue-rally.md",
+          "sha256": "81d5c84e10dbcc6af894e6d71a681b729578e96381fadefe656e735c107ce06d"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/short-exchange-compression.md",
+          "sha256": "99de1948bd62fa05580f7ed2ebdea65f1ee554fead433402618cf3c231ed655d"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/spoken-dialogue-exchange.md",
+          "sha256": "fd09b24dfbda06a857959ea212c17bb4f36439bc799bb060524a93cf3e3d2d23"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/dialogue-turns.md",
+          "sha256": "1101bedfab1a9025a621323d683180af9585f87eb5d19938dd51cda88e6a5585"
+        }
+      ],
+      "editorial_decision": "将多回合与压缩统一为每回合须有变化，不用固定轮数制造拖延。"
+    },
+    {
+      "target_path": "01_craft_elements/scene-boundaries-and-continuity.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/scene-cut-rhythm.md",
+          "sha256": "e736ee1bc2060719c5c2862d24b9efc06585723d731fb8bbf4fe1edbe5d8f4e7"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/scene-boundaries.md",
+          "sha256": "c0f0e7234faceca5ff98ab769eb15e1d95077380f3986b3c337ca11b3657a6f6"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/scene-beat-splitting.md",
+          "sha256": "d0420778bc53e216f51e7c931154ea48a79d0fd675886765d53bca50694447bc"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/camera-continuity-blocking.md",
+          "sha256": "b903a91ed07b407d3e03f26b44fdb10cdfafeac6b28389731b20fdd7dfcdc778"
+        },
+        {
+          "source": "nixi",
+          "path": "00_general_rules/scene-heading-filmability.md",
+          "sha256": "8868e159a47e75db897fb436e7ed578a31e3795cf0c0a61f51e90da7142e9a68"
+        }
+      ],
+      "editorial_decision": "区分场景与镜头节拍，化解同一房间频繁另起场头的冲突。"
+    },
+    {
+      "target_path": "01_craft_elements/hooks-and-ending-state.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/scene-cut-rhythm.md",
+          "sha256": "e736ee1bc2060719c5c2862d24b9efc06585723d731fb8bbf4fe1edbe5d8f4e7"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/question-line-endings.md",
+          "sha256": "212a8ecc98219c753ab340c79191d7274a8cadf1ff9fd8d7b6e915183739022b"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/understated-endings.md",
+          "sha256": "3110302998042e42652fb61b98d7e5af59e7192974ae5267b9c534057edf5580"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/scene-boundaries.md",
+          "sha256": "c0f0e7234faceca5ff98ab769eb15e1d95077380f3986b3c337ca11b3657a6f6"
+        },
+        {
+          "source": "family",
+          "path": "01_craft_elements/information_release.md",
+          "sha256": "3c9df0a652f5c450a6c79ce2f2a1a69fc40d0e0bf426b0806a01a5e01e2ae287"
+        }
+      ],
+      "editorial_decision": "消解钩子后必删反应与必须保留反应离场的冲突，以信息作用决策。"
+    },
+    {
+      "target_path": "01_craft_elements/playable-action-and-props.md",
+      "sources": [
+        {
+          "source": "family",
+          "path": "01_craft_elements/action_and_props.md",
+          "sha256": "7910edeb149609711fed06b7916442b53c8fd87ac890d3720f0d6da3535dc31c"
+        },
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/playable-action.md",
+          "sha256": "47a066344f3487ef333f2548fb43bba146b6c83b22d500218e380fc6bf21110d"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/actionable-action-lines.md",
+          "sha256": "d74a41562acf58466ed5ad13dbbd94ce8fbd0c2771f435d20cd8a739e7359ca9"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/shootable-action-and-lens-beats.md",
+          "sha256": "fda33598fa353a502fab8173fc8f5a8bfae8046a377fa5eb1aed4027d597ee50"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/camera-continuity-blocking.md",
+          "sha256": "b903a91ed07b407d3e03f26b44fdb10cdfafeac6b28389731b20fdd7dfcdc778"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/prop-offer-refusal.md",
+          "sha256": "fcd7b7a15baca3c95247f8f48718decd04d7015f36ad1868df81dc2d6cc643eb"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/visual-anchor-objects.md",
+          "sha256": "d697e7d9bc73d32441cd1c827c909e85c3ab34df6dbbf37788df2474871c96a6"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/playable-action.md",
+          "sha256": "c6c30960d10703bc4eadaab7825e1334b9efdfa56559749ffebf5ad8763de4a0"
+        }
+      ],
+      "editorial_decision": "归并动作与道具重复卡，移除不可拍词黑名单和每场强配动作道具的配额。"
+    },
+    {
+      "target_path": "01_craft_elements/information-and-screen-text.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/exposition-channels.md",
+          "sha256": "f53e355d349173c6a13930342180be993b6d2f1ad19c1cd6074a91ccc848cd11"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/on-screen-text-cards.md",
+          "sha256": "219052dce18f8ad54eaeb1b147995125761f9f949cc921fb83fdc5b1d2c43b58"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/visual-anchor-objects.md",
+          "sha256": "d697e7d9bc73d32441cd1c827c909e85c3ab34df6dbbf37788df2474871c96a6"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/audience-information.md",
+          "sha256": "5840e8fac83706a69fed0a47ea17d464fa6ab7dd2b52035e460ee1a48c372a8c"
+        },
+        {
+          "source": "family",
+          "path": "01_craft_elements/information_release.md",
+          "sha256": "3c9df0a652f5c450a6c79ce2f2a1a69fc40d0e0bf426b0806a01a5e01e2ae287"
+        }
+      ],
+      "editorial_decision": "消解必须念屏幕与禁止念屏幕的冲突，以在场人和观众的接收需求判断。"
+    },
+    {
+      "target_path": "01_craft_elements/concrete-stakes.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/concrete-stakes.md",
+          "sha256": "85f5903293290f7604e224afeb8823d0987048a92d137971215248c55ef21d5f"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/concrete-detail-dialogue.md",
+          "sha256": "7082d047d619b98ecca5f915d5d3528b238b90154e77352b9195fbb2c5975e02"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/shootable-action-and-lens-beats.md",
+          "sha256": "fda33598fa353a502fab8173fc8f5a8bfae8046a377fa5eb1aed4027d597ee50"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/continuity-and-agency.md",
+          "sha256": "7e8041f56f0e8fb603f22f7a3c298c53add819b2b9d5d9fc6f68d153cbcf9e53"
+        }
+      ],
+      "editorial_decision": "保留事实造成的具体压力，拒绝为了细节而擅自补金额与往事。"
+    },
+    {
+      "target_path": "01_craft_elements/reaction-progression.md",
+      "sources": [
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/layered-reaction-progression.md",
+          "sha256": "e3d4fcc1951bc006abed2e49e2a35238a2018da8522ab400cb2b6d97a403a44b"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/comeback-opponent-collapse-stages.md",
+          "sha256": "bfbadfc157cc294d23e609ca472687e816aea7f196ed3d978a580df663047876"
+        },
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/playable-action.md",
+          "sha256": "47a066344f3487ef333f2548fb43bba146b6c83b22d500218e380fc6bf21110d"
+        }
+      ],
+      "editorial_decision": "合并高度重复的两张反应卡，将固定崩溃模板改为由触发和后果决定。"
+    },
+    {
+      "target_path": "01_craft_elements/reversal-anchors.md",
+      "sources": [
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/reversal-anchor-setup.md",
+          "sha256": "766a6d97ee5f070ad42a4ad8456d2f57d4786750c09069b1200e8483f75b9e41"
+        },
+        {
+          "source": "emotion",
+          "path": "02_genre_specifics/female-power-reversal.md",
+          "sha256": "17a0e6722ae3f6b01854d439f747b9d53f756f242de0ae4ccb3d9369d2af74fa"
+        },
+        {
+          "source": "nixi",
+          "path": "02_genre_specifics/comeback-reversal-and-exit.md",
+          "sha256": "cc9eb0083fdcbef70b8d543f066941c72c39ea02dfd10e5d13d443ccc6243912"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/audience-information.md",
+          "sha256": "5840e8fac83706a69fed0a47ea17d464fa6ab7dd2b52035e460ee1a48c372a8c"
+        }
+      ],
+      "editorial_decision": "提炼铺垫与反证机制，不沿用具体故事证物。"
+    },
+    {
+      "target_path": "01_craft_elements/decisions-and-boundaries.md",
+      "sources": [
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/boundary-statement-line.md",
+          "sha256": "0e89e139b76c1016a9f9c22fd2829768981bd8bb32c8374a04f2edf8e2e43074"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/understated-endings.md",
+          "sha256": "3110302998042e42652fb61b98d7e5af59e7192974ae5267b9c534057edf5580"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/dialogue-turns.md",
+          "sha256": "1101bedfab1a9025a621323d683180af9585f87eb5d19938dd51cda88e6a5585"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/continuity-and-agency.md",
+          "sha256": "7e8041f56f0e8fb603f22f7a3c298c53add819b2b9d5d9fc6f68d153cbcf9e53"
+        }
+      ],
+      "editorial_decision": "按言语行为是否须成立，解决沉默收尾与必须正面表态的冲突。"
+    },
+    {
+      "target_path": "01_craft_elements/montage-and-accumulation.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/montage-accumulation.md",
+          "sha256": "a9d4231383fbfc9fe0b950c5719c63c16fa9f34ba24ba28832d7150278daa32e"
+        },
+        {
+          "source": "nixi",
+          "path": "02_genre_specifics/comeback-witness-and-finale.md",
+          "sha256": "275102d93a2e827e8946f29efdc6019dc0e65844351a3f6c9c2c94c04f701922"
+        },
+        {
+          "source": "rural",
+          "path": "02_genre_specifics/rural-labor-growth.md",
+          "sha256": "7c43c16596761151052764715f6d6f86540a59afe4c6886facc41acc1cf0c2d4"
+        }
+      ],
+      "editorial_decision": "保留累积机制，取消蒙太奇一律另起场头或必用旁白的要求。"
+    },
+    {
+      "target_path": "01_craft_elements/voice-over-and-private-viewpoint.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "02_genre_specifics/vo-driven-comeback.md",
+          "sha256": "15b7ee62e2bfcb9640c42a2b2e99ea86879185bcc7c76192151b0fa7b2d95ad5"
+        },
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/exposition-channels.md",
+          "sha256": "f53e355d349173c6a13930342180be993b6d2f1ad19c1cd6074a91ccc848cd11"
+        },
+        {
+          "source": "family",
+          "path": "02_genre_specifics/inner_monologue_emotional_climax.md",
+          "sha256": "e6deea45f82248865533547f6be778489e93c078b7655bb3722e132bbc69a766"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/audience-information.md",
+          "sha256": "5840e8fac83706a69fed0a47ea17d464fa6ab7dd2b52035e460ee1a48c372a8c"
+        }
+      ],
+      "editorial_decision": "化解冷硬旁白与家庭情绪独白的语体冲突，绑定既有视角。"
+    },
+    {
+      "target_path": "02_genre_specifics/urban-public-comeback.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "02_genre_specifics/urban-status-revenge.md",
+          "sha256": "cef8db432f04e533f1729c26cd2332720b18608340d3349c010286063aeb1817"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/comeback-pressure-to-counter.md",
+          "sha256": "eaf8d6aea8c7e048322960629e85a9cf2f78f872a9757078fc413001182b5a64"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/pressure-before-counterattack.md",
+          "sha256": "b82269e6808e142ab5b2ab5caf2f462b32f6861f3f6d5e48e9c10e7b2d70b41a"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/conflict-dialogue-rally.md",
+          "sha256": "81d5c84e10dbcc6af894e6d71a681b729578e96381fadefe656e735c107ce06d"
+        }
+      ],
+      "editorial_decision": "合并公开施压与反击的重复卡，保留都市身份场景边界。"
+    },
+    {
+      "target_path": "02_genre_specifics/female-leverage-reveal.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "02_genre_specifics/female-power-reversal.md",
+          "sha256": "17a0e6722ae3f6b01854d439f747b9d53f756f242de0ae4ccb3d9369d2af74fa"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/reversal-anchor-setup.md",
+          "sha256": "766a6d97ee5f070ad42a4ad8456d2f57d4786750c09069b1200e8483f75b9e41"
+        },
+        {
+          "source": "nixi",
+          "path": "02_genre_specifics/comeback-reversal-and-exit.md",
+          "sha256": "cc9eb0083fdcbef70b8d543f066941c72c39ea02dfd10e5d13d443ccc6243912"
+        }
+      ],
+      "editorial_decision": "保留既有筹码的揭示手法，禁止由卡片新增隐藏身份。"
+    },
+    {
+      "target_path": "02_genre_specifics/serialized-threat-and-masks.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "02_genre_specifics/serialized-thriller.md",
+          "sha256": "41633f20c1bdc130f037a4bdf73f873b7152146524d70b7e326bbb235b817c12"
+        },
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/scene-cut-rhythm.md",
+          "sha256": "e736ee1bc2060719c5c2862d24b9efc06585723d731fb8bbf4fe1edbe5d8f4e7"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/audience-information.md",
+          "sha256": "5840e8fac83706a69fed0a47ea17d464fa6ab7dd2b52035e460ee1a48c372a8c"
+        }
+      ],
+      "editorial_decision": "保留悬疑信息控制，解除一律不揭名、不解释来源的模板。"
+    },
+    {
+      "target_path": "02_genre_specifics/vo-driven-status-comeback.md",
+      "sources": [
+        {
+          "source": "emotion",
+          "path": "02_genre_specifics/vo-driven-comeback.md",
+          "sha256": "15b7ee62e2bfcb9640c42a2b2e99ea86879185bcc7c76192151b0fa7b2d95ad5"
+        },
+        {
+          "source": "family",
+          "path": "02_genre_specifics/inner_monologue_emotional_climax.md",
+          "sha256": "e6deea45f82248865533547f6be778489e93c078b7655bb3722e132bbc69a766"
+        }
+      ],
+      "editorial_decision": "独立保留特定都市旁白语体，不推广到全体家庭或女性角色。"
+    },
+    {
+      "target_path": "02_genre_specifics/comeback-value-accounting.md",
+      "sources": [
+        {
+          "source": "nixi",
+          "path": "02_genre_specifics/comeback-accounting-reset.md",
+          "sha256": "fca21175a5ca08a0d305605b84895fabddd602c17fa821a60f199c953976df79"
+        },
+        {
+          "source": "family",
+          "path": "02_genre_specifics/family_ethics_debt_account.md",
+          "sha256": "a62f7a0256ded7ac03b94781810ebb90eef49b61b6bb251f0a2096c3d0e9a642"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/concrete-detail-dialogue.md",
+          "sha256": "7082d047d619b98ecca5f915d5d3528b238b90154e77352b9195fbb2c5975e02"
+        }
+      ],
+      "editorial_decision": "保留商业与手艺价值归属，与家庭恩情清算分开检索。"
+    },
+    {
+      "target_path": "02_genre_specifics/comeback-reversal-and-exit.md",
+      "sources": [
+        {
+          "source": "nixi",
+          "path": "02_genre_specifics/comeback-reversal-and-exit.md",
+          "sha256": "cc9eb0083fdcbef70b8d543f066941c72c39ea02dfd10e5d13d443ccc6243912"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/camera-continuity-blocking.md",
+          "sha256": "b903a91ed07b407d3e03f26b44fdb10cdfafeac6b28389731b20fdd7dfcdc778"
+        },
+        {
+          "source": "nixi",
+          "path": "01_craft_elements/boundary-statement-line.md",
+          "sha256": "0e89e139b76c1016a9f9c22fd2829768981bd8bb32c8374a04f2edf8e2e43074"
+        }
+      ],
+      "editorial_decision": "保留离场的关系与空间意义，删除必须完整跟拍离开的要求。"
+    },
+    {
+      "target_path": "02_genre_specifics/family-moral-accounting.md",
+      "sources": [
+        {
+          "source": "family",
+          "path": "02_genre_specifics/family_ethics_debt_account.md",
+          "sha256": "a62f7a0256ded7ac03b94781810ebb90eef49b61b6bb251f0a2096c3d0e9a642"
+        },
+        {
+          "source": "family",
+          "path": "01_craft_elements/conflict_escalation.md",
+          "sha256": "646931c380be626e72635040dbbc4d79d3503ba64a6370e86a79d6f0f718b8b8"
+        },
+        {
+          "source": "nixi",
+          "path": "02_genre_specifics/comeback-accounting-reset.md",
+          "sha256": "fca21175a5ca08a0d305605b84895fabddd602c17fa821a60f199c953976df79"
+        }
+      ],
+      "editorial_decision": "把道德制高点改为可检验的责任与选择，并限制对修复关系的误用。"
+    },
+    {
+      "target_path": "02_genre_specifics/child-security-and-family-power.md",
+      "sources": [
+        {
+          "source": "family",
+          "path": "02_genre_specifics/child_perspective_family_power.md",
+          "sha256": "cf581c57d4d86b23d6615f1ab3d80dc26df0f51929672605956143935c1a5e05"
+        },
+        {
+          "source": "family",
+          "path": "02_genre_specifics/dependent_child_labor_exchange.md",
+          "sha256": "aa4d7a00b1815e9e78f40a8684a4268a82283d91a93f43bb4703282292eb0e63"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/continuity-and-agency.md",
+          "sha256": "7e8041f56f0e8fb603f22f7a3c298c53add819b2b9d5d9fc6f68d153cbcf9e53"
+        }
+      ],
+      "editorial_decision": "合并儿童视角和寄居安全感，保留年龄与表达媒介边界。"
+    },
+    {
+      "target_path": "02_genre_specifics/family-humor-and-care.md",
+      "sources": [
+        {
+          "source": "family",
+          "path": "02_genre_specifics/family_humor_defuse.md",
+          "sha256": "1c1f8704e7c33d78eaa6d0171cfc274ac7d6618c7a9b4c6287210a7615509337"
+        },
+        {
+          "source": "family",
+          "path": "02_genre_specifics/inner_monologue_emotional_climax.md",
+          "sha256": "e6deea45f82248865533547f6be778489e93c078b7655bb3722e132bbc69a766"
+        },
+        {
+          "source": "rural",
+          "path": "02_genre_specifics/rural-everyday-speech.md",
+          "sha256": "bf69bc7bf586a908cb75df36eafcb709843b68e0c41a78a21e320044d268539a"
+        }
+      ],
+      "editorial_decision": "保留温情调侃并限制其掩盖伤害，不新增测试剧本例句。"
+    },
+    {
+      "target_path": "02_genre_specifics/household-indirect-hostility.md",
+      "sources": [
+        {
+          "source": "family",
+          "path": "02_genre_specifics/stepmother_birthmother_hostility.md",
+          "sha256": "db92b7f38a0ef93fde2f03bfbc323ed6599f062837de6054196b41c31d364104"
+        },
+        {
+          "source": "family",
+          "path": "01_craft_elements/subtext.md",
+          "sha256": "f8976cbab6e7447edb69399f735226611ebabe22ec1f380d4d3128a13f19fd39"
+        }
+      ],
+      "editorial_decision": "将继母生母敌意限定为已建立的间接施压机制，避免身份刻板化。"
+    },
+    {
+      "target_path": "02_genre_specifics/community-witness-and-exclusion.md",
+      "sources": [
+        {
+          "source": "family",
+          "path": "02_genre_specifics/neighbor_old_ties_witness.md",
+          "sha256": "b11d9bb617aba4b18db9cb19d31530937be62dd9d646a64f59428c30ba33a16f"
+        },
+        {
+          "source": "family",
+          "path": "02_genre_specifics/clan_expulsion_symbol.md",
+          "sha256": "5072764b7113bb7e54e647212967de9ad7acc5ed939c8524909102ab34165720"
+        },
+        {
+          "source": "nixi",
+          "path": "02_genre_specifics/comeback-witness-and-finale.md",
+          "sha256": "275102d93a2e827e8946f29efdc6019dc0e65844351a3f6c9c2c94c04f701922"
+        }
+      ],
+      "editorial_decision": "把具体族谱情节抽象为已存在的排斥凭据，保留熟人见证边界。"
+    },
+    {
+      "target_path": "02_genre_specifics/campus-peer-conflict.md",
+      "sources": [
+        {
+          "source": "family",
+          "path": "02_genre_specifics/campus_conflict_dialogue.md",
+          "sha256": "b9df2637648ba4ea67622d797ce6d3c92f9ad5a05231f1219df001b92fe7df17"
+        }
+      ],
+      "editorial_decision": "保留窄场景专用卡，不因本次测试题材暂未命中就删除来源。"
+    },
+    {
+      "target_path": "02_genre_specifics/rural-trade-and-settlement.md",
+      "sources": [
+        {
+          "source": "rural",
+          "path": "02_genre_specifics/rural-trade.md",
+          "sha256": "0f4c6ab9a2cf1d28b369b2b018d5a7b33060ce823412d1a7a7e3ba1b98d70d61"
+        },
+        {
+          "source": "rural",
+          "path": "01_craft_elements/continuity-and-agency.md",
+          "sha256": "7e8041f56f0e8fb603f22f7a3c298c53add819b2b9d5d9fc6f68d153cbcf9e53"
+        }
+      ],
+      "editorial_decision": "保留交易细节的可迁移结构，禁止补价格、付款时点和行业事实。"
+    },
+    {
+      "target_path": "02_genre_specifics/rural-everyday-speech.md",
+      "sources": [
+        {
+          "source": "rural",
+          "path": "02_genre_specifics/rural-everyday-speech.md",
+          "sha256": "bf69bc7bf586a908cb75df36eafcb709843b68e0c41a78a21e320044d268539a"
+        },
+        {
+          "source": "family",
+          "path": "02_genre_specifics/poverty_verb_omission.md",
+          "sha256": "55a050dabdaf6601b20597e305aae1b15973fa5ff9c7c2e95dcad27b7f640ece"
+        },
+        {
+          "source": "family",
+          "path": "01_craft_elements/colloquial_dialogue.md",
+          "sha256": "1df35efb130e3003660dbf4991ed68117227735bc4e0724e34602d1f72c19467"
+        }
+      ],
+      "editorial_decision": "保留地方生活语言的关系功能，弱化单一省略句上升为贫困规律的推断。"
+    },
+    {
+      "target_path": "02_genre_specifics/rural-labor-and-growth.md",
+      "sources": [
+        {
+          "source": "rural",
+          "path": "02_genre_specifics/rural-labor-growth.md",
+          "sha256": "7c43c16596761151052764715f6d6f86540a59afe4c6886facc41acc1cf0c2d4"
+        },
+        {
+          "source": "emotion",
+          "path": "01_craft_elements/montage-accumulation.md",
+          "sha256": "a9d4231383fbfc9fe0b950c5719c63c16fa9f34ba24ba28832d7150278daa32e"
+        }
+      ],
+      "editorial_decision": "保留做法、反馈与关系变化，避免把展示劳动变成技术说明书。"
+    },
+    {
+      "target_path": "02_genre_specifics/rural-neighbor-disputes.md",
+      "sources": [
+        {
+          "source": "rural",
+          "path": "02_genre_specifics/rural-neighbor-disputes.md",
+          "sha256": "b3a34a40ca62962a2e2a0e8a2a57c589fc3ac21c70248811ad8557732459fe37"
+        },
+        {
+          "source": "rural",
+          "path": "02_genre_specifics/rural-everyday-speech.md",
+          "sha256": "bf69bc7bf586a908cb75df36eafcb709843b68e0c41a78a21e320044d268539a"
+        }
+      ],
+      "editorial_decision": "保留邻里具体使用权和礼数，不与商品交易争执混同。"
+    },
+    {
+      "target_path": "02_genre_specifics/road-incident-accountability.md",
+      "sources": [
+        {
+          "source": "rural",
+          "path": "02_genre_specifics/road-incident-accountability.md",
+          "sha256": "12a10b95bc4700ea744868e78c2632eab63b2d839a8cb7f80e88577bdf8db324"
+        },
+        {
+          "source": "emotion",
+          "path": "02_genre_specifics/serialized-thriller.md",
+          "sha256": "41633f20c1bdc130f037a4bdf73f873b7152146524d70b7e326bbb235b817c12"
+        }
+      ],
+      "editorial_decision": "保留行业通报和证据分层，禁止把悬疑卡扩成未经给定的事故原因。"
+    }
+  ],
+  "source_to_targets": {
+    "emotion:00_general_rules/audience-supplies-gaps.md": [
+      "00_general_rules/screen-audience-and-inference.md",
+      "01_craft_elements/subtext-and-misunderstanding.md"
+    ],
+    "emotion:00_general_rules/short-form-episode-contract.md": [
+      "00_general_rules/short-form-episode-contract.md"
+    ],
+    "emotion:02_genre_specifics/serialized-thriller.md": [
+      "02_genre_specifics/serialized-threat-and-masks.md",
+      "02_genre_specifics/road-incident-accountability.md"
+    ],
+    "emotion:02_genre_specifics/female-power-reversal.md": [
+      "01_craft_elements/reversal-anchors.md",
+      "02_genre_specifics/female-leverage-reveal.md"
+    ],
+    "emotion:02_genre_specifics/urban-status-revenge.md": [
+      "02_genre_specifics/urban-public-comeback.md"
+    ],
+    "emotion:02_genre_specifics/vo-driven-comeback.md": [
+      "01_craft_elements/voice-over-and-private-viewpoint.md",
+      "02_genre_specifics/vo-driven-status-comeback.md"
+    ],
+    "emotion:01_craft_elements/scene-cut-rhythm.md": [
+      "01_craft_elements/scene-boundaries-and-continuity.md",
+      "01_craft_elements/hooks-and-ending-state.md",
+      "02_genre_specifics/serialized-threat-and-masks.md"
+    ],
+    "emotion:01_craft_elements/dialogue-line-economy.md": [
+      "01_craft_elements/dialogue-economy.md",
+      "01_craft_elements/subtext-and-misunderstanding.md"
+    ],
+    "emotion:01_craft_elements/exposition-channels.md": [
+      "01_craft_elements/information-and-screen-text.md",
+      "01_craft_elements/voice-over-and-private-viewpoint.md"
+    ],
+    "emotion:01_craft_elements/montage-accumulation.md": [
+      "01_craft_elements/montage-and-accumulation.md",
+      "02_genre_specifics/rural-labor-and-growth.md"
+    ],
+    "emotion:01_craft_elements/dialogue-as-speech.md": [
+      "01_craft_elements/dialogue-as-speech.md",
+      "01_craft_elements/character-voice-and-address.md"
+    ],
+    "emotion:01_craft_elements/playable-action.md": [
+      "01_craft_elements/playable-action-and-props.md",
+      "01_craft_elements/reaction-progression.md"
+    ],
+    "emotion:01_craft_elements/concrete-stakes.md": [
+      "00_general_rules/story-fidelity-and-state.md",
+      "01_craft_elements/concrete-stakes.md"
+    ],
+    "nixi:00_general_rules/scene-heading-filmability.md": [
+      "00_general_rules/short-form-episode-contract.md",
+      "01_craft_elements/scene-boundaries-and-continuity.md"
+    ],
+    "nixi:00_general_rules/story-fidelity.md": [
+      "00_general_rules/story-fidelity-and-state.md"
+    ],
+    "nixi:01_craft_elements/actionable-action-lines.md": [
+      "01_craft_elements/playable-action-and-props.md"
+    ],
+    "nixi:01_craft_elements/boundary-statement-line.md": [
+      "01_craft_elements/decisions-and-boundaries.md",
+      "02_genre_specifics/comeback-reversal-and-exit.md"
+    ],
+    "nixi:01_craft_elements/camera-continuity-blocking.md": [
+      "01_craft_elements/scene-boundaries-and-continuity.md",
+      "01_craft_elements/playable-action-and-props.md",
+      "02_genre_specifics/comeback-reversal-and-exit.md"
+    ],
+    "nixi:01_craft_elements/comeback-opponent-collapse-stages.md": [
+      "01_craft_elements/reaction-progression.md"
+    ],
+    "nixi:01_craft_elements/comeback-pressure-to-counter.md": [
+      "02_genre_specifics/urban-public-comeback.md"
+    ],
+    "nixi:01_craft_elements/concrete-detail-dialogue.md": [
+      "01_craft_elements/concrete-stakes.md",
+      "02_genre_specifics/comeback-value-accounting.md"
+    ],
+    "nixi:01_craft_elements/conflict-dialogue-rally.md": [
+      "01_craft_elements/conflict-and-negotiation.md",
+      "02_genre_specifics/urban-public-comeback.md"
+    ],
+    "nixi:01_craft_elements/layered-reaction-progression.md": [
+      "01_craft_elements/reaction-progression.md"
+    ],
+    "nixi:01_craft_elements/on-screen-text-cards.md": [
+      "01_craft_elements/information-and-screen-text.md"
+    ],
+    "nixi:01_craft_elements/pressure-before-counterattack.md": [
+      "02_genre_specifics/urban-public-comeback.md"
+    ],
+    "nixi:01_craft_elements/prop-offer-refusal.md": [
+      "01_craft_elements/playable-action-and-props.md"
+    ],
+    "nixi:01_craft_elements/question-line-endings.md": [
+      "01_craft_elements/hooks-and-ending-state.md"
+    ],
+    "nixi:01_craft_elements/reversal-anchor-setup.md": [
+      "01_craft_elements/reversal-anchors.md",
+      "02_genre_specifics/female-leverage-reveal.md"
+    ],
+    "nixi:01_craft_elements/scene-beat-splitting.md": [
+      "01_craft_elements/scene-boundaries-and-continuity.md"
+    ],
+    "nixi:01_craft_elements/shootable-action-and-lens-beats.md": [
+      "01_craft_elements/playable-action-and-props.md",
+      "01_craft_elements/concrete-stakes.md"
+    ],
+    "nixi:01_craft_elements/short-exchange-compression.md": [
+      "01_craft_elements/dialogue-economy.md",
+      "01_craft_elements/conflict-and-negotiation.md"
+    ],
+    "nixi:01_craft_elements/spoken-dialogue-exchange.md": [
+      "01_craft_elements/dialogue-as-speech.md",
+      "01_craft_elements/conflict-and-negotiation.md"
+    ],
+    "nixi:01_craft_elements/understated-endings.md": [
+      "01_craft_elements/hooks-and-ending-state.md",
+      "01_craft_elements/decisions-and-boundaries.md"
+    ],
+    "nixi:01_craft_elements/visual-anchor-objects.md": [
+      "01_craft_elements/playable-action-and-props.md",
+      "01_craft_elements/information-and-screen-text.md"
+    ],
+    "nixi:02_genre_specifics/comeback-accounting-reset.md": [
+      "02_genre_specifics/comeback-value-accounting.md",
+      "02_genre_specifics/family-moral-accounting.md"
+    ],
+    "nixi:02_genre_specifics/comeback-reversal-and-exit.md": [
+      "01_craft_elements/reversal-anchors.md",
+      "02_genre_specifics/female-leverage-reveal.md",
+      "02_genre_specifics/comeback-reversal-and-exit.md"
+    ],
+    "nixi:02_genre_specifics/comeback-witness-and-finale.md": [
+      "01_craft_elements/montage-and-accumulation.md",
+      "02_genre_specifics/community-witness-and-exclusion.md"
+    ],
+    "rural:00_general_rules/screen-audience.md": [
+      "00_general_rules/screen-audience-and-inference.md",
+      "00_general_rules/short-form-episode-contract.md"
+    ],
+    "rural:02_genre_specifics/rural-trade.md": [
+      "02_genre_specifics/rural-trade-and-settlement.md"
+    ],
+    "rural:02_genre_specifics/rural-everyday-speech.md": [
+      "01_craft_elements/character-voice-and-address.md",
+      "02_genre_specifics/family-humor-and-care.md",
+      "02_genre_specifics/rural-everyday-speech.md",
+      "02_genre_specifics/rural-neighbor-disputes.md"
+    ],
+    "rural:02_genre_specifics/rural-labor-growth.md": [
+      "01_craft_elements/montage-and-accumulation.md",
+      "02_genre_specifics/rural-labor-and-growth.md"
+    ],
+    "rural:02_genre_specifics/road-incident-accountability.md": [
+      "02_genre_specifics/road-incident-accountability.md"
+    ],
+    "rural:02_genre_specifics/rural-neighbor-disputes.md": [
+      "02_genre_specifics/rural-neighbor-disputes.md"
+    ],
+    "rural:01_craft_elements/dialogue-turns.md": [
+      "01_craft_elements/dialogue-as-speech.md",
+      "01_craft_elements/dialogue-economy.md",
+      "01_craft_elements/subtext-and-misunderstanding.md",
+      "01_craft_elements/conflict-and-negotiation.md",
+      "01_craft_elements/decisions-and-boundaries.md"
+    ],
+    "rural:01_craft_elements/scene-boundaries.md": [
+      "01_craft_elements/scene-boundaries-and-continuity.md",
+      "01_craft_elements/hooks-and-ending-state.md"
+    ],
+    "rural:01_craft_elements/audience-information.md": [
+      "00_general_rules/screen-audience-and-inference.md",
+      "01_craft_elements/information-and-screen-text.md",
+      "01_craft_elements/reversal-anchors.md",
+      "01_craft_elements/voice-over-and-private-viewpoint.md",
+      "02_genre_specifics/serialized-threat-and-masks.md"
+    ],
+    "rural:01_craft_elements/playable-action.md": [
+      "01_craft_elements/playable-action-and-props.md"
+    ],
+    "rural:01_craft_elements/continuity-and-agency.md": [
+      "00_general_rules/story-fidelity-and-state.md",
+      "01_craft_elements/concrete-stakes.md",
+      "01_craft_elements/decisions-and-boundaries.md",
+      "02_genre_specifics/child-security-and-family-power.md",
+      "02_genre_specifics/rural-trade-and-settlement.md"
+    ],
+    "family:01_craft_elements/action_and_props.md": [
+      "01_craft_elements/playable-action-and-props.md"
+    ],
+    "family:01_craft_elements/character_voice.md": [
+      "01_craft_elements/character-voice-and-address.md"
+    ],
+    "family:01_craft_elements/colloquial_dialogue.md": [
+      "01_craft_elements/dialogue-as-speech.md",
+      "02_genre_specifics/rural-everyday-speech.md"
+    ],
+    "family:01_craft_elements/conflict_escalation.md": [
+      "01_craft_elements/conflict-and-negotiation.md",
+      "02_genre_specifics/family-moral-accounting.md"
+    ],
+    "family:01_craft_elements/information_release.md": [
+      "01_craft_elements/hooks-and-ending-state.md",
+      "01_craft_elements/information-and-screen-text.md"
+    ],
+    "family:01_craft_elements/subtext.md": [
+      "01_craft_elements/subtext-and-misunderstanding.md",
+      "02_genre_specifics/household-indirect-hostility.md"
+    ],
+    "family:02_genre_specifics/campus_conflict_dialogue.md": [
+      "02_genre_specifics/campus-peer-conflict.md"
+    ],
+    "family:02_genre_specifics/child_perspective_family_power.md": [
+      "02_genre_specifics/child-security-and-family-power.md"
+    ],
+    "family:02_genre_specifics/clan_expulsion_symbol.md": [
+      "02_genre_specifics/community-witness-and-exclusion.md"
+    ],
+    "family:02_genre_specifics/colloquial_vulgarity_marker.md": [
+      "01_craft_elements/character-voice-and-address.md"
+    ],
+    "family:02_genre_specifics/dependent_child_labor_exchange.md": [
+      "02_genre_specifics/child-security-and-family-power.md"
+    ],
+    "family:02_genre_specifics/family_ethics_debt_account.md": [
+      "02_genre_specifics/comeback-value-accounting.md",
+      "02_genre_specifics/family-moral-accounting.md"
+    ],
+    "family:02_genre_specifics/family_humor_defuse.md": [
+      "02_genre_specifics/family-humor-and-care.md"
+    ],
+    "family:02_genre_specifics/inner_monologue_emotional_climax.md": [
+      "01_craft_elements/voice-over-and-private-viewpoint.md",
+      "02_genre_specifics/vo-driven-status-comeback.md",
+      "02_genre_specifics/family-humor-and-care.md"
+    ],
+    "family:02_genre_specifics/neighbor_old_ties_witness.md": [
+      "02_genre_specifics/community-witness-and-exclusion.md"
+    ],
+    "family:02_genre_specifics/poverty_verb_omission.md": [
+      "02_genre_specifics/rural-everyday-speech.md"
+    ],
+    "family:02_genre_specifics/stepmother_birthmother_hostility.md": [
+      "02_genre_specifics/household-indirect-hostility.md"
+    ]
+  },
+  "source_cards_accounted_for": 65,
+  "candidate_cards": 35,
+  "method": "Codex编辑整合来源规则；未进行新一轮模型训练或效果验证；未将测试剧本内容写入卡片。"
+}

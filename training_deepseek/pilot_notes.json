@@ -1,0 +1,9 @@
+{
+  "pilot": "runs/pilot_initial",
+  "finding": "First outline omitted the factual future-event teaser. Revised extraction instructions to preserve teaser facts and their temporal status before final run.",
+  "upstream_offline_tests": {
+    "passed": 59,
+    "errors": 1,
+    "error": "Windows path separator assumption in test_the_summary_is_listed_before_the_works; custom adapter does not use that upstream prompt renderer."
+  }
+}

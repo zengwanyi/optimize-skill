@@ -1,0 +1,2105 @@
+{
+  "model": "deepseek-v4-pro",
+  "thinking": {
+    "type": "disabled"
+  },
+  "rounds": 5,
+  "epochs": 1,
+  "schedule": "four works, one frozen pool per round",
+  "works": [
+    {
+      "title": "拆迁见人心",
+      "source": "拆迁见人心_全集_S本_20261106-175226.docx",
+      "source_sha256": "65f3c8a92d1207e151931e22f8226b50e618d9169487420d30d099554e448c8a",
+      "episode_count": 64,
+      "ranges": [
+        [
+          1,
+          13
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          27,
+          39
+        ],
+        [
+          40,
+          52
+        ],
+        [
+          53,
+          64
+        ]
+      ],
+      "episodes": [
+        {
+          "episode": 1,
+          "chars": 2302,
+          "sha256": "6948e3d854546b08db8f226ca489965d0bd36e81278a2daaeeee5dfa5310850f",
+          "source_paragraph_start": 1,
+          "source_paragraph_end_exclusive": 89
+        },
+        {
+          "episode": 2,
+          "chars": 1205,
+          "sha256": "cde38a6ba2654ddb5bba49e2f264fe340a3b97357504eac0f34ccddab71c1b40",
+          "source_paragraph_start": 89,
+          "source_paragraph_end_exclusive": 145
+        },
+        {
+          "episode": 3,
+          "chars": 1175,
+          "sha256": "658d8665cd42acb9ca18dd42d63e4e0fdf75753c7263e671555dbdc88da9e217",
+          "source_paragraph_start": 145,
+          "source_paragraph_end_exclusive": 192
+        },
+        {
+          "episode": 4,
+          "chars": 1340,
+          "sha256": "e7a1ef578b9f47b1d6707a34f1e0bf1403ba8a1b7e93fbd93bd5a01f0344466d",
+          "source_paragraph_start": 192,
+          "source_paragraph_end_exclusive": 265
+        },
+        {
+          "episode": 5,
+          "chars": 1112,
+          "sha256": "fd5bdc63de754c50457d46a29a7ba82b4889a444571c84762e4e3fb41d56631f",
+          "source_paragraph_start": 265,
+          "source_paragraph_end_exclusive": 320
+        },
+        {
+          "episode": 6,
+          "chars": 1039,
+          "sha256": "415dcaf8ccfd5c587660a78adeaba18ab219f1cf688387813a4a714a289d99c0",
+          "source_paragraph_start": 320,
+          "source_paragraph_end_exclusive": 364
+        },
+        {
+          "episode": 7,
+          "chars": 1148,
+          "sha256": "2cdaf5844db932f9be012ba213847f54477b9ef0be4e3661391ecac1dc8a729d",
+          "source_paragraph_start": 364,
+          "source_paragraph_end_exclusive": 408
+        },
+        {
+          "episode": 8,
+          "chars": 1588,
+          "sha256": "265f61e0cf7bab9c0d099a7357df7a238c55045b2ce08eba3ce4393c5ad64db0",
+          "source_paragraph_start": 408,
+          "source_paragraph_end_exclusive": 478
+        },
+        {
+          "episode": 9,
+          "chars": 1382,
+          "sha256": "1307bc9aa918eb70504ca679ec65c0c49131ea00fb3c851117e1892090b04aad",
+          "source_paragraph_start": 478,
+          "source_paragraph_end_exclusive": 531
+        },
+        {
+          "episode": 10,
+          "chars": 1207,
+          "sha256": "58f2b71bf5fe361336642ffffe291aec303ff44d877f498e688314ea4c905684",
+          "source_paragraph_start": 531,
+          "source_paragraph_end_exclusive": 574
+        },
+        {
+          "episode": 11,
+          "chars": 2748,
+          "sha256": "8e69b85885910fd5009b70b788aa64ed6a952cbea4739e4f6a5833b6e496c37d",
+          "source_paragraph_start": 574,
+          "source_paragraph_end_exclusive": 704
+        },
+        {
+          "episode": 12,
+          "chars": 4077,
+          "sha256": "0fcfccf519f8628032ec008943e0a4e996d012ef5bc018fdfddef67195726229",
+          "source_paragraph_start": 704,
+          "source_paragraph_end_exclusive": 908
+        },
+        {
+          "episode": 13,
+          "chars": 1225,
+          "sha256": "ff299d9f4f82df9b13ce08f9c215d48ccd0f456c2fbb905761c2be17ecf2a256",
+          "source_paragraph_start": 908,
+          "source_paragraph_end_exclusive": 972
+        },
+        {
+          "episode": 14,
+          "chars": 914,
+          "sha256": "95a0f86cb38bb1059216b45bb4231cc15b888f651eb8f0c580a8d33ec1c607f3",
+          "source_paragraph_start": 972,
+          "source_paragraph_end_exclusive": 1022
+        },
+        {
+          "episode": 15,
+          "chars": 1372,
+          "sha256": "5c8775aeef7edb8214aa77c4d336896a3421237dc250ea5e9e4bc50d57acdc5d",
+          "source_paragraph_start": 1022,
+          "source_paragraph_end_exclusive": 1095
+        },
+        {
+          "episode": 16,
+          "chars": 1133,
+          "sha256": "5531a80d0d552a8bd6a7127b423506d8d285c2a274ce3480a3f781db7f330a28",
+          "source_paragraph_start": 1095,
+          "source_paragraph_end_exclusive": 1133
+        },
+        {
+          "episode": 17,
+          "chars": 1599,
+          "sha256": "b5c84d77794c5a74fc33dcfad1f63723aa1734a229018c6148a60508bc509dda",
+          "source_paragraph_start": 1133,
+          "source_paragraph_end_exclusive": 1206
+        },
+        {
+          "episode": 18,
+          "chars": 1392,
+          "sha256": "8902274a6373fe3dff4db897cf20b151534b0796080cbfe3bb717bf876bafe38",
+          "source_paragraph_start": 1206,
+          "source_paragraph_end_exclusive": 1257
+        },
+        {
+          "episode": 19,
+          "chars": 1380,
+          "sha256": "164828a91b982eb03a2b94d14f39fc54d4093ca1dca1086c67e140b00d43cd74",
+          "source_paragraph_start": 1257,
+          "source_paragraph_end_exclusive": 1314
+        },
+        {
+          "episode": 20,
+          "chars": 1212,
+          "sha256": "4c52be554c3308dfd37f1f7e55efd7c1e9e1d033b1f9d8d2eebb813c45647379",
+          "source_paragraph_start": 1314,
+          "source_paragraph_end_exclusive": 1363
+        },
+        {
+          "episode": 21,
+          "chars": 1188,
+          "sha256": "4ae48a5c85d1752911dcff0f748e89f3fd6f80047f7a7360d9bf3f8e12afae78",
+          "source_paragraph_start": 1363,
+          "source_paragraph_end_exclusive": 1424
+        },
+        {
+          "episode": 22,
+          "chars": 1300,
+          "sha256": "bbd54bbe5937e7bcb8e4a78eda83cbc7f7bdd3b2d254053fa2ea728b14726f9e",
+          "source_paragraph_start": 1424,
+          "source_paragraph_end_exclusive": 1483
+        },
+        {
+          "episode": 23,
+          "chars": 1013,
+          "sha256": "1ee687813f6ea651d2c9850ed1fe3f0d2b2537fd3bab50e1636e661b57d06cd9",
+          "source_paragraph_start": 1483,
+          "source_paragraph_end_exclusive": 1522
+        },
+        {
+          "episode": 24,
+          "chars": 766,
+          "sha256": "4b653dbcac16303b67d30d2bb22127108efd299fa4991c35359518da66774927",
+          "source_paragraph_start": 1522,
+          "source_paragraph_end_exclusive": 1553
+        },
+        {
+          "episode": 25,
+          "chars": 910,
+          "sha256": "52684816115ba5af6c3462003e43a1a7c88c34f476118c9e42a7ea6608f91498",
+          "source_paragraph_start": 1553,
+          "source_paragraph_end_exclusive": 1594
+        },
+        {
+          "episode": 26,
+          "chars": 1117,
+          "sha256": "d46efc28050cdea7e8906504d607712063ef049d89856e704c8ce7baf77a351c",
+          "source_paragraph_start": 1594,
+          "source_paragraph_end_exclusive": 1642
+        },
+        {
+          "episode": 27,
+          "chars": 1288,
+          "sha256": "7906cef5c0b050b07e4c20e9f03d7cf32f87be308ddc7e289e2e03b35e13c68f",
+          "source_paragraph_start": 1642,
+          "source_paragraph_end_exclusive": 1702
+        },
+        {
+          "episode": 28,
+          "chars": 1332,
+          "sha256": "2663ca46dc580d9d1539b6b5e903e62f085192d2b29675e951413a590fef2b4f",
+          "source_paragraph_start": 1702,
+          "source_paragraph_end_exclusive": 1758
+        },
+        {
+          "episode": 29,
+          "chars": 845,
+          "sha256": "12560e5e15a3bc7d78f0845f0e524809e25eb494518f8eb62572c52a62211280",
+          "source_paragraph_start": 1758,
+          "source_paragraph_end_exclusive": 1800
+        },
+        {
+          "episode": 30,
+          "chars": 1139,
+          "sha256": "93bc3fd8d20864727898b51406f6e12cfe64e9364dc237c1609d2e013679661c",
+          "source_paragraph_start": 1800,
+          "source_paragraph_end_exclusive": 1857
+        },
+        {
+          "episode": 31,
+          "chars": 1049,
+          "sha256": "01d4caf1b96ef8d424190143cc5744df01eec38e30c77f355bd47a6e0f44b1b3",
+          "source_paragraph_start": 1857,
+          "source_paragraph_end_exclusive": 1901
+        },
+        {
+          "episode": 32,
+          "chars": 1245,
+          "sha256": "2e6e6c0d108895dfc1ddb355a9f6fd79900025b1fdbd72513ee6305174b4a9ed",
+          "source_paragraph_start": 1901,
+          "source_paragraph_end_exclusive": 1944
+        },
+        {
+          "episode": 33,
+          "chars": 1064,
+          "sha256": "9d2ad2690a4fcbdb74885e0e0dfd4bc4b046ef642253bf8013e280ba3365728f",
+          "source_paragraph_start": 1944,
+          "source_paragraph_end_exclusive": 1989
+        },
+        {
+          "episode": 34,
+          "chars": 882,
+          "sha256": "d636557e54e2a59682cd166dca57027fa09a20c8eddc2c134485b34a99a7f9bf",
+          "source_paragraph_start": 1989,
+          "source_paragraph_end_exclusive": 2026
+        },
+        {
+          "episode": 35,
+          "chars": 1511,
+          "sha256": "269ee9d453e8cc803acbd436e167809c2c6448319b9dd862f6b9db36cadc52d8",
+          "source_paragraph_start": 2026,
+          "source_paragraph_end_exclusive": 2091
+        },
+        {
+          "episode": 36,
+          "chars": 1245,
+          "sha256": "714838d9614241c519becd0f1e3d50e8a817995f6eb4bfdcc1ed1d42b659fbf8",
+          "source_paragraph_start": 2091,
+          "source_paragraph_end_exclusive": 2137
+        },
+        {
+          "episode": 37,
+          "chars": 1288,
+          "sha256": "10ef201a0e649edda91bb6a287b3681360461fb04cf3e7c6a62b2dc2587c7671",
+          "source_paragraph_start": 2137,
+          "source_paragraph_end_exclusive": 2189
+        },
+        {
+          "episode": 38,
+          "chars": 1059,
+          "sha256": "5f1cb6853869ebafbb708c4186c1535f283102c05b02914097650688ccb037ff",
+          "source_paragraph_start": 2189,
+          "source_paragraph_end_exclusive": 2238
+        },
+        {
+          "episode": 39,
+          "chars": 1184,
+          "sha256": "50bc67ae2326b39b42851c6c1e8a0fe4707725f45d6addde3e99bc11a81e1898",
+          "source_paragraph_start": 2238,
+          "source_paragraph_end_exclusive": 2291
+        },
+        {
+          "episode": 40,
+          "chars": 1923,
+          "sha256": "a74a10b5139062b91acd356e83eb2e14e11f79bd9e7ed22f50461e8000f5d2fa",
+          "source_paragraph_start": 2291,
+          "source_paragraph_end_exclusive": 2384
+        },
+        {
+          "episode": 41,
+          "chars": 814,
+          "sha256": "a1a5bf9845eb5659f16c198c90a8c3a167ee5d14f2e4711bbd3ce34cd1210339",
+          "source_paragraph_start": 2384,
+          "source_paragraph_end_exclusive": 2425
+        },
+        {
+          "episode": 42,
+          "chars": 987,
+          "sha256": "544d46e9060c694e01f46edc968f0718654f949c4b7d517b28ce39fef911bfd2",
+          "source_paragraph_start": 2425,
+          "source_paragraph_end_exclusive": 2466
+        },
+        {
+          "episode": 43,
+          "chars": 1094,
+          "sha256": "4fad89b5fb9519a84172060958f3cfa395901d729470d63e25c58b5221a54f62",
+          "source_paragraph_start": 2466,
+          "source_paragraph_end_exclusive": 2507
+        },
+        {
+          "episode": 44,
+          "chars": 1057,
+          "sha256": "2d378dc05f1fc79de569e35cfd438cc81968110d750f7cbea4be6d7c460dd934",
+          "source_paragraph_start": 2507,
+          "source_paragraph_end_exclusive": 2550
+        },
+        {
+          "episode": 45,
+          "chars": 933,
+          "sha256": "213d53e939dd775a13d41a49d9373fb5f69f9f8426155c1daed723302e2b1a5e",
+          "source_paragraph_start": 2550,
+          "source_paragraph_end_exclusive": 2584
+        },
+        {
+          "episode": 46,
+          "chars": 698,
+          "sha256": "aa6b8c7a9d54eaabe0bbd31c6028bb8c93b0f3df1e3b06d5cb1600a8eb22f28d",
+          "source_paragraph_start": 2584,
+          "source_paragraph_end_exclusive": 2611
+        },
+        {
+          "episode": 47,
+          "chars": 858,
+          "sha256": "3fde4754745b08b21c28070d6003939f8e2a24fc31b17cd70e7bbc0ee30930f9",
+          "source_paragraph_start": 2611,
+          "source_paragraph_end_exclusive": 2646
+        },
+        {
+          "episode": 48,
+          "chars": 1013,
+          "sha256": "e2a5ecd3d151e5412cdf505a05ba9f650802dbedd02d931dbf78fd52fa9d3b9e",
+          "source_paragraph_start": 2646,
+          "source_paragraph_end_exclusive": 2691
+        },
+        {
+          "episode": 49,
+          "chars": 973,
+          "sha256": "5a81a73a80b08968f40820d95c2159121ab1484fc9841a474d2bae816eb5368c",
+          "source_paragraph_start": 2691,
+          "source_paragraph_end_exclusive": 2733
+        },
+        {
+          "episode": 50,
+          "chars": 940,
+          "sha256": "6ef02b43419dd6e9ae8548b2c60f8f52d6101303fa40fef9cd2b9862c0ec7495",
+          "source_paragraph_start": 2733,
+          "source_paragraph_end_exclusive": 2772
+        },
+        {
+          "episode": 51,
+          "chars": 842,
+          "sha256": "be1761a4165024792ccf78c116a3aa1d316e37de7f33932b8b0f93db70495fda",
+          "source_paragraph_start": 2772,
+          "source_paragraph_end_exclusive": 2802
+        },
+        {
+          "episode": 52,
+          "chars": 1169,
+          "sha256": "b1298f105cd004d861088040aafc114b1024e434915585520f65bde8809c2da9",
+          "source_paragraph_start": 2802,
+          "source_paragraph_end_exclusive": 2853
+        },
+        {
+          "episode": 53,
+          "chars": 1200,
+          "sha256": "aa1c7ac1f3b5e92ae441164c232070f5cf394bb79f9d74e3b8851e826e2b293e",
+          "source_paragraph_start": 2853,
+          "source_paragraph_end_exclusive": 2911
+        },
+        {
+          "episode": 54,
+          "chars": 1159,
+          "sha256": "5e83dbf1eefd47b0e7524a9aeccda789a1d4af9ace5d1330962a81c1a3519e32",
+          "source_paragraph_start": 2911,
+          "source_paragraph_end_exclusive": 2962
+        },
+        {
+          "episode": 55,
+          "chars": 968,
+          "sha256": "e19743e4d781e882d9b427fe365926cdd2d88de2a035b0daaae10b577896d574",
+          "source_paragraph_start": 2962,
+          "source_paragraph_end_exclusive": 2998
+        },
+        {
+          "episode": 56,
+          "chars": 1233,
+          "sha256": "cf33cf14f786d4cf8ff8920eb1d810648828711b4630c2a1b2455db0af0a82c8",
+          "source_paragraph_start": 2998,
+          "source_paragraph_end_exclusive": 3052
+        },
+        {
+          "episode": 57,
+          "chars": 908,
+          "sha256": "7bbd6753f3e5f77f1788b9b4b563e70077a3ec219e8c280b2a74f9bfe522306c",
+          "source_paragraph_start": 3052,
+          "source_paragraph_end_exclusive": 3076
+        },
+        {
+          "episode": 58,
+          "chars": 1040,
+          "sha256": "813c0d10e1834d4def45750c19bb7d50d1b2bec066468727e33f1c699937adb7",
+          "source_paragraph_start": 3076,
+          "source_paragraph_end_exclusive": 3114
+        },
+        {
+          "episode": 59,
+          "chars": 998,
+          "sha256": "b3c758b560212d0389333ed164f86e076a2fecad3d3f4d5d3fd8289f46d33938",
+          "source_paragraph_start": 3114,
+          "source_paragraph_end_exclusive": 3152
+        },
+        {
+          "episode": 60,
+          "chars": 1021,
+          "sha256": "1b412815c7d3769df683f00e3866256c9dc262d9a96ee12dd780ffab33a1c472",
+          "source_paragraph_start": 3152,
+          "source_paragraph_end_exclusive": 3200
+        },
+        {
+          "episode": 61,
+          "chars": 858,
+          "sha256": "a3d499666b8c0f34f64290fc70dfb4ac04625210a6d8ea1022d8959bee7a34aa",
+          "source_paragraph_start": 3200,
+          "source_paragraph_end_exclusive": 3240
+        },
+        {
+          "episode": 62,
+          "chars": 846,
+          "sha256": "e5825545ccb19025dc4535a4a519243126028bbb057191a5bd1461505273cdbe",
+          "source_paragraph_start": 3240,
+          "source_paragraph_end_exclusive": 3278
+        },
+        {
+          "episode": 63,
+          "chars": 1105,
+          "sha256": "b3ed8e75ce8973130d2b69c10392c4b2c1caaff1e775b5b55375dab2c6e480d6",
+          "source_paragraph_start": 3278,
+          "source_paragraph_end_exclusive": 3325
+        },
+        {
+          "episode": 64,
+          "chars": 1623,
+          "sha256": "8d4f1ad42af5122b951259242d40115796dcbbfce5d38d61f307787086329c08",
+          "source_paragraph_start": 3325,
+          "source_paragraph_end_exclusive": 3386
+        }
+      ]
+    },
+    {
+      "title": "寒雪照见亲情",
+      "source": "寒雪照见亲情_全集_S本_20261116-190951.docx",
+      "source_sha256": "40b97284845d36a7bf2a438d4de5a70d34e3cb075d5f1e85fa7235ac10a3d7bf",
+      "episode_count": 68,
+      "ranges": [
+        [
+          1,
+          14
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          29,
+          42
+        ],
+        [
+          43,
+          55
+        ],
+        [
+          56,
+          68
+        ]
+      ],
+      "episodes": [
+        {
+          "episode": 1,
+          "chars": 1252,
+          "sha256": "fd725505eebfda910ee267ab9c5bf36e07dbeb60e4cde35bdc923c7b890e2cf2",
+          "source_paragraph_start": 1,
+          "source_paragraph_end_exclusive": 58
+        },
+        {
+          "episode": 2,
+          "chars": 784,
+          "sha256": "bc8dc38ac85eeb45958304f570a1317d105dc5b74cb1d7c4f4d4b29c7ea1189f",
+          "source_paragraph_start": 58,
+          "source_paragraph_end_exclusive": 87
+        },
+        {
+          "episode": 3,
+          "chars": 1030,
+          "sha256": "eb50ee70b37ab5a0a0749ecf308e03dc6ef16c6566bdd7a95c4efdb3cd36eb37",
+          "source_paragraph_start": 87,
+          "source_paragraph_end_exclusive": 128
+        },
+        {
+          "episode": 4,
+          "chars": 960,
+          "sha256": "93a0ecbb47cbdc378756d1912f9c6773d5dc4937223bd59d06c1801002ec0a3e",
+          "source_paragraph_start": 128,
+          "source_paragraph_end_exclusive": 170
+        },
+        {
+          "episode": 5,
+          "chars": 783,
+          "sha256": "231093fb3bf6727b78150b35cb571b65af85ec67711bf74b39913ed8031be373",
+          "source_paragraph_start": 170,
+          "source_paragraph_end_exclusive": 205
+        },
+        {
+          "episode": 6,
+          "chars": 981,
+          "sha256": "0621d378dc34f90bf165e78bada31f73a931edc224e575f3990e13d58098bb7c",
+          "source_paragraph_start": 205,
+          "source_paragraph_end_exclusive": 248
+        },
+        {
+          "episode": 7,
+          "chars": 1141,
+          "sha256": "ba15d4de65b85d1a10036a95e927f0faef12033a3d53345150be6deafaa73346",
+          "source_paragraph_start": 248,
+          "source_paragraph_end_exclusive": 298
+        },
+        {
+          "episode": 8,
+          "chars": 803,
+          "sha256": "e295ab5cfe62e165e86aebecb6fe9cd8580ae40f83ae3db57921e909b6b4c46b",
+          "source_paragraph_start": 298,
+          "source_paragraph_end_exclusive": 331
+        },
+        {
+          "episode": 9,
+          "chars": 1285,
+          "sha256": "b3cc07ed9eb27115da232e74f66d5e1d6dbc374947a4412ea4f267b7bdc7c86d",
+          "source_paragraph_start": 331,
+          "source_paragraph_end_exclusive": 381
+        },
+        {
+          "episode": 10,
+          "chars": 1047,
+          "sha256": "e7aa2c06280bc356ebd0efcb68caddee5392d47e82a32e9a17509516afc14479",
+          "source_paragraph_start": 381,
+          "source_paragraph_end_exclusive": 426
+        },
+        {
+          "episode": 11,
+          "chars": 968,
+          "sha256": "6be491526202a8bb28df933178e65fe40203399684cdc935dc27c7ab04f1f26c",
+          "source_paragraph_start": 426,
+          "source_paragraph_end_exclusive": 460
+        },
+        {
+          "episode": 12,
+          "chars": 726,
+          "sha256": "b13ca7ce54ba850c040eebc6780c989661351866f678dec48717acf60a487d12",
+          "source_paragraph_start": 460,
+          "source_paragraph_end_exclusive": 484
+        },
+        {
+          "episode": 13,
+          "chars": 751,
+          "sha256": "1ee39d398fe879638c87dfbe37f3d2a585e01721b6c4476023a5f494647080a3",
+          "source_paragraph_start": 484,
+          "source_paragraph_end_exclusive": 512
+        },
+        {
+          "episode": 14,
+          "chars": 895,
+          "sha256": "828522ce98a9a0d0a2b85189c59a2452de1d23c9834bbf238f11c9c916215ca7",
+          "source_paragraph_start": 512,
+          "source_paragraph_end_exclusive": 549
+        },
+        {
+          "episode": 15,
+          "chars": 686,
+          "sha256": "4e5854a9c28081836d1a946fc5b65bcdf81aa578259b046850e0e6abb7369389",
+          "source_paragraph_start": 549,
+          "source_paragraph_end_exclusive": 578
+        },
+        {
+          "episode": 16,
+          "chars": 1260,
+          "sha256": "2f7effa4462aa838a5ac8f54e278b2fb7050442645eed1332b7e486bc0bd7879",
+          "source_paragraph_start": 578,
+          "source_paragraph_end_exclusive": 623
+        },
+        {
+          "episode": 17,
+          "chars": 799,
+          "sha256": "168097ef5e2cc64ba007704b31b4862ab5efbf1186a6b6a9c54d10cf92fab0c3",
+          "source_paragraph_start": 623,
+          "source_paragraph_end_exclusive": 655
+        },
+        {
+          "episode": 18,
+          "chars": 800,
+          "sha256": "2de8cb3f003672b271e06e6572324afd379376d3d48dec4229fd52d0c217e311",
+          "source_paragraph_start": 655,
+          "source_paragraph_end_exclusive": 688
+        },
+        {
+          "episode": 19,
+          "chars": 753,
+          "sha256": "fafd82f212e9373b6d744961ffdd552abe87d4eef71056daacffd28355369d3b",
+          "source_paragraph_start": 688,
+          "source_paragraph_end_exclusive": 724
+        },
+        {
+          "episode": 20,
+          "chars": 652,
+          "sha256": "a69a2ad2011437040c61f2b65f9357664f699d1a2f827cc29087c40899b868a5",
+          "source_paragraph_start": 724,
+          "source_paragraph_end_exclusive": 753
+        },
+        {
+          "episode": 21,
+          "chars": 840,
+          "sha256": "fa28f362583cc2a062cc41b95eeacc439ecef62a2dc84d2c28f8cac44c678506",
+          "source_paragraph_start": 753,
+          "source_paragraph_end_exclusive": 790
+        },
+        {
+          "episode": 22,
+          "chars": 988,
+          "sha256": "27646ba18550cb8ec891a3fe0c2147e0363cfa8a77cf0ff080bbbccf065e1b88",
+          "source_paragraph_start": 790,
+          "source_paragraph_end_exclusive": 831
+        },
+        {
+          "episode": 23,
+          "chars": 873,
+          "sha256": "6f587da1814cceabe7b494c33eb14180fc002beb734fe3730837319ed708f5c4",
+          "source_paragraph_start": 831,
+          "source_paragraph_end_exclusive": 866
+        },
+        {
+          "episode": 24,
+          "chars": 701,
+          "sha256": "92b5544310e6305d2f8ea83e7028e862d31ec862c43583094252075f484abf6b",
+          "source_paragraph_start": 866,
+          "source_paragraph_end_exclusive": 903
+        },
+        {
+          "episode": 25,
+          "chars": 778,
+          "sha256": "fafb3f22f6c59f3655e13d3fce52e2a314dbe7aa4d46d0f3b51fec888cb88b81",
+          "source_paragraph_start": 903,
+          "source_paragraph_end_exclusive": 942
+        },
+        {
+          "episode": 26,
+          "chars": 911,
+          "sha256": "1a12082fdf9b9e66100eb3e3468f49a6f920ecc149f3625e2eac8cf076feca36",
+          "source_paragraph_start": 942,
+          "source_paragraph_end_exclusive": 984
+        },
+        {
+          "episode": 27,
+          "chars": 770,
+          "sha256": "a7c19fa376a5754e57c29e5f13ad22dc13c45e6f69b4f1eb7a5d503342d6372c",
+          "source_paragraph_start": 984,
+          "source_paragraph_end_exclusive": 1018
+        },
+        {
+          "episode": 28,
+          "chars": 725,
+          "sha256": "13ee55a616b812241fce3b3e7b483a92e08cf00c52e683acc5e1a84c5a308faf",
+          "source_paragraph_start": 1018,
+          "source_paragraph_end_exclusive": 1052
+        },
+        {
+          "episode": 29,
+          "chars": 701,
+          "sha256": "fd3a9b539458eaca6b39e77716514f141997d56eeb445ac8ce64675aa17d7336",
+          "source_paragraph_start": 1052,
+          "source_paragraph_end_exclusive": 1084
+        },
+        {
+          "episode": 30,
+          "chars": 998,
+          "sha256": "b04eb1d8fecc49fffacf1e9c27b44c7c556608e67d4f2188f3c8ffef0163f000",
+          "source_paragraph_start": 1084,
+          "source_paragraph_end_exclusive": 1132
+        },
+        {
+          "episode": 31,
+          "chars": 863,
+          "sha256": "7faea06e24cb1625533fd0bb39943e1222dd086137d7e8d192a41eefbef0595a",
+          "source_paragraph_start": 1132,
+          "source_paragraph_end_exclusive": 1164
+        },
+        {
+          "episode": 32,
+          "chars": 663,
+          "sha256": "4c74a7eef568e57115f4779888567ce2268c2481f3b6319e330fab1574887623",
+          "source_paragraph_start": 1164,
+          "source_paragraph_end_exclusive": 1187
+        },
+        {
+          "episode": 33,
+          "chars": 884,
+          "sha256": "662bc11d54f9e03aaeaf42c3a3fb721228bce1ec81397138289263f1da8dc7d0",
+          "source_paragraph_start": 1187,
+          "source_paragraph_end_exclusive": 1225
+        },
+        {
+          "episode": 34,
+          "chars": 787,
+          "sha256": "02a3cae226ddd7d5c72621529f4a6d70358c5e82726d52eed58559744fb526a9",
+          "source_paragraph_start": 1225,
+          "source_paragraph_end_exclusive": 1260
+        },
+        {
+          "episode": 35,
+          "chars": 750,
+          "sha256": "ace4810f8affbe860d8ec289a8fcfb1f310aa10d2486bcecac1b22149b6eefbe",
+          "source_paragraph_start": 1260,
+          "source_paragraph_end_exclusive": 1296
+        },
+        {
+          "episode": 36,
+          "chars": 1121,
+          "sha256": "4ad1a618e922075dfeb69e526774c7096373dd333fbf254fc07da9d669f7e0dc",
+          "source_paragraph_start": 1296,
+          "source_paragraph_end_exclusive": 1350
+        },
+        {
+          "episode": 37,
+          "chars": 879,
+          "sha256": "665eef2f89fc24f192fd3e2a6d62b35a62da2de5d2e015b541bab595d989bae2",
+          "source_paragraph_start": 1350,
+          "source_paragraph_end_exclusive": 1387
+        },
+        {
+          "episode": 38,
+          "chars": 1046,
+          "sha256": "0aace12711ebdea90986327bc48e9e073b30201e9e1b09489283448ef1b9847b",
+          "source_paragraph_start": 1387,
+          "source_paragraph_end_exclusive": 1426
+        },
+        {
+          "episode": 39,
+          "chars": 838,
+          "sha256": "470f8c7f8ab7dbccf0c5c08f09da20043577964d9d631adf42a0625ba99a2098",
+          "source_paragraph_start": 1426,
+          "source_paragraph_end_exclusive": 1460
+        },
+        {
+          "episode": 40,
+          "chars": 796,
+          "sha256": "9bd8e0fef30561fa5bfe01cef03490bf4b42a3f9fe2dc9b892aacb490ea7bb77",
+          "source_paragraph_start": 1460,
+          "source_paragraph_end_exclusive": 1491
+        },
+        {
+          "episode": 41,
+          "chars": 903,
+          "sha256": "5b8084a658f0dd33443de9873e21d495efdf93239c99d5304209a81fafe0cf24",
+          "source_paragraph_start": 1491,
+          "source_paragraph_end_exclusive": 1529
+        },
+        {
+          "episode": 42,
+          "chars": 948,
+          "sha256": "b4c10a10d2de8744d7ddff952ac1ce69ba6ab4e5375f6cb1f622067a0c1354b3",
+          "source_paragraph_start": 1529,
+          "source_paragraph_end_exclusive": 1569
+        },
+        {
+          "episode": 43,
+          "chars": 1089,
+          "sha256": "f26f6b4c910996a1a2c5af8e0c67edcd1a01611d51a4b436733687043ed6dc46",
+          "source_paragraph_start": 1569,
+          "source_paragraph_end_exclusive": 1613
+        },
+        {
+          "episode": 44,
+          "chars": 1052,
+          "sha256": "c3b4a71aabcccdd21bbd382075e2554a1bd2baccafb61467f8a24bb94a0d3746",
+          "source_paragraph_start": 1613,
+          "source_paragraph_end_exclusive": 1655
+        },
+        {
+          "episode": 45,
+          "chars": 1427,
+          "sha256": "7beb031c57ed6eb906878b7d483f695f3d40d2ccc9be4e2fbf300ac79632a2de",
+          "source_paragraph_start": 1655,
+          "source_paragraph_end_exclusive": 1712
+        },
+        {
+          "episode": 46,
+          "chars": 1033,
+          "sha256": "ff12fe73997f2acf973c195042d4adacd043462459191720e3a51d7be0231ced",
+          "source_paragraph_start": 1712,
+          "source_paragraph_end_exclusive": 1757
+        },
+        {
+          "episode": 47,
+          "chars": 691,
+          "sha256": "d44a8ed1d43ccecf22cc3c9b8c28a3a1c1ae6c59e304e9012ab02840dcca47e1",
+          "source_paragraph_start": 1757,
+          "source_paragraph_end_exclusive": 1787
+        },
+        {
+          "episode": 48,
+          "chars": 894,
+          "sha256": "b8adb5e8838f5ebd5dcc146d6425dfa1cd89d39d539c436643352e6486c0508d",
+          "source_paragraph_start": 1787,
+          "source_paragraph_end_exclusive": 1829
+        },
+        {
+          "episode": 49,
+          "chars": 961,
+          "sha256": "f53408a9c821844f0fe7024fad6c9ad053185880f33065b581ea278a47433917",
+          "source_paragraph_start": 1829,
+          "source_paragraph_end_exclusive": 1873
+        },
+        {
+          "episode": 50,
+          "chars": 902,
+          "sha256": "90f64a0f0af0790bc0a2e9ac661b5de531abc1df03800137e122d81241b2ed2d",
+          "source_paragraph_start": 1873,
+          "source_paragraph_end_exclusive": 1913
+        },
+        {
+          "episode": 51,
+          "chars": 1060,
+          "sha256": "5158388274583c69076bcd09251f8dc7b57ae96221caefeb3ae4751cbadff8b9",
+          "source_paragraph_start": 1913,
+          "source_paragraph_end_exclusive": 1956
+        },
+        {
+          "episode": 52,
+          "chars": 948,
+          "sha256": "8680856e778a7ceff9ae9360c73c04671e1061bd713e409bf52a22c35336c305",
+          "source_paragraph_start": 1956,
+          "source_paragraph_end_exclusive": 1993
+        },
+        {
+          "episode": 53,
+          "chars": 549,
+          "sha256": "ce88b37dd498c1c6593ecce43ba64550a3da3665ea54c576408c17349091ca8c",
+          "source_paragraph_start": 1993,
+          "source_paragraph_end_exclusive": 2017
+        },
+        {
+          "episode": 54,
+          "chars": 756,
+          "sha256": "9e05f394d4e4720b16de4ccc87ad58e46298f9ba5792e68edafd85c160cea734",
+          "source_paragraph_start": 2017,
+          "source_paragraph_end_exclusive": 2054
+        },
+        {
+          "episode": 55,
+          "chars": 1115,
+          "sha256": "d5f9bdc444292b6ee458a0ecc1481833aba69c35b336961e17731fe8969bb497",
+          "source_paragraph_start": 2054,
+          "source_paragraph_end_exclusive": 2096
+        },
+        {
+          "episode": 56,
+          "chars": 1020,
+          "sha256": "ec4d2ca4dba5de81c3b0d1bd0ec217e2fb63320fb573c143e6e31fc8084e5271",
+          "source_paragraph_start": 2096,
+          "source_paragraph_end_exclusive": 2133
+        },
+        {
+          "episode": 57,
+          "chars": 738,
+          "sha256": "a45b85dcd2b23e9ea61a5266af28d453546fadd672b7165f82e821b3cd312211",
+          "source_paragraph_start": 2133,
+          "source_paragraph_end_exclusive": 2175
+        },
+        {
+          "episode": 58,
+          "chars": 591,
+          "sha256": "811d24c36a660e0ef4483f15abeb50fc8a0ffa3bf9fa3cd667de90594da1b5c1",
+          "source_paragraph_start": 2175,
+          "source_paragraph_end_exclusive": 2202
+        },
+        {
+          "episode": 59,
+          "chars": 842,
+          "sha256": "041a6ce87971aa6915512a2f91ec8229c5f5a88163c8142767b0efbb6bfe1b58",
+          "source_paragraph_start": 2202,
+          "source_paragraph_end_exclusive": 2243
+        },
+        {
+          "episode": 60,
+          "chars": 1137,
+          "sha256": "773c53164f8c00ab9cdf701909cd581cd945d32b3a81e00a1b499f017e5f1176",
+          "source_paragraph_start": 2243,
+          "source_paragraph_end_exclusive": 2296
+        },
+        {
+          "episode": 61,
+          "chars": 915,
+          "sha256": "5a0591e5fdfcfd7504218b295873153f7af4bf0a13ace61655030e27698c6f7e",
+          "source_paragraph_start": 2296,
+          "source_paragraph_end_exclusive": 2329
+        },
+        {
+          "episode": 62,
+          "chars": 920,
+          "sha256": "ed9f7c37b6be0771bf3eae3fc2bb97c5d9eb947d182beb615961304b6306cfad",
+          "source_paragraph_start": 2329,
+          "source_paragraph_end_exclusive": 2360
+        },
+        {
+          "episode": 63,
+          "chars": 986,
+          "sha256": "418d4f74343ced7cd3d76a26a5f974cca8d0f37e33254b8914004f2ba3532dfd",
+          "source_paragraph_start": 2360,
+          "source_paragraph_end_exclusive": 2400
+        },
+        {
+          "episode": 64,
+          "chars": 1016,
+          "sha256": "91af7b62ade394fefaa5a6aa9d5ec207999d3eb0a3574b3e89af861555b12577",
+          "source_paragraph_start": 2400,
+          "source_paragraph_end_exclusive": 2445
+        },
+        {
+          "episode": 65,
+          "chars": 820,
+          "sha256": "24308cabd88b1b956d9269021cd20aed1e342f6cdf69331e05f3c9def3a56ce9",
+          "source_paragraph_start": 2445,
+          "source_paragraph_end_exclusive": 2482
+        },
+        {
+          "episode": 66,
+          "chars": 841,
+          "sha256": "f8f006110af28ec3e797881cf411f64bf5a2a7e66592d5099b8182dbbaa30208",
+          "source_paragraph_start": 2482,
+          "source_paragraph_end_exclusive": 2521
+        },
+        {
+          "episode": 67,
+          "chars": 998,
+          "sha256": "1e8c4ffcbf7957891af3f4889584bc7080d041c31a8d2f95d68aaad71b85a503",
+          "source_paragraph_start": 2521,
+          "source_paragraph_end_exclusive": 2563
+        },
+        {
+          "episode": 68,
+          "chars": 509,
+          "sha256": "05091a11244e88e434da2115772cd7c38819f4c0eea7470b8a1775a128e9d6f1",
+          "source_paragraph_start": 2563,
+          "source_paragraph_end_exclusive": 2589
+        }
+      ]
+    },
+    {
+      "title": "以爱为家",
+      "source": "以爱为家_全集_S本_20260904-215805.docx",
+      "source_sha256": "9766c1aad9ccf008e50f0f3696a156f7564ddf498da85ec6c5503b465fce54a1",
+      "episode_count": 84,
+      "ranges": [
+        [
+          1,
+          17
+        ],
+        [
+          18,
+          34
+        ],
+        [
+          35,
+          51
+        ],
+        [
+          52,
+          68
+        ],
+        [
+          69,
+          84
+        ]
+      ],
+      "episodes": [
+        {
+          "episode": 1,
+          "chars": 1518,
+          "sha256": "200c5deef915511f0ddeb77c973162d953cab9e2ad16c8259ab31a50de2b9364",
+          "source_paragraph_start": 1,
+          "source_paragraph_end_exclusive": 67
+        },
+        {
+          "episode": 2,
+          "chars": 1182,
+          "sha256": "485ebc979d26bfa48ef219af51134c843736230a6247d7ddae5dd6f9434d9611",
+          "source_paragraph_start": 67,
+          "source_paragraph_end_exclusive": 103
+        },
+        {
+          "episode": 3,
+          "chars": 1399,
+          "sha256": "533e59d0973eef8b437658cbfaf63937869d1cb03465b697b3982f05c4a19110",
+          "source_paragraph_start": 103,
+          "source_paragraph_end_exclusive": 164
+        },
+        {
+          "episode": 4,
+          "chars": 1682,
+          "sha256": "a99a7201bb6978d7ce023aeecd137b00e2ff0a07ddcd41803c264770daac5273",
+          "source_paragraph_start": 164,
+          "source_paragraph_end_exclusive": 234
+        },
+        {
+          "episode": 5,
+          "chars": 1900,
+          "sha256": "23c49450e2ee394d54aa3988e39b99cd1f60113f25f4d963c47918c12cab72e5",
+          "source_paragraph_start": 234,
+          "source_paragraph_end_exclusive": 306
+        },
+        {
+          "episode": 6,
+          "chars": 1389,
+          "sha256": "9e592fdf88050a56caf723eb8b2067dc7ce64a6630169afe185105562d768f30",
+          "source_paragraph_start": 306,
+          "source_paragraph_end_exclusive": 368
+        },
+        {
+          "episode": 7,
+          "chars": 1397,
+          "sha256": "248f4d9b6086d1c3ed585eead27df807e29ec68da0c13d93d570de385b5beebf",
+          "source_paragraph_start": 368,
+          "source_paragraph_end_exclusive": 430
+        },
+        {
+          "episode": 8,
+          "chars": 1014,
+          "sha256": "03fdc3dfa78a2be773dcd091376d3a27fac615de4b27ca00fb6888ab7590fc18",
+          "source_paragraph_start": 430,
+          "source_paragraph_end_exclusive": 461
+        },
+        {
+          "episode": 9,
+          "chars": 1401,
+          "sha256": "6dcdaa52d17a61fc564c5da4339f18dfa98665505dfc180d1a75380418c7c55c",
+          "source_paragraph_start": 461,
+          "source_paragraph_end_exclusive": 523
+        },
+        {
+          "episode": 10,
+          "chars": 1265,
+          "sha256": "bd6af72997a9a8725c11fcbb9f2270911071aad4431506ffb47a7f0474cb094f",
+          "source_paragraph_start": 523,
+          "source_paragraph_end_exclusive": 579
+        },
+        {
+          "episode": 11,
+          "chars": 1179,
+          "sha256": "85644e4e6fa83c19af2c5d92dfa9cfb972e13fbe889a204d9ef067b8fb2d220b",
+          "source_paragraph_start": 579,
+          "source_paragraph_end_exclusive": 639
+        },
+        {
+          "episode": 12,
+          "chars": 998,
+          "sha256": "70e9691c4fd5df2cd9cf55de6ef5775a39696afbc1edf3bd118ad380e98f27a4",
+          "source_paragraph_start": 639,
+          "source_paragraph_end_exclusive": 687
+        },
+        {
+          "episode": 13,
+          "chars": 935,
+          "sha256": "cf2bd4ff776716b36ab2a6792d9ac22e7bd889a824146bbe98ef3a2d10e909c0",
+          "source_paragraph_start": 687,
+          "source_paragraph_end_exclusive": 732
+        },
+        {
+          "episode": 14,
+          "chars": 827,
+          "sha256": "091b6b60cf3fc58644c47433249bf4029f3d2e6ac07bb4d80bbfeabe7966ef7f",
+          "source_paragraph_start": 732,
+          "source_paragraph_end_exclusive": 769
+        },
+        {
+          "episode": 15,
+          "chars": 988,
+          "sha256": "0b9f38213c61f3d3f39968ed6783a8cbb4845d69a077056469b3978318628d78",
+          "source_paragraph_start": 769,
+          "source_paragraph_end_exclusive": 816
+        },
+        {
+          "episode": 16,
+          "chars": 546,
+          "sha256": "98043682cdc480ab3a17161d2c5cf019cc0975622d9f0c03ae730218ffe0db5e",
+          "source_paragraph_start": 816,
+          "source_paragraph_end_exclusive": 834
+        },
+        {
+          "episode": 17,
+          "chars": 588,
+          "sha256": "569139de7099352cc65cadf217721d2bf25c99eeda55663e1b781ec7fd8e06e4",
+          "source_paragraph_start": 834,
+          "source_paragraph_end_exclusive": 854
+        },
+        {
+          "episode": 18,
+          "chars": 399,
+          "sha256": "bbb6650c44dc4a43d67acd44945e0d6acf8aef5f18ebc84cf0e6cb345acf0d84",
+          "source_paragraph_start": 854,
+          "source_paragraph_end_exclusive": 873
+        },
+        {
+          "episode": 19,
+          "chars": 597,
+          "sha256": "e80690e58feae6c6278d720050df0c270fc11803139a7121e5a39c7ba2b54287",
+          "source_paragraph_start": 873,
+          "source_paragraph_end_exclusive": 894
+        },
+        {
+          "episode": 20,
+          "chars": 701,
+          "sha256": "fc168c7b4b5d4d5b0f877a252e8e9f6ac40f3bb96ecabea8b5157cff430d6322",
+          "source_paragraph_start": 894,
+          "source_paragraph_end_exclusive": 918
+        },
+        {
+          "episode": 21,
+          "chars": 585,
+          "sha256": "9ff9879dbde58e35fa73892298719a0c2af8de5301a5d9bb1e7449a06462a0e8",
+          "source_paragraph_start": 918,
+          "source_paragraph_end_exclusive": 941
+        },
+        {
+          "episode": 22,
+          "chars": 378,
+          "sha256": "f70326ebc36f78c5e4126be11ffd94812c89080125a965230924426da035502b",
+          "source_paragraph_start": 941,
+          "source_paragraph_end_exclusive": 956
+        },
+        {
+          "episode": 23,
+          "chars": 1152,
+          "sha256": "5e54c28754698ba8ab7b5cf585aef1534947891ec075d17139ea5b5e52ddab17",
+          "source_paragraph_start": 956,
+          "source_paragraph_end_exclusive": 1005
+        },
+        {
+          "episode": 24,
+          "chars": 545,
+          "sha256": "60b4498885cc41372a75cb7dc0ebf7b32e7c1f6253790915e8fe5e55e6df77d6",
+          "source_paragraph_start": 1005,
+          "source_paragraph_end_exclusive": 1026
+        },
+        {
+          "episode": 25,
+          "chars": 791,
+          "sha256": "5677d621f860ecad167b65e71881c3ed4e4d89781dbeb8f27b11488b559789a7",
+          "source_paragraph_start": 1026,
+          "source_paragraph_end_exclusive": 1060
+        },
+        {
+          "episode": 26,
+          "chars": 488,
+          "sha256": "9e3a7db8a3671e9ca2f5eea297636adac987acfea4b7a342275373860197cbd4",
+          "source_paragraph_start": 1060,
+          "source_paragraph_end_exclusive": 1082
+        },
+        {
+          "episode": 27,
+          "chars": 675,
+          "sha256": "d8d938e2f009bf9119444babdadfcdd08a95696caa7145501afb2792deabbfaa",
+          "source_paragraph_start": 1082,
+          "source_paragraph_end_exclusive": 1108
+        },
+        {
+          "episode": 28,
+          "chars": 739,
+          "sha256": "2368846783f0ff2eabcac6e178207a94f69392a0daba2418a00aba6883d482c9",
+          "source_paragraph_start": 1108,
+          "source_paragraph_end_exclusive": 1140
+        },
+        {
+          "episode": 29,
+          "chars": 923,
+          "sha256": "1ba64c1427a60f173c62a37be017d0c9d61522f6a75a7f43fa3976fcf86af219",
+          "source_paragraph_start": 1140,
+          "source_paragraph_end_exclusive": 1181
+        },
+        {
+          "episode": 30,
+          "chars": 809,
+          "sha256": "9d2de1a3220fb7e2b016375866c1c2fd421c49dee5305447cb0ded9a5b5f4560",
+          "source_paragraph_start": 1181,
+          "source_paragraph_end_exclusive": 1211
+        },
+        {
+          "episode": 31,
+          "chars": 1203,
+          "sha256": "6bf165e971f58cc9da0055a590dd132c7bba1394567a17dd00ee4d73686c1e67",
+          "source_paragraph_start": 1211,
+          "source_paragraph_end_exclusive": 1271
+        },
+        {
+          "episode": 32,
+          "chars": 867,
+          "sha256": "685df2a1b3b59a4561a0949652f4cb7db0a5e5dd2390721d210988998df40617",
+          "source_paragraph_start": 1271,
+          "source_paragraph_end_exclusive": 1301
+        },
+        {
+          "episode": 33,
+          "chars": 1058,
+          "sha256": "e0db9b1dd67f9d80c1a3a68f5361db628817f3e2cfef7261a8a2338c8dc84864",
+          "source_paragraph_start": 1301,
+          "source_paragraph_end_exclusive": 1341
+        },
+        {
+          "episode": 34,
+          "chars": 685,
+          "sha256": "087d78f8332435e00f3aff51ca32a1afc2c889f66b4d8dbe031bc9f25eea6829",
+          "source_paragraph_start": 1341,
+          "source_paragraph_end_exclusive": 1364
+        },
+        {
+          "episode": 35,
+          "chars": 430,
+          "sha256": "2e3e3333a8128779e9f01dff7916444dc98e607964678764cfd33a91186bd71b",
+          "source_paragraph_start": 1364,
+          "source_paragraph_end_exclusive": 1380
+        },
+        {
+          "episode": 36,
+          "chars": 1140,
+          "sha256": "d0006b232865ae66532c3a386a626811e19f64162c8aa1aafc30bc806678902b",
+          "source_paragraph_start": 1380,
+          "source_paragraph_end_exclusive": 1414
+        },
+        {
+          "episode": 37,
+          "chars": 466,
+          "sha256": "b279e07e1d2c12920be48389f6d5fefc4632f550bb1d9c463c6e82711168baea",
+          "source_paragraph_start": 1414,
+          "source_paragraph_end_exclusive": 1434
+        },
+        {
+          "episode": 38,
+          "chars": 577,
+          "sha256": "e648111c0be7203f3b18a0fad5edc8369ef64988dc08af8f422e9e42ab26dbc4",
+          "source_paragraph_start": 1434,
+          "source_paragraph_end_exclusive": 1451
+        },
+        {
+          "episode": 39,
+          "chars": 692,
+          "sha256": "59d99fd9e4b5922803591c5ecd136e64895f94d082c6355fd4a5b285a6dded6e",
+          "source_paragraph_start": 1451,
+          "source_paragraph_end_exclusive": 1485
+        },
+        {
+          "episode": 40,
+          "chars": 604,
+          "sha256": "17cdb551146521528e54f8ed679065cea82e80669fb8ccdca8aaf8d0bf080399",
+          "source_paragraph_start": 1485,
+          "source_paragraph_end_exclusive": 1516
+        },
+        {
+          "episode": 41,
+          "chars": 613,
+          "sha256": "485268c4be2280026b7a7b259dcb00b786ba765b4e9a69d09649189b1817bc69",
+          "source_paragraph_start": 1516,
+          "source_paragraph_end_exclusive": 1542
+        },
+        {
+          "episode": 42,
+          "chars": 879,
+          "sha256": "1aa00838f3e3d79e5cd643330b2642998068a1a8b78cb73f36b43c67be9851d6",
+          "source_paragraph_start": 1542,
+          "source_paragraph_end_exclusive": 1584
+        },
+        {
+          "episode": 43,
+          "chars": 683,
+          "sha256": "7128d6f5ea1446582fa571f171773e9d37c5eef74121e6533217c751ac3bd008",
+          "source_paragraph_start": 1584,
+          "source_paragraph_end_exclusive": 1618
+        },
+        {
+          "episode": 44,
+          "chars": 705,
+          "sha256": "b9dbf09375994cbcf9ebb125d536c5b94fd62ae7b5eccc45ae086e8f34846238",
+          "source_paragraph_start": 1618,
+          "source_paragraph_end_exclusive": 1649
+        },
+        {
+          "episode": 45,
+          "chars": 610,
+          "sha256": "4cf56452f3591d65c27954c7b0fe9d8d56ae3322fdaa27bf9bbe456d10a26ec5",
+          "source_paragraph_start": 1649,
+          "source_paragraph_end_exclusive": 1681
+        },
+        {
+          "episode": 46,
+          "chars": 600,
+          "sha256": "a314c24cefc65fcba2ec130f389688a7aa4a2a2dd83ed81e4049f7db237b839c",
+          "source_paragraph_start": 1681,
+          "source_paragraph_end_exclusive": 1707
+        },
+        {
+          "episode": 47,
+          "chars": 770,
+          "sha256": "2aba5363e383c6676a55848815a2e325ec79b40beb88ebb6043698c1911aff29",
+          "source_paragraph_start": 1707,
+          "source_paragraph_end_exclusive": 1746
+        },
+        {
+          "episode": 48,
+          "chars": 376,
+          "sha256": "9e69f9e5e6b25f1cfa7f5cdeb2364a3048ec43b3f9bf05994a390f242caf75b0",
+          "source_paragraph_start": 1746,
+          "source_paragraph_end_exclusive": 1764
+        },
+        {
+          "episode": 49,
+          "chars": 717,
+          "sha256": "fe27f1ca5269edf54605fe0c7c2ba560db9c39a2e6e1a3ba1d2a48b0f3052a5e",
+          "source_paragraph_start": 1764,
+          "source_paragraph_end_exclusive": 1793
+        },
+        {
+          "episode": 50,
+          "chars": 494,
+          "sha256": "99733a7ad37b9bccd11bce46760416f36dbddd70dba1df8b97159281dc7ef843",
+          "source_paragraph_start": 1793,
+          "source_paragraph_end_exclusive": 1815
+        },
+        {
+          "episode": 51,
+          "chars": 761,
+          "sha256": "826fb897d1ce247128e31d0c0bba0d5b5846112fe9dc8a63a3c04b50a8bf943f",
+          "source_paragraph_start": 1815,
+          "source_paragraph_end_exclusive": 1849
+        },
+        {
+          "episode": 52,
+          "chars": 460,
+          "sha256": "8f4c9fc1947eee42403ea07ee3b95920a08d9bd01928761f0404594ee95f8e0d",
+          "source_paragraph_start": 1849,
+          "source_paragraph_end_exclusive": 1869
+        },
+        {
+          "episode": 53,
+          "chars": 771,
+          "sha256": "76a6ee7e15d2c4e1ce7cb46deeed77012cffb506d2ea524fbbe79a86e34538c1",
+          "source_paragraph_start": 1869,
+          "source_paragraph_end_exclusive": 1898
+        },
+        {
+          "episode": 54,
+          "chars": 765,
+          "sha256": "e82f69fb57b4a100dacd7d698390d3343b7a9d825e6110c9be07ab5b69849177",
+          "source_paragraph_start": 1898,
+          "source_paragraph_end_exclusive": 1923
+        },
+        {
+          "episode": 55,
+          "chars": 524,
+          "sha256": "bea8c6848fc122dd3ed7675ed110c0e53caec66660d7703fb0fc71e1f3adba11",
+          "source_paragraph_start": 1923,
+          "source_paragraph_end_exclusive": 1948
+        },
+        {
+          "episode": 56,
+          "chars": 548,
+          "sha256": "80f652f60a622d2fe794a44e410cab160a77eb1e3dfd3d1575768ea7619300bd",
+          "source_paragraph_start": 1948,
+          "source_paragraph_end_exclusive": 1967
+        },
+        {
+          "episode": 57,
+          "chars": 822,
+          "sha256": "ed26255e177e6cfc65e3406b7378a76b7f6c975067d430fbb4ebce0f8abc5bcb",
+          "source_paragraph_start": 1967,
+          "source_paragraph_end_exclusive": 2010
+        },
+        {
+          "episode": 58,
+          "chars": 818,
+          "sha256": "554a35ce04913a37eca3c9ea35e332835df48dd06f7f7e9692c647e52ebf48da",
+          "source_paragraph_start": 2010,
+          "source_paragraph_end_exclusive": 2051
+        },
+        {
+          "episode": 59,
+          "chars": 507,
+          "sha256": "dd4f871e9c8df5828b1ccdfde7d4f9641e4841603092fb5f401b25533f9c49b1",
+          "source_paragraph_start": 2051,
+          "source_paragraph_end_exclusive": 2075
+        },
+        {
+          "episode": 60,
+          "chars": 956,
+          "sha256": "dd6e4354f63806955c236a74c19c7f871fddad636bd5536733b25dd5a047cf8d",
+          "source_paragraph_start": 2075,
+          "source_paragraph_end_exclusive": 2118
+        },
+        {
+          "episode": 61,
+          "chars": 544,
+          "sha256": "c72f0c13ad65cac940d2d8dbb7d6f5bf6edd7e6c2a9d9a6a206fb5502ed1b072",
+          "source_paragraph_start": 2118,
+          "source_paragraph_end_exclusive": 2137
+        },
+        {
+          "episode": 62,
+          "chars": 448,
+          "sha256": "b6769a5ddea6765a4d45dada314a0f81b3db61baacc615d7eec31382fe5341d7",
+          "source_paragraph_start": 2137,
+          "source_paragraph_end_exclusive": 2154
+        },
+        {
+          "episode": 63,
+          "chars": 830,
+          "sha256": "6575cac06c2796e992faf5d161a583384a4b38d7288db3306ab35d3d5c6c34cf",
+          "source_paragraph_start": 2154,
+          "source_paragraph_end_exclusive": 2182
+        },
+        {
+          "episode": 64,
+          "chars": 763,
+          "sha256": "7282efe7b6e79ebf83b3adff6508964cd359f73b9044dfaa7a46a4bd45dc6a38",
+          "source_paragraph_start": 2182,
+          "source_paragraph_end_exclusive": 2207
+        },
+        {
+          "episode": 65,
+          "chars": 462,
+          "sha256": "ebf61cfce791f3d1881d570db9b549c1d54e869901c559f4446097c8fd0b7787",
+          "source_paragraph_start": 2207,
+          "source_paragraph_end_exclusive": 2226
+        },
+        {
+          "episode": 66,
+          "chars": 1219,
+          "sha256": "3f6584f2cd5a1279b7d0a3cfddf8832aced88eef7fb57f15f74a54c452fe8062",
+          "source_paragraph_start": 2226,
+          "source_paragraph_end_exclusive": 2272
+        },
+        {
+          "episode": 67,
+          "chars": 553,
+          "sha256": "04237e9e735cded9a235a5889716d866e6c1eacbe5538236eb9eaa96f7fc529d",
+          "source_paragraph_start": 2272,
+          "source_paragraph_end_exclusive": 2292
+        },
+        {
+          "episode": 68,
+          "chars": 1191,
+          "sha256": "41b205728a26caa23e42e5ee04df1beec16b2fdac49a2c8dd29b84aae1eba8eb",
+          "source_paragraph_start": 2292,
+          "source_paragraph_end_exclusive": 2344
+        },
+        {
+          "episode": 69,
+          "chars": 786,
+          "sha256": "9125d45135153bf8c821650305bc0ffe7b0491f74b28942264008acf2538e836",
+          "source_paragraph_start": 2344,
+          "source_paragraph_end_exclusive": 2384
+        },
+        {
+          "episode": 70,
+          "chars": 737,
+          "sha256": "6b4ba0afb4f10a20cec6b4137e782973d3b7178f117c51a4d3feaed0a9069e60",
+          "source_paragraph_start": 2384,
+          "source_paragraph_end_exclusive": 2413
+        },
+        {
+          "episode": 71,
+          "chars": 586,
+          "sha256": "61fbf3116e8a37a5ca33c23e28948666c0c62a0d4eac0a75d8ebd1474ea4be68",
+          "source_paragraph_start": 2413,
+          "source_paragraph_end_exclusive": 2431
+        },
+        {
+          "episode": 72,
+          "chars": 741,
+          "sha256": "054da5054c3af11949b3ea046f09a416c3f711fa8e089cc4449b805ec5260752",
+          "source_paragraph_start": 2431,
+          "source_paragraph_end_exclusive": 2463
+        },
+        {
+          "episode": 73,
+          "chars": 698,
+          "sha256": "9e338fa4568397b1205814d7537021d225266ae53d7de69b689dede790490089",
+          "source_paragraph_start": 2463,
+          "source_paragraph_end_exclusive": 2495
+        },
+        {
+          "episode": 74,
+          "chars": 472,
+          "sha256": "40c8a6178e4b101519321fea797ce35be25b16722665d78393f9eaf218822c21",
+          "source_paragraph_start": 2495,
+          "source_paragraph_end_exclusive": 2514
+        },
+        {
+          "episode": 75,
+          "chars": 564,
+          "sha256": "48e0793a8a68989368f6432f729441bd2043126306616dbcbe8a400e0a9bebd7",
+          "source_paragraph_start": 2514,
+          "source_paragraph_end_exclusive": 2541
+        },
+        {
+          "episode": 76,
+          "chars": 546,
+          "sha256": "11b3b2e9096d104f299f2c5b1f3ab1d369c4acad7d8cc429ec6a6bb50948a257",
+          "source_paragraph_start": 2541,
+          "source_paragraph_end_exclusive": 2563
+        },
+        {
+          "episode": 77,
+          "chars": 600,
+          "sha256": "d7295aade9047062fe98c1bb2e42ff16f2416f9e6285e318563e7ab36485827c",
+          "source_paragraph_start": 2563,
+          "source_paragraph_end_exclusive": 2583
+        },
+        {
+          "episode": 78,
+          "chars": 867,
+          "sha256": "20dff101affb7642996350f4da21be2139c57e37c582c86d3a5fd94f94528725",
+          "source_paragraph_start": 2583,
+          "source_paragraph_end_exclusive": 2615
+        },
+        {
+          "episode": 79,
+          "chars": 657,
+          "sha256": "bbdb72c1ae851e853a7dc5b6edbeb60979bc8b537fe77f84f2c2b83209cf022f",
+          "source_paragraph_start": 2615,
+          "source_paragraph_end_exclusive": 2644
+        },
+        {
+          "episode": 80,
+          "chars": 746,
+          "sha256": "7b9f78fc0931a32e85279b103c2ae8365fa5f42c14ec08e700544a8aec03141e",
+          "source_paragraph_start": 2644,
+          "source_paragraph_end_exclusive": 2677
+        },
+        {
+          "episode": 81,
+          "chars": 600,
+          "sha256": "cbad775f544077297377c024bfa299efd060d14dbcca778fe9946c84196d731f",
+          "source_paragraph_start": 2677,
+          "source_paragraph_end_exclusive": 2696
+        },
+        {
+          "episode": 82,
+          "chars": 650,
+          "sha256": "e528b3d7cc575dff64cc2a9c35068a111643007831348eedf8bdf18928b71880",
+          "source_paragraph_start": 2696,
+          "source_paragraph_end_exclusive": 2722
+        },
+        {
+          "episode": 83,
+          "chars": 849,
+          "sha256": "6604521f29bd0093adc5107c6933c11be55a349640e47a0da7c2b9ebbb4c3993",
+          "source_paragraph_start": 2722,
+          "source_paragraph_end_exclusive": 2756
+        },
+        {
+          "episode": 84,
+          "chars": 1121,
+          "sha256": "5fb5a6ea7d1d71b1a8d845477b6e848c76877aef5bca540524ac8757319000e5",
+          "source_paragraph_start": 2756,
+          "source_paragraph_end_exclusive": 2807
+        }
+      ]
+    },
+    {
+      "title": "中秋过后我们有了家",
+      "source": "中秋过后我们有了家_全集_S本_20261009-005735.docx",
+      "source_sha256": "3b34d8f347772c2dea634bec0814912a6ebcd928a92fea5a8c1b167be3b5834f",
+      "episode_count": 64,
+      "ranges": [
+        [
+          1,
+          13
+        ],
+        [
+          14,
+          26
+        ],
+        [
+          27,
+          39
+        ],
+        [
+          40,
+          52
+        ],
+        [
+          53,
+          64
+        ]
+      ],
+      "episodes": [
+        {
+          "episode": 1,
+          "chars": 923,
+          "sha256": "73214c8658f6dbeec884ce7a9442a33085f73f5667e4d2de6b792a6902eedef5",
+          "source_paragraph_start": 1,
+          "source_paragraph_end_exclusive": 37
+        },
+        {
+          "episode": 2,
+          "chars": 1420,
+          "sha256": "8ef131e5f0822b25f784c19cfc2dc901ebb0096a38d24ae3206ea7cbc12e266d",
+          "source_paragraph_start": 37,
+          "source_paragraph_end_exclusive": 95
+        },
+        {
+          "episode": 3,
+          "chars": 867,
+          "sha256": "24793e4fc13d812551dd9ddc8e6e409540a4a3b2199b1662012ac6432a1415e6",
+          "source_paragraph_start": 95,
+          "source_paragraph_end_exclusive": 134
+        },
+        {
+          "episode": 4,
+          "chars": 840,
+          "sha256": "0b7de253fe3689950ab4e77e14c31c619d25a617cdd29d6daadb29d6e9d9d219",
+          "source_paragraph_start": 134,
+          "source_paragraph_end_exclusive": 167
+        },
+        {
+          "episode": 5,
+          "chars": 678,
+          "sha256": "87c1c30fb78c850f5c0b32358fb6ffad0d52789863c4967116ba952dc2fc5ee4",
+          "source_paragraph_start": 167,
+          "source_paragraph_end_exclusive": 196
+        },
+        {
+          "episode": 6,
+          "chars": 763,
+          "sha256": "e866d7322ed33b63daa0204565b2f688c678e229291b96effa138b7dc1f28b56",
+          "source_paragraph_start": 196,
+          "source_paragraph_end_exclusive": 228
+        },
+        {
+          "episode": 7,
+          "chars": 968,
+          "sha256": "52bdc4cfd3ddcd49479b10a16f9bdfe3112ce60e15993ae29557b88ae5e39918",
+          "source_paragraph_start": 228,
+          "source_paragraph_end_exclusive": 273
+        },
+        {
+          "episode": 8,
+          "chars": 918,
+          "sha256": "92a2d452e4dbddd7248fd242510294f547913337cd67bf7cb4d97528ddde71d0",
+          "source_paragraph_start": 273,
+          "source_paragraph_end_exclusive": 313
+        },
+        {
+          "episode": 9,
+          "chars": 947,
+          "sha256": "6e027dd0b0a4b5094366b1d9ba7b6d0ed40a394ca2301f555c6a0ed902c5bee2",
+          "source_paragraph_start": 313,
+          "source_paragraph_end_exclusive": 352
+        },
+        {
+          "episode": 10,
+          "chars": 798,
+          "sha256": "f7d5fe45b431f29f11d34908ff5724721f4700ecfbc7e85e1bd4760827bdd013",
+          "source_paragraph_start": 352,
+          "source_paragraph_end_exclusive": 387
+        },
+        {
+          "episode": 11,
+          "chars": 1000,
+          "sha256": "5e039831fd9985197bcf293a34d0bfb1e08b1a742fa67deab1c4e851d960e95b",
+          "source_paragraph_start": 387,
+          "source_paragraph_end_exclusive": 427
+        },
+        {
+          "episode": 12,
+          "chars": 904,
+          "sha256": "7f367c642a7621df88d50f51369db0d2cc867f30c7f53449eb8b325fb72854e4",
+          "source_paragraph_start": 427,
+          "source_paragraph_end_exclusive": 463
+        },
+        {
+          "episode": 13,
+          "chars": 878,
+          "sha256": "2411a1582ef18a64a0a4caf37ccf221fa0eeaa2853ecd94a307ceb8e21fa9293",
+          "source_paragraph_start": 463,
+          "source_paragraph_end_exclusive": 499
+        },
+        {
+          "episode": 14,
+          "chars": 875,
+          "sha256": "882132738f508e42a733fb36efab13d7d482325c1b9dc2ab9166592ee98af7d2",
+          "source_paragraph_start": 499,
+          "source_paragraph_end_exclusive": 540
+        },
+        {
+          "episode": 15,
+          "chars": 735,
+          "sha256": "541692c2fcf58060a417821b235c31b6beee1312b8a2a07b41560c3d1beefe63",
+          "source_paragraph_start": 540,
+          "source_paragraph_end_exclusive": 574
+        },
+        {
+          "episode": 16,
+          "chars": 858,
+          "sha256": "6d4c194395e88b19cd3ddffa9d282b7dc4e51f15872f6b1e8352374b82b04ac1",
+          "source_paragraph_start": 574,
+          "source_paragraph_end_exclusive": 613
+        },
+        {
+          "episode": 17,
+          "chars": 1024,
+          "sha256": "865c1438f780c3e6c89b48bbe2c58804d7cdcacf897f09c79a5ebb8e8159e8ec",
+          "source_paragraph_start": 613,
+          "source_paragraph_end_exclusive": 657
+        },
+        {
+          "episode": 18,
+          "chars": 862,
+          "sha256": "6aa4398f80ce701d49ece2edac52b54aacb62cd732a58a294a4732eaf99a4a18",
+          "source_paragraph_start": 657,
+          "source_paragraph_end_exclusive": 698
+        },
+        {
+          "episode": 19,
+          "chars": 924,
+          "sha256": "2bc37c9854f7c76b34684553218f903e3d1b9902e9ad8d012fd5e1453220134a",
+          "source_paragraph_start": 698,
+          "source_paragraph_end_exclusive": 738
+        },
+        {
+          "episode": 20,
+          "chars": 1014,
+          "sha256": "af9a6e8368dd0829361f277b42fe9b984e8111074cf4b08cc7d43ef151f6f27e",
+          "source_paragraph_start": 738,
+          "source_paragraph_end_exclusive": 785
+        },
+        {
+          "episode": 21,
+          "chars": 792,
+          "sha256": "f1b811aedced527be860b0c767810086e472638ff113f4440ca784965e74197f",
+          "source_paragraph_start": 785,
+          "source_paragraph_end_exclusive": 826
+        },
+        {
+          "episode": 22,
+          "chars": 835,
+          "sha256": "aa3e2b8292d654036c5ced4a61ade4b2c26b2b0b142840e704207299c220bf95",
+          "source_paragraph_start": 826,
+          "source_paragraph_end_exclusive": 864
+        },
+        {
+          "episode": 23,
+          "chars": 1093,
+          "sha256": "b611e9cc1843aa6626681b198ee85a97e3a6458f2937727262a260f375da2603",
+          "source_paragraph_start": 864,
+          "source_paragraph_end_exclusive": 911
+        },
+        {
+          "episode": 24,
+          "chars": 877,
+          "sha256": "b917c48191c494d058d107e464007b9e346591004515fa277285b9b80ad34a26",
+          "source_paragraph_start": 911,
+          "source_paragraph_end_exclusive": 949
+        },
+        {
+          "episode": 25,
+          "chars": 1110,
+          "sha256": "f2794d29ea208b7f7661623eccb0adc1ff782f20f1bf8240c841350908cd3b38",
+          "source_paragraph_start": 949,
+          "source_paragraph_end_exclusive": 999
+        },
+        {
+          "episode": 26,
+          "chars": 1106,
+          "sha256": "723ad682fba4dd5d1c7e631c29a54996962e9cab818ed57396e10bf739e49f89",
+          "source_paragraph_start": 999,
+          "source_paragraph_end_exclusive": 1045
+        },
+        {
+          "episode": 27,
+          "chars": 900,
+          "sha256": "dd6c17471a73d66b6c074ccdebe84deb940707a9dc944451c1d08bc572c3fdbf",
+          "source_paragraph_start": 1045,
+          "source_paragraph_end_exclusive": 1090
+        },
+        {
+          "episode": 28,
+          "chars": 789,
+          "sha256": "6fbe65ff863a1ca77eea415b24c8271b6bd0136771bb8ce203016424735b816e",
+          "source_paragraph_start": 1090,
+          "source_paragraph_end_exclusive": 1121
+        },
+        {
+          "episode": 29,
+          "chars": 928,
+          "sha256": "1dcb376cf30fc10abb29db00aa29683872ad67e09d53128f49ae76c4e1486ae1",
+          "source_paragraph_start": 1121,
+          "source_paragraph_end_exclusive": 1163
+        },
+        {
+          "episode": 30,
+          "chars": 685,
+          "sha256": "af0ef9e1fbd40f972b161cf49fb80ea4554c94ae166b065e908c429833fbfcb0",
+          "source_paragraph_start": 1163,
+          "source_paragraph_end_exclusive": 1192
+        },
+        {
+          "episode": 31,
+          "chars": 954,
+          "sha256": "9c4c0cb7143a9aadb6d96fb1640936459621cef3fd43ba7ab27f3ae8ec2b6bfb",
+          "source_paragraph_start": 1192,
+          "source_paragraph_end_exclusive": 1232
+        },
+        {
+          "episode": 32,
+          "chars": 935,
+          "sha256": "94d36ccb37185857dc912ab379b8b3210e47aa30791b19fd993432b7026127b3",
+          "source_paragraph_start": 1232,
+          "source_paragraph_end_exclusive": 1267
+        },
+        {
+          "episode": 33,
+          "chars": 1022,
+          "sha256": "6c2866adcefeed179574f7896715be868e13cd920e07c6b0b1e2367cadd2e105",
+          "source_paragraph_start": 1267,
+          "source_paragraph_end_exclusive": 1310
+        },
+        {
+          "episode": 34,
+          "chars": 991,
+          "sha256": "9e7700b54b08628d6d5bc3b8b02aec2f37a247a96e02866db47d3244121c57ab",
+          "source_paragraph_start": 1310,
+          "source_paragraph_end_exclusive": 1352
+        },
+        {
+          "episode": 35,
+          "chars": 900,
+          "sha256": "66bc335f6cb826ce102bc496ffed652b5fd072fdfd34070ae2569e4d82c0cb8f",
+          "source_paragraph_start": 1352,
+          "source_paragraph_end_exclusive": 1385
+        },
+        {
+          "episode": 36,
+          "chars": 854,
+          "sha256": "0e14d6628b317a0fa58a1b6c8533e472ace693743862af30953d61fb97ec8d0b",
+          "source_paragraph_start": 1385,
+          "source_paragraph_end_exclusive": 1421
+        },
+        {
+          "episode": 37,
+          "chars": 926,
+          "sha256": "bed431506674a315a5d3942cc18e8bbe1bb998179186bd692fabdfd40fdc3d77",
+          "source_paragraph_start": 1421,
+          "source_paragraph_end_exclusive": 1460
+        },
+        {
+          "episode": 38,
+          "chars": 879,
+          "sha256": "e4bea1c579db67400f5fdf4cbaa7f627e7322fd3882ed81403860fbd9640c733",
+          "source_paragraph_start": 1460,
+          "source_paragraph_end_exclusive": 1497
+        },
+        {
+          "episode": 39,
+          "chars": 728,
+          "sha256": "6e6c77598aaa3a1872536dfb6b7ecd61162d2324018227a5c142b0e096e456ab",
+          "source_paragraph_start": 1497,
+          "source_paragraph_end_exclusive": 1526
+        },
+        {
+          "episode": 40,
+          "chars": 913,
+          "sha256": "c1df0bf514e7d49395fe5dd343d4c2e2d5c2b74a82d7773f0a97d9df5877ba19",
+          "source_paragraph_start": 1526,
+          "source_paragraph_end_exclusive": 1566
+        },
+        {
+          "episode": 41,
+          "chars": 849,
+          "sha256": "60bd335461e0b38dacf2ba3a41f7cc04e6b295234ada20f70e27e290e1265b21",
+          "source_paragraph_start": 1566,
+          "source_paragraph_end_exclusive": 1606
+        },
+        {
+          "episode": 42,
+          "chars": 1049,
+          "sha256": "295ef814b97fce7e2163e56b3fc37c499ea5ab933efcc3707d45e5f42379523f",
+          "source_paragraph_start": 1606,
+          "source_paragraph_end_exclusive": 1647
+        },
+        {
+          "episode": 43,
+          "chars": 1093,
+          "sha256": "d4cbe4b4db155dd791a26ad2b64c5f4693d0616476cbd542b4fb32b1361154ad",
+          "source_paragraph_start": 1647,
+          "source_paragraph_end_exclusive": 1695
+        },
+        {
+          "episode": 44,
+          "chars": 799,
+          "sha256": "17830962678a83931252490ffbc08020813126695b06471f2eba6d94e220dbd0",
+          "source_paragraph_start": 1695,
+          "source_paragraph_end_exclusive": 1732
+        },
+        {
+          "episode": 45,
+          "chars": 1035,
+          "sha256": "7742dcaf1a840be0f5a01cd2b2e053f5eed004d45b4054f403e0520352ee3153",
+          "source_paragraph_start": 1732,
+          "source_paragraph_end_exclusive": 1775
+        },
+        {
+          "episode": 46,
+          "chars": 1041,
+          "sha256": "f18049a8656f782e405eb2fece62f4bcc7c59f160cc411d33103a4847d4f5b7e",
+          "source_paragraph_start": 1775,
+          "source_paragraph_end_exclusive": 1818
+        },
+        {
+          "episode": 47,
+          "chars": 1179,
+          "sha256": "7d24f7af93adc513ca0bf38ca34d88e0438f55c58716fbe4797994773037f507",
+          "source_paragraph_start": 1818,
+          "source_paragraph_end_exclusive": 1865
+        },
+        {
+          "episode": 48,
+          "chars": 1161,
+          "sha256": "b30588585a08495348ca8d08795a8191d5e50917313e12bef80b4069e457ceb4",
+          "source_paragraph_start": 1865,
+          "source_paragraph_end_exclusive": 1910
+        },
+        {
+          "episode": 49,
+          "chars": 1123,
+          "sha256": "c8f7da0df2dd3f6623455b148606dda56d5812cfa33e965cbf54ead63218bd48",
+          "source_paragraph_start": 1910,
+          "source_paragraph_end_exclusive": 1954
+        },
+        {
+          "episode": 50,
+          "chars": 565,
+          "sha256": "db7f0c8d7b91f3902f690eba6d572e9bc62f7d039ea75c90bc9e6416ad5f70f2",
+          "source_paragraph_start": 1954,
+          "source_paragraph_end_exclusive": 1974
+        },
+        {
+          "episode": 51,
+          "chars": 1269,
+          "sha256": "6100e196869ed2c6378d568cee6850663893c15b6a2790a8cdd0819860dad321",
+          "source_paragraph_start": 1974,
+          "source_paragraph_end_exclusive": 2028
+        },
+        {
+          "episode": 52,
+          "chars": 963,
+          "sha256": "1c093f980bc3134adbf63209a6503b96cae007419f9558fbf1a0ead72c0be189",
+          "source_paragraph_start": 2028,
+          "source_paragraph_end_exclusive": 2071
+        },
+        {
+          "episode": 53,
+          "chars": 984,
+          "sha256": "6381d919d4daa283c843e43bf75019f485af6edc25d76dc45581658812a8e262",
+          "source_paragraph_start": 2071,
+          "source_paragraph_end_exclusive": 2110
+        },
+        {
+          "episode": 54,
+          "chars": 844,
+          "sha256": "b4c68730b2d2807cfa766e79f71458b04615096cee70ca9f6f64f3df1800383b",
+          "source_paragraph_start": 2110,
+          "source_paragraph_end_exclusive": 2144
+        },
+        {
+          "episode": 55,
+          "chars": 949,
+          "sha256": "a532ec6a429abbca641f34673dd9daa3ef0a4f0af696726721957489ff8e5501",
+          "source_paragraph_start": 2144,
+          "source_paragraph_end_exclusive": 2182
+        },
+        {
+          "episode": 56,
+          "chars": 855,
+          "sha256": "75a689899e404292654a5b027d68109b5bd377010e5ffe3c30656166c8e67318",
+          "source_paragraph_start": 2182,
+          "source_paragraph_end_exclusive": 2217
+        },
+        {
+          "episode": 57,
+          "chars": 1250,
+          "sha256": "2c6c13af1eec44eac1d6918eafb7ede40d49911cc27f357de54bc74e159e2f2b",
+          "source_paragraph_start": 2217,
+          "source_paragraph_end_exclusive": 2268
+        },
+        {
+          "episode": 58,
+          "chars": 1249,
+          "sha256": "fb99dae71c778dfb4c16d560e8df9436d3dc167da6261b49441c316789776e21",
+          "source_paragraph_start": 2268,
+          "source_paragraph_end_exclusive": 2320
+        },
+        {
+          "episode": 59,
+          "chars": 929,
+          "sha256": "a7de777d1ab0c34b87c0a907980205de234d097793bc302f826861e409948fa8",
+          "source_paragraph_start": 2320,
+          "source_paragraph_end_exclusive": 2352
+        },
+        {
+          "episode": 60,
+          "chars": 955,
+          "sha256": "fce0351ca57ce56eaa2532af6a3d5ef521da34aa880f5c7d18c32b6cc1bea98b",
+          "source_paragraph_start": 2352,
+          "source_paragraph_end_exclusive": 2387
+        },
+        {
+          "episode": 61,
+          "chars": 1224,
+          "sha256": "e73b3992178282f7527c98f86c641be3735738aa6a9c41782b9ac2ef5439a763",
+          "source_paragraph_start": 2387,
+          "source_paragraph_end_exclusive": 2433
+        },
+        {
+          "episode": 62,
+          "chars": 683,
+          "sha256": "26860b6993c0e90a6c2c0459acdb109257d788f4fac4194c987d9bdfab51f7e4",
+          "source_paragraph_start": 2433,
+          "source_paragraph_end_exclusive": 2460
+        },
+        {
+          "episode": 63,
+          "chars": 734,
+          "sha256": "3ea8ea64efbe2337051e69f749cf4bae646888e6c1b4afb62281cc48aaeb1165",
+          "source_paragraph_start": 2460,
+          "source_paragraph_end_exclusive": 2488
+        },
+        {
+          "episode": 64,
+          "chars": 1282,
+          "sha256": "baf54841d6ab8928a1db8603f053f92e4e4010a9680c874a05f125cbad1dedbe",
+          "source_paragraph_start": 2488,
+          "source_paragraph_end_exclusive": 2531
+        }
+      ]
+    }
+  ],
+  "prompt_hashes": {
+    "compare.txt": "675787dc69dd4a6209d8ad8e7dd88d8f7cbacfdf72d087753846dd14d85994ae",
+    "outline.txt": "db0c88ee9a153b83d84e3d55e9fe1a4c2ae82c036272b61aaffeb083b897ba83",
+    "reconstruct.txt": "4b364f234eee13c02cd4c20e700a1251f0fa9d18964b019da1d27234c37aac3f",
+    "reduce_batch.txt": "ab0e966c42fa0e88ab04a0c83e9fdcfbc0a7b6b31f47568fd4f822b8c0ccb3c8",
+    "reduce_work.txt": "5a705ace817069e1f415f925b6d4b8e12ce5dcf3c66085f2390d77eb4d1ba5aa",
+    "route.txt": "e8a4bca77e881093be072bdd994c1327070dc14b8eea29e887d43480fd936f93",
+    "update.txt": "f1a44ea5828156cb84c065e1e361ebb8a7eb146331d6e557c5eb33ddffaa4d69"
+  },
+  "upstream_zip_sha256": "8e6cd34b5442beeeb486c35f80dcef22ec98a6b90b1a8f4f81819ef0f2574f3a",
+  "workers": 8,
+  "update_limit_cards": 24,
+  "held_out": false,
+  "codex_evaluation": false
+}

@@ -1,0 +1,247 @@
+[
+  {
+    "id": "SC-f3f00e3f03961fbb",
+    "path": "00_general_rules/screen-audience-and-inference.md",
+    "description": "所有短剧场面共读：判断观众能否理解选择与反转，区分留白和缺信息；不代替具体对白、动作或剪接技巧。",
+    "mandatory": true,
+    "sha256": "2474c9dff98b65ffd4aab0f234649dada64f342fd99528a3d1bd512bcde6fb3c"
+  },
+  {
+    "id": "SC-5775836a175e49fd",
+    "path": "00_general_rules/short-form-episode-contract.md",
+    "description": "创作连续短剧时共读：确定单集任务、节奏和结尾状态；不把处理批次视为自然集，也不规定每集必须硬切或只有一个场景。",
+    "mandatory": true,
+    "sha256": "bb3ef4093b5752542a4900e14a3b6b58b851d4eba0bbd965d4f8ef161e91ba64"
+  },
+  {
+    "id": "SC-11be83b756eddfba",
+    "path": "00_general_rules/story-fidelity-and-state.md",
+    "description": "根据已确认的大纲改编短剧时必读：核对人物、知情状态、金额、承诺与集间连续性；不规定对白口气，也不允许凭题材惯例补新事实。",
+    "mandatory": true,
+    "sha256": "e4f1341d486ab6264e49381e70a47897f49e2f650bd44a103518adc2294a263a"
+  },
+  {
+    "id": "SC-6a2ac8946c9c7b71",
+    "path": "01_craft_elements/character-voice-and-address.md",
+    "description": "需要区分角色身份、年龄、关系距离与权力位置时使用；不根据职业、贫富或城乡身份给所有人套同一种腔调。",
+    "mandatory": false,
+    "sha256": "d90139d1e1a0f40c6c17ef3d9872b666371ead056d2abaa5ad222dd5b85adaa6"
+  },
+  {
+    "id": "SC-3ee720bf674fde72",
+    "path": "01_craft_elements/concrete-stakes.md",
+    "description": "冲突依赖金额、期限、身份权限、旧事或代价时使用；不为增加真实感捏造数字、行业程序或苦难经历。",
+    "mandatory": false,
+    "sha256": "e84378a37f7916b89580f76791f1d61586bb0dd70f9ea97b20ee00808f62b979"
+  },
+  {
+    "id": "SC-5596d1998d9e6f68",
+    "path": "01_craft_elements/conflict-and-negotiation.md",
+    "description": "争执、议价、谈判、逼问或劝说需要来回改变局面时使用；不用于纯信息播报，也不强制给单方面倾诉插入反驳。",
+    "mandatory": false,
+    "sha256": "a5f3035f4cd8ef10eed8d62ebb37862faf3b40d02f8e3c10a399c77dff53fa5a"
+  },
+  {
+    "id": "SC-a3416acaa81d552d",
+    "path": "01_craft_elements/decisions-and-boundaries.md",
+    "description": "人物必须成立拒绝、道歉、认责、授权、承诺或关系划界时使用；仅需悬置态度且无需对方确认时，可以保留沉默。",
+    "mandatory": false,
+    "sha256": "75af2e61fd447d21d64591d0ebaef0379a256b2324b58869089e7bbece0db1ca"
+  },
+  {
+    "id": "SC-82b8997f86be045e",
+    "path": "01_craft_elements/dialogue-as-speech.md",
+    "description": "家庭来往、试探、争执、求情与日常交谈中，人物说话过于工整或同质时使用；纯播报、正式宣读和需要完整交代条款的段落另按其功能写。",
+    "mandatory": false,
+    "sha256": "a15afecdd4847d37fc6ba3d6b285bb6ea23949873ba1868b89e694509a4648a0"
+  },
+  {
+    "id": "SC-68b11ce4015e0a9b",
+    "path": "01_craft_elements/dialogue-economy.md",
+    "description": "对白解释过满、重复或压缩后失去人味时使用；不以短句取代必要证据、关系变化和具有表演价值的长句。",
+    "mandatory": false,
+    "sha256": "396b28e557fbd8687c58d018ad219969ab1e17cee9fad614081194fd50f9fa9d"
+  },
+  {
+    "id": "SC-61be5480874f9a63",
+    "path": "01_craft_elements/hooks-and-ending-state.md",
+    "description": "确定一场或一集停在哪里时使用；明确区分悬置、反转落地、划界和尾声，不要求所有场景以无人回答的问句结束。",
+    "mandatory": false,
+    "sha256": "af312c5dc256574b0c986dc5be55a42112ccea5d4bdc0d7542b960a758743049"
+  },
+  {
+    "id": "SC-6cd447729819e91a",
+    "path": "01_craft_elements/information-and-screen-text.md",
+    "description": "选择对白、画内文字、动作、旁白或电话来交付消息、身份、证据及数字时使用；不把所有文字都转成台词，也不禁止现场必要的宣读。",
+    "mandatory": false,
+    "sha256": "8240c55cee7c72de981e54b1d2a25b1b9f90beb4077b070a8525a7d1c9284d5b"
+  },
+  {
+    "id": "SC-ddef254c6e44e635",
+    "path": "01_craft_elements/montage-and-accumulation.md",
+    "description": "一段时间中的重复照料、劳动、交接或逐步失去需要压缩呈现时使用；不用于把一次连续争执拆成互不相干的碎片。",
+    "mandatory": false,
+    "sha256": "b3416e7b890a9c137ab82bdf70555d17cca8ca3f5af9c6db66a00cad0b1a5efc"
+  },
+  {
+    "id": "SC-56f0e57029a2ce5d",
+    "path": "01_craft_elements/playable-action-and-props.md",
+    "description": "动作行、走位、身体冲突、递物与无声回应需要承载情绪或因果时使用；不要求每句配动作，也不把可表演的表情和呼吸一律判为不可拍。",
+    "mandatory": false,
+    "sha256": "2990a1bd17867a48f688580781699e9cba7bad399bc7440752120aba922ee25c"
+  },
+  {
+    "id": "SC-7aa0e38b0c9f18ce",
+    "path": "01_craft_elements/reaction-progression.md",
+    "description": "揭晓、误判被推翻、情绪转念或失去辩解空间时使用；不要求每次震惊走完同一套动作序列。",
+    "mandatory": false,
+    "sha256": "2e9bd3087fd931ed285e876a7e75a3d0c81d774ff1d656e477288c341cea60d5"
+  },
+  {
+    "id": "SC-0fcdd6b68f980bbd",
+    "path": "01_craft_elements/reversal-anchors.md",
+    "description": "后文包含改口、翻供、身份揭示或对先前判断的反证时使用；不把未铺垫的新事实当作临场底牌。",
+    "mandatory": false,
+    "sha256": "7c34b4f05c18fb2cc777d60e178fe8b6af30613362d30b99b22e4ffd4c51ac50"
+  },
+  {
+    "id": "SC-74a1f35a5516b591",
+    "path": "01_craft_elements/scene-boundaries-and-continuity.md",
+    "description": "处理同场节拍、换地点、电话两端、回忆、时间跳跃或跨批次续写时使用；不把每个反应镜头都写成新场景。",
+    "mandatory": false,
+    "sha256": "6d15f85a2cfa8b5e03b3b07c362788a60995b203c1dfd585c2847a1bfeb1ec64"
+  },
+  {
+    "id": "SC-0daf00ecf52eac9f",
+    "path": "01_craft_elements/subtext-and-misunderstanding.md",
+    "description": "人物不便明说动机、以礼貌遮掩、借原话反讽或故意误解时使用；事实必须明确交付或关系变化必须亲口成立时不要强行含蓄。",
+    "mandatory": false,
+    "sha256": "1d0ed04b36be8b163d8a76482b567be0e71bf091f94f00966f75c0000eaba1c8"
+  },
+  {
+    "id": "SC-73f0509f5ab8229d",
+    "path": "01_craft_elements/voice-over-and-private-viewpoint.md",
+    "description": "作品已建立旁白、画外音或人物私有视角，且需补充画面无法交付的前情、判断或感受时使用；不为修补普通动作不足突然引入新旁白体系。",
+    "mandatory": false,
+    "sha256": "b3727aa60000bee84806f178765780e8ed495c98f17d7965cce3c3daeec758b0"
+  },
+  {
+    "id": "SC-ffe9c6228f4665cc",
+    "path": "02_genre_specifics/campus-peer-conflict.md",
+    "description": "校园或少年同伴群体中已有站队、挑衅与面子冲突时使用；不把成人家庭或职场争论写成同学起哄。",
+    "mandatory": false,
+    "sha256": "a98395715c57029bf03799a88db9f0f76561fb27ac51729c30904d373f15f259"
+  },
+  {
+    "id": "SC-6afbbac942e1da1c",
+    "path": "02_genre_specifics/child-security-and-family-power.md",
+    "description": "家庭中有儿童或少年，且照料、接纳、偏爱或寄居安全感决定其行为时使用；不把普通懂事自动解释成受虐，也不让孩子替成人讲道理。",
+    "mandatory": false,
+    "sha256": "f6797f6b834940402023fa4da6f91ee969a3bbadde244ea091e2c50835072212"
+  },
+  {
+    "id": "SC-d0d1713005f34d89",
+    "path": "02_genre_specifics/comeback-reversal-and-exit.md",
+    "description": "已有铺垫的退婚、搬离、退租、收回权利或被驱离节点使用；不把普通离场强改成诀别，也不因逆袭题材强造反转。",
+    "mandatory": false,
+    "sha256": "f8478a942e3d5e296c6c499f268e3cfbcc740c3f89ac06465d54a910f9470eb3"
+  },
+  {
+    "id": "SC-dbb0f9bd1c3a433d",
+    "path": "02_genre_specifics/comeback-value-accounting.md",
+    "description": "逆袭或回归故事中争夺功劳、手艺、经营价值与过去付出归属时使用；不用于无既往投入的争执，也不把和好场面改成清算。",
+    "mandatory": false,
+    "sha256": "75e28432f3cc5920b0fdf466455c737c535644bc91c0d8c3d13b174f09f31356"
+  },
+  {
+    "id": "SC-ff44015332b44be7",
+    "path": "02_genre_specifics/community-witness-and-exclusion.md",
+    "description": "熟人社会、家族名誉或公开信誉中的见证、排斥与重聚使用；族谱、乡邻旧情等元素须已在剧情里，不为烘托情绪临时加入。",
+    "mandatory": false,
+    "sha256": "2ad63b952b00db16e8d67fc5e85c13717b67dc8babd3013b3b4eb0e0576edb0f"
+  },
+  {
+    "id": "SC-c36fe5e80c7d6b87",
+    "path": "02_genre_specifics/family-humor-and-care.md",
+    "description": "家庭关系建设或修复中的轻微尴尬、亲近与互相关怀时使用；严肃伤害和正在升级的对立不能用笑话直接抹平。",
+    "mandatory": false,
+    "sha256": "279324ebee8acfc203159fbe493750a8bf6da636f59c104531d0602db6f8be17"
+  },
+  {
+    "id": "SC-c9ed10214717809e",
+    "path": "02_genre_specifics/family-moral-accounting.md",
+    "description": "家庭伦理中照料、出资和家务付出被当作理所当然，且人物在争取承认或重新分担时使用；关系修复与日常关怀不默认采用道德审判。",
+    "mandatory": false,
+    "sha256": "567b2c9f2f5c3a2aaa19d1d30b530202f1229fac3538c88c601da3caf1a10eb1"
+  },
+  {
+    "id": "SC-382982282bb4ca8b",
+    "path": "02_genre_specifics/female-leverage-reveal.md",
+    "description": "女性主导的资产、身份或婚姻权力揭示，且关键筹码已在大纲确立时使用；不把普通受委屈者自动改成隐藏掌权者。",
+    "mandatory": false,
+    "sha256": "e99d6413c8c2fc3bebe6eebaef0a86859e03e8cb5f1fa8bb671e08e5b955e920"
+  },
+  {
+    "id": "SC-ffa15609c022e3ac",
+    "path": "02_genre_specifics/household-indirect-hostility.md",
+    "description": "家庭中成人借教训孩子、客套、照料或礼数向另一成人施压时使用；只有材料支持这种双层动机时才用，不默认继亲关系必然敌对。",
+    "mandatory": false,
+    "sha256": "9339cbec8306fecb7e1d109c63aadf0bdcab08be65c8616ea18b02857b3adf88"
+  },
+  {
+    "id": "SC-d1ee5f40eab2306e",
+    "path": "02_genre_specifics/road-incident-accountability.md",
+    "description": "运输行业中途险情、车友通报和后续追责场景使用；不用于一般出行，也不把怀疑自动写成确定的人为破坏。",
+    "mandatory": false,
+    "sha256": "32f01d4a6f451704aa0b46531cf5975a7c53aafe459e5fb300a7763a8fc60687"
+  },
+  {
+    "id": "SC-9df3ee5d41d6eca2",
+    "path": "02_genre_specifics/rural-everyday-speech.md",
+    "description": "乡村生活围绕活计、吃住、冷热、长幼礼数与熟人互助的交流时使用；不靠统一方言或贫困标签替代人物关系。",
+    "mandatory": false,
+    "sha256": "6a932bfbe58a57e16479b5e2a4ea53c78f763dfe89f9b925c4cee7128d47db08"
+  },
+  {
+    "id": "SC-1f0401914061cbd2",
+    "path": "02_genre_specifics/rural-labor-and-growth.md",
+    "description": "乡村人物通过做活、学手艺、师徒或代际搭手发生变化时使用；劳动仅为背景或只需交代完工时不展开教学。",
+    "mandatory": false,
+    "sha256": "5e75d27acafab5fc0e69e1d96e8aa1562a7ab5f7c297df7c681418767a81b813"
+  },
+  {
+    "id": "SC-0daeb8cd36fe302e",
+    "path": "02_genre_specifics/rural-neighbor-disputes.md",
+    "description": "乡村邻里因地界、通道、日常活动及公共设施影响生活而争执时使用；货价和交割为主的冲突转用交易卡。",
+    "mandatory": false,
+    "sha256": "c9a0f57a1c04a39d2e0947abbd4176687629223c78c27031acfcf22e4875bf71"
+  },
+  {
+    "id": "SC-6043ca152b55ecaf",
+    "path": "02_genre_specifics/rural-trade-and-settlement.md",
+    "description": "乡村产业、小店营生的行情、验货、交割、损耗、结算及分工场景使用；不用于没有交易利害的普通邻里口角。",
+    "mandatory": false,
+    "sha256": "468f59c40eb8dad6d2b3e630c8ac216d10bfca81812184f23f8f1f84d0daf304"
+  },
+  {
+    "id": "SC-b7ca621befa33bac",
+    "path": "02_genre_specifics/serialized-threat-and-masks.md",
+    "description": "悬疑或持续威胁场景涉及被隐瞒的身份、异常物件、危险倒计时和表面亲密时使用；不把所有家庭互动都写成谋害，也不为悬念扣住必要因果。",
+    "mandatory": false,
+    "sha256": "c8068f7e31370b8a48b805708a968840406ee69e732ec1d4d0fa2e30313d96ba"
+  },
+  {
+    "id": "SC-ca71ac745215028d",
+    "path": "02_genre_specifics/urban-public-comeback.md",
+    "description": "都市逆袭、公开羞辱和身份落差中，主角被众人定性后以已有事实反击时使用；不用于私下和解、主动发难或尚无公开利害的日常争论。",
+    "mandatory": false,
+    "sha256": "2cc6934586ada7e2c157d03f6801a2c9a2926741f7a36dd2d86a548f0e54d62f"
+  },
+  {
+    "id": "SC-fe25f8901a1bb4af",
+    "path": "02_genre_specifics/vo-driven-status-comeback.md",
+    "description": "已有第一人称旁白的都市回归故事，以财富、职务和贵重物归属推动关系变化时使用；无旁白体系或无身份利益落差时不使用。",
+    "mandatory": false,
+    "sha256": "250578427117c0527c922f975835d8a5236a2229ebfed77d1d50e49f68c0ec4d"
+  }
+]

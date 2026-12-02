@@ -1,0 +1,54 @@
+{
+  "version": "three_arm_writer_v1",
+  "requested_model": "deepseek-flash-1017",
+  "endpoint": "https://api.teamorouter.com/v1/chat/completions",
+  "thinking": {
+    "type": "disabled"
+  },
+  "writer_temperature": 0.7,
+  "router_temperature": 0.2,
+  "writer_max_tokens": 12000,
+  "batch_size": 3,
+  "writer_validation_retries": 2,
+  "router_validation_retries": 2,
+  "network_retries": 2,
+  "work_workers": 4,
+  "script_output_language": "zh-CN",
+  "partial_blind_material_release": false,
+  "automatic_content_rewriting": false,
+  "arms": [
+    "empty",
+    "nixi_baseline",
+    "combined"
+  ],
+  "phase_arms": {
+    "stage4": [
+      "empty",
+      "nixi_baseline"
+    ],
+    "stage5": [
+      "combined"
+    ]
+  },
+  "common_frozen_record_sha256": "ee698694b0fe7f9457a40bb6362ac6b5308c14528af0db822efd3964d323f4df",
+  "library_frozen_record_sha256": "4331c73e81cbc80ef47aa459329680d7c04cde556f915aadbc865f7aa85df31e",
+  "stage2_protocol_sha256": "a485747fb9cef665da9730a98ff81080301d83a16eeac0e0218b2a4dfb447f4b",
+  "engine_sha256": "b9d0c5039413d30052037cf474384e28df3c85049653883d4a3315b58171c013",
+  "router_sha256": "86a34045a2b0c051ebc3c1e004bc3592ebd2495cf9e511640ebb11317c0bb415",
+  "runner_sha256": "9d63b289340e61338e5d2b4ec2dad34dfaf55ed276811a3e55f221900b538606",
+  "prompt_hashes": {
+    "reconstruct.txt": "606065b8cf3aab175aa8d6bb82b532dfbe9a163f9dbd9cb579a66fc5aa28e56c",
+    "route_ids_v3.txt": "8f5ab0773421a9e6e65bf25ca8b4f155d874c34cdf5f67aa956aac075337a00c"
+  },
+  "writer_common_context_keys": [
+    "work",
+    "round",
+    "episode_range",
+    "frozen_story_outlines",
+    "shared_name_index"
+  ],
+  "writer_condition_difference": "loaded_skills only; selection performed before writing",
+  "source_scripts_or_factual_review_feedback_in_context": false,
+  "skill_updates_during_testing": false,
+  "final_ai_judge": "Codex"
+}

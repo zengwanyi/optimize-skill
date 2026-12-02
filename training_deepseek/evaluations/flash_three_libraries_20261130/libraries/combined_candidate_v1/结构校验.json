@@ -1,0 +1,21 @@
+{
+  "card_lint_passed": true,
+  "candidate_cards": 35,
+  "counts": {
+    "00_general_rules": 3,
+    "01_craft_elements": 15,
+    "02_genre_specifics": 17
+  },
+  "source_coverage": {
+    "accounted": 65,
+    "total": 65
+  },
+  "max_lines": 13,
+  "max_body_characters": 389,
+  "max_description_characters": 63,
+  "duplicate_ids": false,
+  "router_version": "exact-card-ids-v3",
+  "model_calls": 0,
+  "effectiveness": "not_evaluated",
+  "test_scripts_used_to_write_cards": false
+}

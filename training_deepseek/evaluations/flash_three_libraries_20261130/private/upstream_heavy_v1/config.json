@@ -1,0 +1,31 @@
+{
+  "version": "upstream_heavy_v1",
+  "noise": "heavy",
+  "requested_model": "deepseek-flash-1017",
+  "thinking": {
+    "type": "disabled"
+  },
+  "endpoint": "https://api.teamorouter.com/v1/chat/completions",
+  "system": "You are a helpful assistant.",
+  "source_episodes": 40,
+  "outline_workers": 8,
+  "upstream_diffuser_sha256": "808b06ba3a9eb259dec863de75a9f4a551346fa7cf6e740c0c277f185a3db3e0",
+  "upstream_template_sha256": "eb5628e7c43926625e2d8eb7da9b93d0518b352cbb93f901bf111dc00ffaae1c",
+  "upstream_renderer_sha256": "bae747e4aac2740bffb31f90099475d87191a52ec32f94ffb50ee2d4a24ddaa8",
+  "adapter_sha256": "3861b27b37e4a90828e87d0cd377e81f0f6987853478a180eae5e47eba9befa9",
+  "prompt_modified": false,
+  "source_modified": false,
+  "source_to_prompt": "one unchanged human episode, no QA feedback or prior draft",
+  "output_language": "English, exactly as upstream heavy prompt",
+  "prompt_word_target": [
+    500,
+    1200
+  ],
+  "cli_replacement": "only s1_diffuse.run_text -> Flash HTTP adapter",
+  "max_tokens": 5000,
+  "temperature": 0.2,
+  "accepted_response_model_ids": [
+    "deepseek-v4-1-flash-261017",
+    "deepseek-v4.1-flash-1017"
+  ]
+}

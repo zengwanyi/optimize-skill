@@ -1,0 +1,60 @@
+{
+  "stage_confirmations_required": true,
+  "works": [
+    "大婚当日",
+    "装穷提亲，娶到全家嫌弃的她",
+    "奶奶有我暖余生",
+    "进个城，就和大佬闪婚了"
+  ],
+  "source_episodes": 40,
+  "expected_outputs": 12,
+  "expected_generated_episodes": 120,
+  "requested_model": "deepseek-flash",
+  "thinking": {
+    "type": "disabled"
+  },
+  "provider_model_probe": "pending; actual returned model must be checked before generation",
+  "reference_docs": [
+    "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "https://api-docs.deepseek.com/zh-cn/guides/thinking_mode/"
+  ],
+  "arms": [
+    "empty",
+    "nixi_baseline",
+    "combined"
+  ],
+  "execution_order": [
+    "empty_and_nixi_baseline",
+    "combined"
+  ],
+  "same_frozen_outlines": true,
+  "freeze_all_libraries_before_generation": true,
+  "same_writer_system_prompt_and_sampling": true,
+  "same_output_requirements_and_revision_budget": true,
+  "library_updates_during_testing": false,
+  "source_original_or_feedback_in_writer_context": false,
+  "routing_requirement": "closed catalog IDs; unknown or unresolved selections reject before writing; exact loaded cards logged",
+  "blind_labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "randomization": "independent permutation per work; label stays fixed across its 10 episodes",
+  "allocation_identity_in_review_material": false,
+  "ai_reviewer": "Codex",
+  "review_inputs": "common frozen outlines and A/B/C scripts; no pool identity, routes, provider request logs or condition-specific token counts",
+  "review_timing": "after all three arms are generated; earlier arm results do not guide library edits",
+  "generation_or_routing_by_codex": false,
+  "deepseek_used_as_ai_judge": false,
+  "unblind_only_on_user_request": true,
+  "lock_scores_and_hashes_before_unblinding": true,
+  "scoring_weights": {
+    "fidelity": 20,
+    "dialogue": 20,
+    "conflict": 20,
+    "character": 15,
+    "filmability": 15,
+    "emotion": 10
+  },
+  "factual_input_issues": "report source uncertainty separately; do not invent corrections or score an unintelligible excerpt as a normal complete episode"
+}

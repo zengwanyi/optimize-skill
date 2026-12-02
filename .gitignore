@@ -4,6 +4,19 @@ __pycache__/
 .DS_Store
 .secrets/
 
+# Private screenplay inputs and local API credentials.
+*.docx
+*.xlsx
+.env
+.env.*
+!.env.example
+/20261120.txt
+/1.txt
+/skill-training-main.zip
+/memory_emotion.zip
+/nixiskill.zip
+/rural_memory.zip
+
 # Training output. Every run is large, and reproducible from the config in it.
 runs/
 

@@ -1,0 +1,1107 @@
+{
+  "source_folder": "training_deepseek",
+  "imported_on": "2026-12-02",
+  "python_files": 57,
+  "files": [
+    {
+      "path": "build_combined_library.py",
+      "sha256": "42a0ab0199613a0390c02095e80d3960cb1dddc11c78d05150c2f840be5ded14"
+    },
+    {
+      "path": "codex_blind_review.py",
+      "sha256": "1a54362abd11598458076e017c2ad6fc721431433db65402fb7ed9f52ffb2a7b"
+    },
+    {
+      "path": "combined_cards_v1.py",
+      "sha256": "bf9660daad03d580d886146ebe3067cadf53760d3c3fc3efce3cbb5484b35149"
+    },
+    {
+      "path": "export_library.py",
+      "sha256": "f400e6635e9aebe32980609cd598258850d29df564d72bf34696794569e467c8"
+    },
+    {
+      "path": "finalize_five_point_flash_review.py",
+      "sha256": "28f54d7351093768b975938cfec691487d3d14195d154d2d0b4f5b95c50b5faf"
+    },
+    {
+      "path": "finalize_flash_blind_analysis.py",
+      "sha256": "9f762ae40ad7804b23360522597eb7d4106da253814a73c4859002b8c190c623"
+    },
+    {
+      "path": "five_point_flash_review.py",
+      "sha256": "2d3576354f94e853277058a031caf36d50002e52ac3236db70ed145929cd7842"
+    },
+    {
+      "path": "heldout_ab.py",
+      "sha256": "237e72a0de7b73c790620d88179e84eea93f65b61f0898172778bf754ca9161d"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "a8f6561b1b0b719216e1c5894ca24c7296dd146c886683c7ba986a3d3b585ad7"
+    },
+    {
+      "path": "package_three_arm_blind.py",
+      "sha256": "84c33654bf2186982ded7e0fa4debcb6aa07035b0d8948afc6593221cb75d1ba"
+    },
+    {
+      "path": "pilot_notes.json",
+      "sha256": "0a5be5060840ff838a3a7c6eb9fd0b33833cc32117d2e97abb39116b7c94ff72"
+    },
+    {
+      "path": "PLAN.md",
+      "sha256": "d15bc98d3e1cb9debd1c612b4d76fd3267ef0feafc1c7f850de0368995167f2a"
+    },
+    {
+      "path": "planning_state.json",
+      "sha256": "35fa2980af6dece5d49c885c4c3335483d45c2197f4409bab0408ea01c709103"
+    },
+    {
+      "path": "prepare_flash_comparison.py",
+      "sha256": "d6dcd75914d7c654361f108b22f7d6fda74dc7ab62bdb073db35f62d352d78c0"
+    },
+    {
+      "path": "README.md",
+      "sha256": "fb2bf8ab438e24319c611f2577c7b6a3996a73f5d9567ff50732eea5a5b2a054"
+    },
+    {
+      "path": "reveal_flash_test.py",
+      "sha256": "7fc9751db1dfa07bfc1241eb4e26857d119c88f16c00f6ffedad514f152db5ee"
+    },
+    {
+      "path": "review_heldout_blind.py",
+      "sha256": "c90d39e2b9b5b0eb36787eee6143af894cf99a6691880b5cdaf8d52a17f27c76"
+    },
+    {
+      "path": "review_upstream_outlines.py",
+      "sha256": "a172db7c54bb7d1cbcea05878f1741305d039b6f4a92d9e3419982c14e311bb3"
+    },
+    {
+      "path": "run_flash_stage3.py",
+      "sha256": "4f32b9f088eda001a3bfe5c53648d39b08d466fa9c6d7331adcea3cc74257340"
+    },
+    {
+      "path": "run_flash_three_arm_test.py",
+      "sha256": "9d63b289340e61338e5d2b4ec2dad34dfaf55ed276811a3e55f221900b538606"
+    },
+    {
+      "path": "run_flash_upstream_diffuse.py",
+      "sha256": "3861b27b37e4a90828e87d0cd377e81f0f6987853478a180eae5e47eba9befa9"
+    },
+    {
+      "path": "skill_routing.py",
+      "sha256": "86a34045a2b0c051ebc3c1e004bc3592ebd2495cf9e511640ebb11317c0bb415"
+    },
+    {
+      "path": "stage3_codex_fact_review.py",
+      "sha256": "dcf583fbcff80a127110b5b729a629668811c71905961fda28c1f097b2a0b0e4"
+    },
+    {
+      "path": "train_deepseek.py",
+      "sha256": "b9d0c5039413d30052037cf474384e28df3c85049653883d4a3315b58171c013"
+    },
+    {
+      "path": "checks/test_approved_pipeline.py",
+      "sha256": "788f7f62756768cd9cace876eaabccf6ebb024f024969af4f3c118648618c0e4"
+    },
+    {
+      "path": "checks/test_flash_stage3.py",
+      "sha256": "8d1387b126dbcc565fddd93af38e9ccb55185bee6ea7ad93034a1ad964f0b6a3"
+    },
+    {
+      "path": "checks/test_heldout_ab.py",
+      "sha256": "620f75aa43141fca0e0831382fc17c0c7caa8f1c356a6844f0828632717019a9"
+    },
+    {
+      "path": "checks/test_skill_routing.py",
+      "sha256": "45d22745e3671d9a201db67d07f33b9b321f28e6083f7e83a958bb36aea76015"
+    },
+    {
+      "path": "checks/test_three_arm_writer.py",
+      "sha256": "8bd83eee6ed57cb36672c2b5b79abff82d8f882492ba50cea0c7e34f912bae42"
+    },
+    {
+      "path": "checks/test_upstream_flash_diffuse.py",
+      "sha256": "3ec516768a5bdce3bcbdac1802753a119fb2444eb69ab715bbd42b7cf13d153c"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries_frozen_stage2.json",
+      "sha256": "4331c73e81cbc80ef47aa459329680d7c04cde556f915aadbc865f7aa85df31e"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/来源清单.json",
+      "sha256": "25acd57b98c40f7fa94d153bec49b95d36caf9a1882e75bd38f3fb8121eebb82"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/测试配置_阶段1.json",
+      "sha256": "b020d3f79e0b23287366d104478cedc682934fd3c1de4603a7736dbac7272684"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/catalog.json",
+      "sha256": "94cff0d2b010bcccda48d1773a8f09c8a4275716a9e5e3a8195b583e9c4fc09a"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/lint_report.txt",
+      "sha256": "8fc5200ef20f2ac7f755d96f742e413c045394a6792bae8507dfdb17d9cfdd41"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/SKILL.md",
+      "sha256": "9839658ddc020ebb963e92b2bf2783329a505e832206c62c6522ff75601be554"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/来源映射.json",
+      "sha256": "e3149b66c40a94b3b867c47c72445a3bd133214a494aeb63af673fb704e57839"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/离线检查.json",
+      "sha256": "e2eb7236107e11ef528794117a383305acc8432033d54b62b406a75491b49a5e"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/结构校验.json",
+      "sha256": "6b468e26b0a53fcb9be03ef56d884ea10b3c903b35106c1d27d04f4c2ad0965a"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/00_general_rules/screen-audience-and-inference.md",
+      "sha256": "2474c9dff98b65ffd4aab0f234649dada64f342fd99528a3d1bd512bcde6fb3c"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/00_general_rules/short-form-episode-contract.md",
+      "sha256": "bb3ef4093b5752542a4900e14a3b6b58b851d4eba0bbd965d4f8ef161e91ba64"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/00_general_rules/story-fidelity-and-state.md",
+      "sha256": "e4f1341d486ab6264e49381e70a47897f49e2f650bd44a103518adc2294a263a"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/character-voice-and-address.md",
+      "sha256": "d90139d1e1a0f40c6c17ef3d9872b666371ead056d2abaa5ad222dd5b85adaa6"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/concrete-stakes.md",
+      "sha256": "e84378a37f7916b89580f76791f1d61586bb0dd70f9ea97b20ee00808f62b979"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/conflict-and-negotiation.md",
+      "sha256": "a5f3035f4cd8ef10eed8d62ebb37862faf3b40d02f8e3c10a399c77dff53fa5a"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/decisions-and-boundaries.md",
+      "sha256": "75af2e61fd447d21d64591d0ebaef0379a256b2324b58869089e7bbece0db1ca"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/dialogue-as-speech.md",
+      "sha256": "a15afecdd4847d37fc6ba3d6b285bb6ea23949873ba1868b89e694509a4648a0"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/dialogue-economy.md",
+      "sha256": "396b28e557fbd8687c58d018ad219969ab1e17cee9fad614081194fd50f9fa9d"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/hooks-and-ending-state.md",
+      "sha256": "af312c5dc256574b0c986dc5be55a42112ccea5d4bdc0d7542b960a758743049"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/information-and-screen-text.md",
+      "sha256": "8240c55cee7c72de981e54b1d2a25b1b9f90beb4077b070a8525a7d1c9284d5b"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/montage-and-accumulation.md",
+      "sha256": "b3416e7b890a9c137ab82bdf70555d17cca8ca3f5af9c6db66a00cad0b1a5efc"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/playable-action-and-props.md",
+      "sha256": "2990a1bd17867a48f688580781699e9cba7bad399bc7440752120aba922ee25c"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/reaction-progression.md",
+      "sha256": "2e9bd3087fd931ed285e876a7e75a3d0c81d774ff1d656e477288c341cea60d5"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/reversal-anchors.md",
+      "sha256": "7c34b4f05c18fb2cc777d60e178fe8b6af30613362d30b99b22e4ffd4c51ac50"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/scene-boundaries-and-continuity.md",
+      "sha256": "6d15f85a2cfa8b5e03b3b07c362788a60995b203c1dfd585c2847a1bfeb1ec64"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/subtext-and-misunderstanding.md",
+      "sha256": "1d0ed04b36be8b163d8a76482b567be0e71bf091f94f00966f75c0000eaba1c8"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/01_craft_elements/voice-over-and-private-viewpoint.md",
+      "sha256": "b3727aa60000bee84806f178765780e8ed495c98f17d7965cce3c3daeec758b0"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/campus-peer-conflict.md",
+      "sha256": "a98395715c57029bf03799a88db9f0f76561fb27ac51729c30904d373f15f259"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/child-security-and-family-power.md",
+      "sha256": "f6797f6b834940402023fa4da6f91ee969a3bbadde244ea091e2c50835072212"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/comeback-reversal-and-exit.md",
+      "sha256": "f8478a942e3d5e296c6c499f268e3cfbcc740c3f89ac06465d54a910f9470eb3"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/comeback-value-accounting.md",
+      "sha256": "75e28432f3cc5920b0fdf466455c737c535644bc91c0d8c3d13b174f09f31356"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/community-witness-and-exclusion.md",
+      "sha256": "2ad63b952b00db16e8d67fc5e85c13717b67dc8babd3013b3b4eb0e0576edb0f"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/family-humor-and-care.md",
+      "sha256": "279324ebee8acfc203159fbe493750a8bf6da636f59c104531d0602db6f8be17"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/family-moral-accounting.md",
+      "sha256": "567b2c9f2f5c3a2aaa19d1d30b530202f1229fac3538c88c601da3caf1a10eb1"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/female-leverage-reveal.md",
+      "sha256": "e99d6413c8c2fc3bebe6eebaef0a86859e03e8cb5f1fa8bb671e08e5b955e920"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/household-indirect-hostility.md",
+      "sha256": "9339cbec8306fecb7e1d109c63aadf0bdcab08be65c8616ea18b02857b3adf88"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/road-incident-accountability.md",
+      "sha256": "32f01d4a6f451704aa0b46531cf5975a7c53aafe459e5fb300a7763a8fc60687"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/rural-everyday-speech.md",
+      "sha256": "6a932bfbe58a57e16479b5e2a4ea53c78f763dfe89f9b925c4cee7128d47db08"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/rural-labor-and-growth.md",
+      "sha256": "5e75d27acafab5fc0e69e1d96e8aa1562a7ab5f7c297df7c681418767a81b813"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/rural-neighbor-disputes.md",
+      "sha256": "c9a0f57a1c04a39d2e0947abbd4176687629223c78c27031acfcf22e4875bf71"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/rural-trade-and-settlement.md",
+      "sha256": "468f59c40eb8dad6d2b3e630c8ac216d10bfca81812184f23f8f1f84d0daf304"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/serialized-threat-and-masks.md",
+      "sha256": "c8068f7e31370b8a48b805708a968840406ee69e732ec1d4d0fa2e30313d96ba"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/urban-public-comeback.md",
+      "sha256": "2cc6934586ada7e2c157d03f6801a2c9a2926741f7a36dd2d86a548f0e54d62f"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/combined_candidate_v1/memory/02_genre_specifics/vo-driven-status-comeback.md",
+      "sha256": "250578427117c0527c922f975835d8a5236a2229ebfed77d1d50e49f68c0ec4d"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/catalog.json",
+      "sha256": "6df13ece45337c48e4ca949ba5d69d5790c2b985abd44d6b6121a9b90712edca"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/00_general_rules/scene-heading-filmability.md",
+      "sha256": "68eafd93a90078198724e9db9573e3a756ba262fc8c8cba7da78db44148651b5"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/00_general_rules/story-fidelity.md",
+      "sha256": "67eabbc76f25c72b0401dab6a409638677c7524f512236568c6e59311b54e06f"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/actionable-action-lines.md",
+      "sha256": "69036f7f4c22b9cdc59d6de6069d39fbd556714b62da748ac70dfc88cbdd0e22"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/boundary-statement-line.md",
+      "sha256": "b95a1fb37bcdb09650f326e5d8e2aaf13d83346e257b6c2042708a68dc4d205e"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/camera-continuity-blocking.md",
+      "sha256": "166193b96375a421db8824a1e46c28426740ed83f0a4f7d71f799870ee1c74e8"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/comeback-opponent-collapse-stages.md",
+      "sha256": "eaf528bd88f5d4a0afb0849c7f5eb40219f68f316ce96812bdfcee3af7ddddef"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/comeback-pressure-to-counter.md",
+      "sha256": "af2be3aa5ff19ddcdcb4d7174778e89bfc5531d7e544a06e55135eb719785886"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/concrete-detail-dialogue.md",
+      "sha256": "2a518927dc82375900647fb1387310b38ceb4bba1d95861fb564c5b2caa1c2f5"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/conflict-dialogue-rally.md",
+      "sha256": "772ae3281a080c852e85c114faa867a1707d443d6e77fc9fbb836db2943fb410"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/layered-reaction-progression.md",
+      "sha256": "238d298691309b5f22b462c2836c141f334b0c40a26eaebc6aa06336c68f988b"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/on-screen-text-cards.md",
+      "sha256": "28dcc876f366f105dffd6c5509b0cf9cf03145e504586927b442038efcedf184"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/pressure-before-counterattack.md",
+      "sha256": "0b50346eeed1371f8604866e94fc6d7ec0cf7d7337ac4c4c7b9f2b143fe8e9b1"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/prop-offer-refusal.md",
+      "sha256": "29c5d7f53c0388bc4a1286a27eac71b91dcb58c0416d4ceccbe4e9367c14c2b8"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/question-line-endings.md",
+      "sha256": "6452b9210d1a53d60ddc1fb02183e4e32f83d11eb72b92d40e66d4c68733fdd3"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/reversal-anchor-setup.md",
+      "sha256": "e831a67ad26d67c311db1b3a42402d35ef720cb5c6c84d54d6503cbc0c794e41"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/scene-beat-splitting.md",
+      "sha256": "bd2896befd0e70e3e1012f33186361fa2397ab0ae7d83e9148506616bb03e71e"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/shootable-action-and-lens-beats.md",
+      "sha256": "9c4731f097f4912c2806f8041d66d1c9b1a3959698cb35ac32b1637fb9d42565"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/short-exchange-compression.md",
+      "sha256": "5f45b60315930db99b78c52da4231a3b2c70963f4b6809daa977c76efeb30db9"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/spoken-dialogue-exchange.md",
+      "sha256": "bcad9b1aea0d5e21ea61a7b1812eaa63dae53182ec0c40267d6b6e3122617218"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/understated-endings.md",
+      "sha256": "977896d7e972d2eb4eb55f16bdc2784271eb978adf14a065b573487d5d0c076d"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/01_craft_elements/visual-anchor-objects.md",
+      "sha256": "dd86c4cf9fa1a4e01fd286e9539ad5b90391f742756b1eba143ba25cac8884c0"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/02_genre_specifics/comeback-accounting-reset.md",
+      "sha256": "fcc2f8e2dc99e04b757491753944de64bb0e33f14f5e01b24b8cddcdfd5c4aba"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/02_genre_specifics/comeback-reversal-and-exit.md",
+      "sha256": "b3851c594beae498a5a2054500843f0c428a26ccc49306a7ec0646378704aa27"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/libraries/nixi_baseline/memory/02_genre_specifics/comeback-witness-and-finale.md",
+      "sha256": "b05fa76170cb8d4e65e5e5eb95b66d93919022c701be9434c7f501e28c0944f1"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/flash_stage3_runtime_config.json",
+      "sha256": "72f99ddaa40dde6f67de5ca88c882041ea8c303a7b5ec30f00c9fef78ce51e3e"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/flash_stage3_runtime_config_1017.json",
+      "sha256": "eea36711b483e9cfff23fb7a0609d51c9bd768048017b381fc76223094b306ed"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/00_general_rules/audience-supplies-gaps.md",
+      "sha256": "e37383b12fff777ab4b57dffb28d7331b210768ed2608ec9549bd7811185b3ff"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/00_general_rules/short-form-episode-contract.md",
+      "sha256": "a30d617c364445a4738d1bc27b4c008296771f06b0b8d380ab149bf15fa9c0c0"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/01_craft_elements/concrete-stakes.md",
+      "sha256": "85f5903293290f7604e224afeb8823d0987048a92d137971215248c55ef21d5f"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/01_craft_elements/dialogue-as-speech.md",
+      "sha256": "e65ae74a7ef72b7fd1f7bfa8637ba027fb17219d5d3764f4969909c114581b67"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/01_craft_elements/dialogue-line-economy.md",
+      "sha256": "fda516a9ab4d68e8ba100bba3a6f4bd43bb8b1ca541d17a8e72ec4f6eb8b4d30"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/01_craft_elements/exposition-channels.md",
+      "sha256": "f53e355d349173c6a13930342180be993b6d2f1ad19c1cd6074a91ccc848cd11"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/01_craft_elements/montage-accumulation.md",
+      "sha256": "a9d4231383fbfc9fe0b950c5719c63c16fa9f34ba24ba28832d7150278daa32e"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/01_craft_elements/playable-action.md",
+      "sha256": "47a066344f3487ef333f2548fb43bba146b6c83b22d500218e380fc6bf21110d"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/01_craft_elements/scene-cut-rhythm.md",
+      "sha256": "e736ee1bc2060719c5c2862d24b9efc06585723d731fb8bbf4fe1edbe5d8f4e7"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/02_genre_specifics/female-power-reversal.md",
+      "sha256": "17a0e6722ae3f6b01854d439f747b9d53f756f242de0ae4ccb3d9369d2af74fa"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/02_genre_specifics/serialized-thriller.md",
+      "sha256": "41633f20c1bdc130f037a4bdf73f873b7152146524d70b7e326bbb235b817c12"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/02_genre_specifics/urban-status-revenge.md",
+      "sha256": "cef8db432f04e533f1729c26cd2332720b18608340d3349c010286063aeb1817"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/emotion/original_cards/02_genre_specifics/vo-driven-comeback.md",
+      "sha256": "15b7ee62e2bfcb9640c42a2b2e99ea86879185bcc7c76192151b0fa7b2d95ad5"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/01_craft_elements/action_and_props.md",
+      "sha256": "7910edeb149609711fed06b7916442b53c8fd87ac890d3720f0d6da3535dc31c"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/01_craft_elements/character_voice.md",
+      "sha256": "b67bef758ccb3c11bdbdf6e197234bf50130b0ae8553e1d5261e9569a993662b"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/01_craft_elements/colloquial_dialogue.md",
+      "sha256": "1df35efb130e3003660dbf4991ed68117227735bc4e0724e34602d1f72c19467"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/01_craft_elements/conflict_escalation.md",
+      "sha256": "646931c380be626e72635040dbbc4d79d3503ba64a6370e86a79d6f0f718b8b8"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/01_craft_elements/information_release.md",
+      "sha256": "3c9df0a652f5c450a6c79ce2f2a1a69fc40d0e0bf426b0806a01a5e01e2ae287"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/01_craft_elements/subtext.md",
+      "sha256": "f8976cbab6e7447edb69399f735226611ebabe22ec1f380d4d3128a13f19fd39"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/02_genre_specifics/campus_conflict_dialogue.md",
+      "sha256": "b9df2637648ba4ea67622d797ce6d3c92f9ad5a05231f1219df001b92fe7df17"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/02_genre_specifics/child_perspective_family_power.md",
+      "sha256": "cf581c57d4d86b23d6615f1ab3d80dc26df0f51929672605956143935c1a5e05"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/02_genre_specifics/clan_expulsion_symbol.md",
+      "sha256": "5072764b7113bb7e54e647212967de9ad7acc5ed939c8524909102ab34165720"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/02_genre_specifics/colloquial_vulgarity_marker.md",
+      "sha256": "12bd1bd4151360b06f068d950920bcde2b11d0fd50f70d79b33606aaf31de930"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/02_genre_specifics/dependent_child_labor_exchange.md",
+      "sha256": "aa4d7a00b1815e9e78f40a8684a4268a82283d91a93f43bb4703282292eb0e63"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/02_genre_specifics/family_ethics_debt_account.md",
+      "sha256": "a62f7a0256ded7ac03b94781810ebb90eef49b61b6bb251f0a2096c3d0e9a642"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/02_genre_specifics/family_humor_defuse.md",
+      "sha256": "1c1f8704e7c33d78eaa6d0171cfc274ac7d6618c7a9b4c6287210a7615509337"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/02_genre_specifics/inner_monologue_emotional_climax.md",
+      "sha256": "e6deea45f82248865533547f6be778489e93c078b7655bb3722e132bbc69a766"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/02_genre_specifics/neighbor_old_ties_witness.md",
+      "sha256": "b11d9bb617aba4b18db9cb19d31530937be62dd9d646a64f59428c30ba33a16f"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/02_genre_specifics/poverty_verb_omission.md",
+      "sha256": "55a050dabdaf6601b20597e305aae1b15973fa5ff9c7c2e95dcad27b7f640ece"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/family/original_cards/02_genre_specifics/stepmother_birthmother_hostility.md",
+      "sha256": "db92b7f38a0ef93fde2f03bfbc323ed6599f062837de6054196b41c31d364104"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/00_general_rules/scene-heading-filmability.md",
+      "sha256": "8868e159a47e75db897fb436e7ed578a31e3795cf0c0a61f51e90da7142e9a68"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/00_general_rules/story-fidelity.md",
+      "sha256": "1b09ec13ae5122b7773c0a436d7b54ebffcfe111cad4407411587b6582dcb2f7"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/actionable-action-lines.md",
+      "sha256": "d74a41562acf58466ed5ad13dbbd94ce8fbd0c2771f435d20cd8a739e7359ca9"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/boundary-statement-line.md",
+      "sha256": "0e89e139b76c1016a9f9c22fd2829768981bd8bb32c8374a04f2edf8e2e43074"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/camera-continuity-blocking.md",
+      "sha256": "b903a91ed07b407d3e03f26b44fdb10cdfafeac6b28389731b20fdd7dfcdc778"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/comeback-opponent-collapse-stages.md",
+      "sha256": "bfbadfc157cc294d23e609ca472687e816aea7f196ed3d978a580df663047876"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/comeback-pressure-to-counter.md",
+      "sha256": "eaf8d6aea8c7e048322960629e85a9cf2f78f872a9757078fc413001182b5a64"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/concrete-detail-dialogue.md",
+      "sha256": "7082d047d619b98ecca5f915d5d3528b238b90154e77352b9195fbb2c5975e02"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/conflict-dialogue-rally.md",
+      "sha256": "81d5c84e10dbcc6af894e6d71a681b729578e96381fadefe656e735c107ce06d"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/layered-reaction-progression.md",
+      "sha256": "e3d4fcc1951bc006abed2e49e2a35238a2018da8522ab400cb2b6d97a403a44b"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/on-screen-text-cards.md",
+      "sha256": "219052dce18f8ad54eaeb1b147995125761f9f949cc921fb83fdc5b1d2c43b58"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/pressure-before-counterattack.md",
+      "sha256": "b82269e6808e142ab5b2ab5caf2f462b32f6861f3f6d5e48e9c10e7b2d70b41a"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/prop-offer-refusal.md",
+      "sha256": "fcd7b7a15baca3c95247f8f48718decd04d7015f36ad1868df81dc2d6cc643eb"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/question-line-endings.md",
+      "sha256": "212a8ecc98219c753ab340c79191d7274a8cadf1ff9fd8d7b6e915183739022b"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/reversal-anchor-setup.md",
+      "sha256": "766a6d97ee5f070ad42a4ad8456d2f57d4786750c09069b1200e8483f75b9e41"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/scene-beat-splitting.md",
+      "sha256": "d0420778bc53e216f51e7c931154ea48a79d0fd675886765d53bca50694447bc"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/shootable-action-and-lens-beats.md",
+      "sha256": "fda33598fa353a502fab8173fc8f5a8bfae8046a377fa5eb1aed4027d597ee50"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/short-exchange-compression.md",
+      "sha256": "99de1948bd62fa05580f7ed2ebdea65f1ee554fead433402618cf3c231ed655d"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/spoken-dialogue-exchange.md",
+      "sha256": "fd09b24dfbda06a857959ea212c17bb4f36439bc799bb060524a93cf3e3d2d23"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/understated-endings.md",
+      "sha256": "3110302998042e42652fb61b98d7e5af59e7192974ae5267b9c534057edf5580"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/01_craft_elements/visual-anchor-objects.md",
+      "sha256": "d697e7d9bc73d32441cd1c827c909e85c3ab34df6dbbf37788df2474871c96a6"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/02_genre_specifics/comeback-accounting-reset.md",
+      "sha256": "fca21175a5ca08a0d305605b84895fabddd602c17fa821a60f199c953976df79"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/02_genre_specifics/comeback-reversal-and-exit.md",
+      "sha256": "cc9eb0083fdcbef70b8d543f066941c72c39ea02dfd10e5d13d443ccc6243912"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/nixi/original_cards/02_genre_specifics/comeback-witness-and-finale.md",
+      "sha256": "275102d93a2e827e8946f29efdc6019dc0e65844351a3f6c9c2c94c04f701922"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/rural/original_cards/00_general_rules/screen-audience.md",
+      "sha256": "99949d9cc66b87427251595453a0ecf0ab1b17c2979d6f6ea044b79c2a45dd4c"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/rural/original_cards/01_craft_elements/audience-information.md",
+      "sha256": "5840e8fac83706a69fed0a47ea17d464fa6ab7dd2b52035e460ee1a48c372a8c"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/rural/original_cards/01_craft_elements/continuity-and-agency.md",
+      "sha256": "7e8041f56f0e8fb603f22f7a3c298c53add819b2b9d5d9fc6f68d153cbcf9e53"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/rural/original_cards/01_craft_elements/dialogue-turns.md",
+      "sha256": "1101bedfab1a9025a621323d683180af9585f87eb5d19938dd51cda88e6a5585"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/rural/original_cards/01_craft_elements/playable-action.md",
+      "sha256": "c6c30960d10703bc4eadaab7825e1334b9efdfa56559749ffebf5ad8763de4a0"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/rural/original_cards/01_craft_elements/scene-boundaries.md",
+      "sha256": "c0f0e7234faceca5ff98ab769eb15e1d95077380f3986b3c337ca11b3657a6f6"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/rural/original_cards/02_genre_specifics/road-incident-accountability.md",
+      "sha256": "12a10b95bc4700ea744868e78c2632eab63b2d839a8cb7f80e88577bdf8db324"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/rural/original_cards/02_genre_specifics/rural-everyday-speech.md",
+      "sha256": "bf69bc7bf586a908cb75df36eafcb709843b68e0c41a78a21e320044d268539a"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/rural/original_cards/02_genre_specifics/rural-labor-growth.md",
+      "sha256": "7c43c16596761151052764715f6d6f86540a59afe4c6886facc41acc1cf0c2d4"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/rural/original_cards/02_genre_specifics/rural-neighbor-disputes.md",
+      "sha256": "b3a34a40ca62962a2e2a0e8a2a57c589fc3ac21c70248811ad8557732459fe37"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/library_sources/rural/original_cards/02_genre_specifics/rural-trade.md",
+      "sha256": "0f4c6ab9a2cf1d28b369b2b018d5a7b33060ce823412d1a7a7e3ba1b98d70d61"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/stage3_attempts/1017_response_spelling_runtime_config.json",
+      "sha256": "d01f29776029b2a84fbe180fd1e4ed30eb2f5cdf14911384dc442f35d5888fa2"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/stage3_attempts/alias_unpinned/run_flash_stage3.py",
+      "sha256": "e418f8e501a80c01c068c56c612911d568d7e536176eecb50c7c5e0f5a3bd040"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/stage3_attempts/before_short_span_fix/flash_stage3_runtime_config_1017.json",
+      "sha256": "5a66eecc075c70fdcedc9e97ba81ce8d78d936807e2ee0ae56e2904234b36b43"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/stage3_attempts/before_short_span_fix/runner_after_fix.py",
+      "sha256": "c850376506b3924747cf1aac2d99cebc2414fd301774b247705ec0818a697f57"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/stage3_attempts/before_trusted_correction_prompt/flash_stage3_runtime_config_1017.json",
+      "sha256": "2611c1b4b92a06d4ae503c7e7a87440418b8cedca78baa26679032324042e75f"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/three_arm_writer_v1/config.json",
+      "sha256": "4e86f7d94dd13e51bbc2f3d7151019ccd0ceab1372e45cca60ab933855c4f65e"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/upstream_heavy_v1/config.json",
+      "sha256": "4e4d64033bfd426ab3a37d652b4958bec994a95af31838580e4258b97ce67923"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/upstream_heavy_v1/upstream_snapshot/skilltrain/prompts.py",
+      "sha256": "bae747e4aac2740bffb31f90099475d87191a52ec32f94ffb50ee2d4a24ddaa8"
+    },
+    {
+      "path": "evaluations/flash_three_libraries_20261130/private/upstream_heavy_v1/upstream_snapshot/skilltrain/workflows/s1_diffuse.py",
+      "sha256": "808b06ba3a9eb259dec863de75a9f4a551346fa7cf6e740c0c277f185a3db3e0"
+    },
+    {
+      "path": "evaluations/heldout_ab_20261126/private/config.json",
+      "sha256": "97224b023cf8e15fba9b12a2a7c3c420e1e45bb45d610b129a4ce574d8662687"
+    },
+    {
+      "path": "prompts/compare.txt",
+      "sha256": "a8db0281961689346966f16f9b87c02389a048ec83c1e9e6fc0fa20330de8c8f"
+    },
+    {
+      "path": "prompts/compare_batch.txt",
+      "sha256": "37f255de14011de679510627f00a3927ced660d23b4da83ac2dfd334abb40138"
+    },
+    {
+      "path": "prompts/outline.txt",
+      "sha256": "30b35ef032ea36f9ed28cf1481c4dd0be9dba31af96e474be9df23ed4c5eba56"
+    },
+    {
+      "path": "prompts/reconstruct.txt",
+      "sha256": "606065b8cf3aab175aa8d6bb82b532dfbe9a163f9dbd9cb579a66fc5aa28e56c"
+    },
+    {
+      "path": "prompts/reduce_batch.txt",
+      "sha256": "ab0e966c42fa0e88ab04a0c83e9fdcfbc0a7b6b31f47568fd4f822b8c0ccb3c8"
+    },
+    {
+      "path": "prompts/reduce_work.txt",
+      "sha256": "5a705ace817069e1f415f925b6d4b8e12ce5dcf3c66085f2390d77eb4d1ba5aa"
+    },
+    {
+      "path": "prompts/route.txt",
+      "sha256": "249197852ffd1cd9140e16fcb5e8141ad4e22ec81d418213311906bec5139b64"
+    },
+    {
+      "path": "prompts/route_ids_v3.txt",
+      "sha256": "8f5ab0773421a9e6e65bf25ca8b4f155d874c34cdf5f67aa956aac075337a00c"
+    },
+    {
+      "path": "prompts/update.txt",
+      "sha256": "30554955c33be3d7b462975a2219cc04320a0950f190b46e979cd9a422462c8a"
+    },
+    {
+      "path": "reports/skill_training_20261201/build_academic_figures.py",
+      "sha256": "1513d3dfe66828d7750a405c043dea4e520be7b5e70e1f5a56a2157360117a86"
+    },
+    {
+      "path": "reports/skill_training_20261201/build_academic_pdf.py",
+      "sha256": "20d2fba4bf08f1a7a009aca2044055d2805802cb2b28434abbaadacb57581040"
+    },
+    {
+      "path": "reports/skill_training_20261201/build_analysis.py",
+      "sha256": "2ab710035c3d3526a2c711f09cb9fbbdd9ca94a924ba064e0c8c61b944dbcacf"
+    },
+    {
+      "path": "reports/skill_training_20261201/update_experiment1_votes.py",
+      "sha256": "853c2e52e19f4061167dbab45b59ccc6113491380c7badbc11774f0e28a21dcf"
+    },
+    {
+      "path": "reports/skill_training_20261201/交付索引.md",
+      "sha256": "c1cdd7b458fba7788a4834db20bd7bdbfa4a68f1ae26b860b930384f41b3f754"
+    },
+    {
+      "path": "reports/skill_training_20261201/实验报告.md",
+      "sha256": "e8d090b06a050bb2e5cd37765af6f3714fb21cfe9fe20bff41d9d21f7745a758"
+    },
+    {
+      "path": "runs/five_rounds/config.json",
+      "sha256": "a1f3d6063b6167d8a6d9ea526eb61f84f8576e6d1d74ab6d3f0ddd1c2af9d734"
+    },
+    {
+      "path": "runs/five_rounds_v2/adapter_snapshot.py",
+      "sha256": "43ee8ea09bc063ed1e7271b2cc2b1bb3388d5dc910c2ae381f3aa81983edc20c"
+    },
+    {
+      "path": "runs/five_rounds_v2/adapter_snapshot_final.py",
+      "sha256": "526ca7da2e5f8073ae533b6cfa0692710bd4b6df85fac8c4ba3c985c2290645f"
+    },
+    {
+      "path": "runs/five_rounds_v2/config.json",
+      "sha256": "b0fb2cb0695ba2afb1bb77a423494d91a6f05dcca4350996d41a207663d21358"
+    },
+    {
+      "path": "runs/five_rounds_v2/adapter_revisions/direct_https.py",
+      "sha256": "7615e962288d99bb7a1d8c5dcd5f1c1e4f7d54973b885fa595c86dc0c41ac08c"
+    },
+    {
+      "path": "runs/five_rounds_v2/adapter_revisions/fact_label_and_span_repair.py",
+      "sha256": "369bee88824783de5d498fd4971b4aeeecef0f27afdd902f165a293308543a7b"
+    },
+    {
+      "path": "runs/five_rounds_v2/adapter_revisions/field_evidence_selection.py",
+      "sha256": "8a40a0095d1be2203c63fba18dc4beb4b1e83ae58b105a8aa351592bf72200ca"
+    },
+    {
+      "path": "runs/five_rounds_v2/adapter_revisions/literal_evidence_selection.py",
+      "sha256": "7bbf0fc662b11029c8b1a5fd7c28b045d34e3d912ec911480fab3eef588d4292"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/01_craft_elements/action_and_props.md",
+      "sha256": "7910edeb149609711fed06b7916442b53c8fd87ac890d3720f0d6da3535dc31c"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/01_craft_elements/character_voice.md",
+      "sha256": "b67bef758ccb3c11bdbdf6e197234bf50130b0ae8553e1d5261e9569a993662b"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/01_craft_elements/colloquial_dialogue.md",
+      "sha256": "1df35efb130e3003660dbf4991ed68117227735bc4e0724e34602d1f72c19467"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/01_craft_elements/conflict_escalation.md",
+      "sha256": "646931c380be626e72635040dbbc4d79d3503ba64a6370e86a79d6f0f718b8b8"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/01_craft_elements/information_release.md",
+      "sha256": "3c9df0a652f5c450a6c79ce2f2a1a69fc40d0e0bf426b0806a01a5e01e2ae287"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/01_craft_elements/subtext.md",
+      "sha256": "f8976cbab6e7447edb69399f735226611ebabe22ec1f380d4d3128a13f19fd39"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/02_genre_specifics/campus_conflict_dialogue.md",
+      "sha256": "b9df2637648ba4ea67622d797ce6d3c92f9ad5a05231f1219df001b92fe7df17"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/02_genre_specifics/child_perspective_family_power.md",
+      "sha256": "cf581c57d4d86b23d6615f1ab3d80dc26df0f51929672605956143935c1a5e05"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/02_genre_specifics/clan_expulsion_symbol.md",
+      "sha256": "5072764b7113bb7e54e647212967de9ad7acc5ed939c8524909102ab34165720"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/02_genre_specifics/colloquial_vulgarity_marker.md",
+      "sha256": "12bd1bd4151360b06f068d950920bcde2b11d0fd50f70d79b33606aaf31de930"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/02_genre_specifics/dependent_child_labor_exchange.md",
+      "sha256": "aa4d7a00b1815e9e78f40a8684a4268a82283d91a93f43bb4703282292eb0e63"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/02_genre_specifics/family_ethics_debt_account.md",
+      "sha256": "a62f7a0256ded7ac03b94781810ebb90eef49b61b6bb251f0a2096c3d0e9a642"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/02_genre_specifics/family_humor_defuse.md",
+      "sha256": "1c1f8704e7c33d78eaa6d0171cfc274ac7d6618c7a9b4c6287210a7615509337"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/02_genre_specifics/inner_monologue_emotional_climax.md",
+      "sha256": "e6deea45f82248865533547f6be778489e93c078b7655bb3722e132bbc69a766"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/02_genre_specifics/neighbor_old_ties_witness.md",
+      "sha256": "b11d9bb617aba4b18db9cb19d31530937be62dd9d646a64f59428c30ba33a16f"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/02_genre_specifics/poverty_verb_omission.md",
+      "sha256": "55a050dabdaf6601b20597e305aae1b15973fa5ff9c7c2e95dcad27b7f640ece"
+    },
+    {
+      "path": "runs/five_rounds_v2/memory/02_genre_specifics/stepmother_birthmother_hostility.md",
+      "sha256": "db92b7f38a0ef93fde2f03bfbc323ed6599f062837de6054196b41c31d364104"
+    },
+    {
+      "path": "runs/five_rounds_v2/prompt_snapshot/compare.txt",
+      "sha256": "a8db0281961689346966f16f9b87c02389a048ec83c1e9e6fc0fa20330de8c8f"
+    },
+    {
+      "path": "runs/five_rounds_v2/prompt_snapshot/compare_batch.txt",
+      "sha256": "37f255de14011de679510627f00a3927ced660d23b4da83ac2dfd334abb40138"
+    },
+    {
+      "path": "runs/five_rounds_v2/prompt_snapshot/outline.txt",
+      "sha256": "30b35ef032ea36f9ed28cf1481c4dd0be9dba31af96e474be9df23ed4c5eba56"
+    },
+    {
+      "path": "runs/five_rounds_v2/prompt_snapshot/reconstruct.txt",
+      "sha256": "606065b8cf3aab175aa8d6bb82b532dfbe9a163f9dbd9cb579a66fc5aa28e56c"
+    },
+    {
+      "path": "runs/five_rounds_v2/prompt_snapshot/reduce_batch.txt",
+      "sha256": "ab0e966c42fa0e88ab04a0c83e9fdcfbc0a7b6b31f47568fd4f822b8c0ccb3c8"
+    },
+    {
+      "path": "runs/five_rounds_v2/prompt_snapshot/reduce_work.txt",
+      "sha256": "5a705ace817069e1f415f925b6d4b8e12ce5dcf3c66085f2390d77eb4d1ba5aa"
+    },
+    {
+      "path": "runs/five_rounds_v2/prompt_snapshot/route.txt",
+      "sha256": "249197852ffd1cd9140e16fcb5e8141ad4e22ec81d418213311906bec5139b64"
+    },
+    {
+      "path": "runs/five_rounds_v2/prompt_snapshot/update.txt",
+      "sha256": "30554955c33be3d7b462975a2219cc04320a0950f190b46e979cd9a422462c8a"
+    },
+    {
+      "path": "runs/pilot_initial/config.json",
+      "sha256": "a6cc3ec9efa71fc67db01e5ee5091c0ae221b80832ff1f24571760977c6916a5"
+    },
+    {
+      "path": "runs/pilot_refined/config.json",
+      "sha256": "a1f3d6063b6167d8a6d9ea526eb61f84f8576e6d1d74ab6d3f0ddd1c2af9d734"
+    },
+    {
+      "path": "upstream/skill-training-main/.gitignore",
+      "sha256": "0aa5a618dbd36eb06efdfe68cc5275b8aaa9c496f151cf77f2d4b9473683a94a"
+    },
+    {
+      "path": "upstream/skill-training-main/LICENSE",
+      "sha256": "c922c6448473b8705b317d273214d9a43729c80f940cadcd2ee0caaff7ac6a29"
+    },
+    {
+      "path": "upstream/skill-training-main/pyproject.toml",
+      "sha256": "fa2fdaa1a36824ab4e93cab3281561bd506bbe62cfead17d631fb49ec2f6bab6"
+    },
+    {
+      "path": "upstream/skill-training-main/README.md",
+      "sha256": "7a0737bc9d7a0b988e8920d4a116e3b67ccae73dee0ddb565909bbd2722c7ccf"
+    },
+    {
+      "path": "upstream/skill-training-main/README.zh-CN.md",
+      "sha256": "112d8937bbbee0a90239167d5e1e95b6c70462951844b250618ff33d025201ea"
+    },
+    {
+      "path": "upstream/skill-training-main/.github/workflows/test.yml",
+      "sha256": "6a857b74e1c295d7151066f0e016cb30ca55f85327c90ea87ab66ca012d47536"
+    },
+    {
+      "path": "upstream/skill-training-main/data/get_example.sh",
+      "sha256": "88f5a0a1157a22313b40b463a6bc186748b86f62f50c5196989b68dfb869387c"
+    },
+    {
+      "path": "upstream/skill-training-main/data/README.md",
+      "sha256": "712a9c7cd58f2e39e62c9030103aea30fa315866abc7c0cb809eac81fbdeb94d"
+    },
+    {
+      "path": "upstream/skill-training-main/docs/guide.md",
+      "sha256": "77886396fa9599eb902630b3b5239f907b678f02a11a29c0fdb477a350262647"
+    },
+    {
+      "path": "upstream/skill-training-main/docs/guide.zh-CN.md",
+      "sha256": "87caa1dbad8440f1d8da811359e7a9fe9b19d18171dc61122cb4f32b9f9842c5"
+    },
+    {
+      "path": "upstream/skill-training-main/docs/assets/framework.png",
+      "sha256": "0d3ae1d74c72c02de6525d3c7058467daf28dca2917dad4a5c381d5c8058a1d5"
+    },
+    {
+      "path": "upstream/skill-training-main/docs/assets/README.md",
+      "sha256": "2bd863c0b55ddad3c28e98085db3dc7fdd0a7b391a9ef8af0d13d3ae6c885098"
+    },
+    {
+      "path": "upstream/skill-training-main/docs/assets/teaser.gif",
+      "sha256": "48212e2ee0a9fff3141772f1a00f94854f58495e20db53803aecd8971bbaf52e"
+    },
+    {
+      "path": "upstream/skill-training-main/docs/assets/training-curve.png",
+      "sha256": "543ee32c878175416a3747502f9412f1156ee80cdf41f56305cc9255eb28424f"
+    },
+    {
+      "path": "upstream/skill-training-main/docs/assets/transfer.png",
+      "sha256": "3971eddd8cdc93fc468b9b3fd52dd01eecd1f889e78a6c42fb45450065249a6b"
+    },
+    {
+      "path": "upstream/skill-training-main/prompts/backward.md",
+      "sha256": "fdca9630bf9f3b9b10b95c17e036b2f29803474a022f19014c2c21e52c1a9370"
+    },
+    {
+      "path": "upstream/skill-training-main/prompts/diffuse_heavy.md",
+      "sha256": "eb5628e7c43926625e2d8eb7da9b93d0518b352cbb93f901bf111dc00ffaae1c"
+    },
+    {
+      "path": "upstream/skill-training-main/prompts/diffuse_light.md",
+      "sha256": "49d5e8ed044e58470fb7d23d998cfac968b4cf87ff7c2e3c24e3790afe692850"
+    },
+    {
+      "path": "upstream/skill-training-main/prompts/forward.md",
+      "sha256": "a9adb3e1b44480309c7e380898b8269ac4e1e6454eb9a5ff24a3d77fd7bebc60"
+    },
+    {
+      "path": "upstream/skill-training-main/prompts/loss.md",
+      "sha256": "5d2f77e3de7031e2e743e4c026bbe48ee164ea2f9130556f6ce08c8fcebac9a5"
+    },
+    {
+      "path": "upstream/skill-training-main/prompts/memory_policy.md",
+      "sha256": "46fa5c8313e86f4eab744a47b0755e479eafaff68639377f02a050adcc7d1cff"
+    },
+    {
+      "path": "upstream/skill-training-main/prompts/reduce.md",
+      "sha256": "9f1d37b116b1d0e57b8e6b868fb5dcc01e34c4ab08aa29866eecd860b4853aa7"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/agent.py",
+      "sha256": "7154ae5b2917523cf6c0258a715c309aeebacc062275371f37f9694ec957cf1d"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/dataset.py",
+      "sha256": "0b6b9065738c3198e39a7a1ee3ec247ab1ff8aef7852b7d5097ebb2d29062b32"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/memory.py",
+      "sha256": "e41719c5c5281048bd0e3e74ca9fd53e80f9440dcbca5a757826a76192db3d85"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/prompts.py",
+      "sha256": "bae747e4aac2740bffb31f90099475d87191a52ec32f94ffb50ee2d4a24ddaa8"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/run.py",
+      "sha256": "0d2b39c29cfd59a6780f94b57cc50b56413c5c2d96ae5d0d84b725527057eeb3"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/trajectory.py",
+      "sha256": "3fb6383a6f833559f02ff18cf77474c5379be5e84ebf4966b633068852fcb73f"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/__init__.py",
+      "sha256": "8537316bfdf2a5f24b546aaf3af55fb55eb2a4b7ef1eac22b03678d76f920643"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/__main__.py",
+      "sha256": "62f6a01dccd28d184950d4a99f1a9a68d03cd04d0185f1aca2c8a722ac0a1f7e"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/workflows/s0_prepare_data.py",
+      "sha256": "a70e223e56a4cff9fbee58935df8fe43b6e5ce736c538bf8265a663fbfb7cda5"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/workflows/s1_diffuse.py",
+      "sha256": "808b06ba3a9eb259dec863de75a9f4a551346fa7cf6e740c0c277f185a3db3e0"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/workflows/s2_forward.py",
+      "sha256": "5806c3bcbaa2718e7ec87243ed0b224a944ef039e28bcd0ce0edb4e1c219dafe"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/workflows/s3_loss.py",
+      "sha256": "d5ad08bef4bbfb2f67c114e602d43572bd03d452ead3be63b5dabd0bcc9aa13a"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/workflows/s4_backward.py",
+      "sha256": "a772c70d99d339ad3ddd2245c7e8687bae72be3f34ca3c50b52b9172069a3605"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/workflows/s5_train.py",
+      "sha256": "5ad923d062f5d61294da0a3a097f8a4522ed1a1ab2a843edef02d73fd6cc0f0d"
+    },
+    {
+      "path": "upstream/skill-training-main/skilltrain/workflows/__init__.py",
+      "sha256": "d20112a220b8138a3896774ae81af054d2044412ea47288452fb36cd9a5f8246"
+    },
+    {
+      "path": "upstream/skill-training-main/tests/test_cli.py",
+      "sha256": "8406f0a1e492b1987a8efa5001455461aa670ea40c3647336311b8dda9234468"
+    },
+    {
+      "path": "upstream/skill-training-main/tests/test_offline.py",
+      "sha256": "1a7c025ce59645c11eb02efeff33ac54c873a16e120da6fa086e73a6461e83fc"
+    },
+    {
+      "path": "versions/before_approved_plan/PLAN.md",
+      "sha256": "f83640f2adb102084e36801fc065e0e851408d44b406bd5f750594f3fe087d1d"
+    },
+    {
+      "path": "versions/before_approved_plan/README.md",
+      "sha256": "91f3c46f61c5aad1578f9146d10155ed039dd48ef115d5e27100c8a5ad5bda5d"
+    },
+    {
+      "path": "versions/before_approved_plan/train_deepseek.py",
+      "sha256": "f30bca72e816eb79e30909ea19d5001f6b58d801feff6af0a3d20a4b969317ed"
+    },
+    {
+      "path": "versions/before_approved_plan/prompts/compare.txt",
+      "sha256": "a8db0281961689346966f16f9b87c02389a048ec83c1e9e6fc0fa20330de8c8f"
+    },
+    {
+      "path": "versions/before_approved_plan/prompts/outline.txt",
+      "sha256": "30b35ef032ea36f9ed28cf1481c4dd0be9dba31af96e474be9df23ed4c5eba56"
+    },
+    {
+      "path": "versions/before_approved_plan/prompts/reconstruct.txt",
+      "sha256": "4b364f234eee13c02cd4c20e700a1251f0fa9d18964b019da1d27234c37aac3f"
+    },
+    {
+      "path": "versions/before_approved_plan/prompts/reduce_batch.txt",
+      "sha256": "ab0e966c42fa0e88ab04a0c83e9fdcfbc0a7b6b31f47568fd4f822b8c0ccb3c8"
+    },
+    {
+      "path": "versions/before_approved_plan/prompts/reduce_work.txt",
+      "sha256": "5a705ace817069e1f415f925b6d4b8e12ce5dcf3c66085f2390d77eb4d1ba5aa"
+    },
+    {
+      "path": "versions/before_approved_plan/prompts/route.txt",
+      "sha256": "e8a4bca77e881093be072bdd994c1327070dc14b8eea29e887d43480fd936f93"
+    },
+    {
+      "path": "versions/before_approved_plan/prompts/update.txt",
+      "sha256": "f1a44ea5828156cb84c065e1e361ebb8a7eb146331d6e557c5eb33ddffaa4d69"
+    }
+  ]
+}

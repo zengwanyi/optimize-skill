@@ -1,0 +1,153 @@
+{
+  "model": "deepseek-v4-pro",
+  "thinking": "disabled",
+  "temperature": 0.7,
+  "max_tokens_per_request": 12000,
+  "batch_size": 3,
+  "context_limit_tokens": 200000,
+  "test_only": true,
+  "library_commit": "04f99f2ded16451087769f0a2ce327aa8f58311a",
+  "library_hashes": {
+    "01_craft_elements/action_and_props.md": "7910edeb149609711fed06b7916442b53c8fd87ac890d3720f0d6da3535dc31c",
+    "01_craft_elements/character_voice.md": "b67bef758ccb3c11bdbdf6e197234bf50130b0ae8553e1d5261e9569a993662b",
+    "01_craft_elements/colloquial_dialogue.md": "1df35efb130e3003660dbf4991ed68117227735bc4e0724e34602d1f72c19467",
+    "01_craft_elements/conflict_escalation.md": "646931c380be626e72635040dbbc4d79d3503ba64a6370e86a79d6f0f718b8b8",
+    "01_craft_elements/information_release.md": "3c9df0a652f5c450a6c79ce2f2a1a69fc40d0e0bf426b0806a01a5e01e2ae287",
+    "01_craft_elements/subtext.md": "f8976cbab6e7447edb69399f735226611ebabe22ec1f380d4d3128a13f19fd39",
+    "02_genre_specifics/campus_conflict_dialogue.md": "b9df2637648ba4ea67622d797ce6d3c92f9ad5a05231f1219df001b92fe7df17",
+    "02_genre_specifics/child_perspective_family_power.md": "cf581c57d4d86b23d6615f1ab3d80dc26df0f51929672605956143935c1a5e05",
+    "02_genre_specifics/clan_expulsion_symbol.md": "5072764b7113bb7e54e647212967de9ad7acc5ed939c8524909102ab34165720",
+    "02_genre_specifics/colloquial_vulgarity_marker.md": "12bd1bd4151360b06f068d950920bcde2b11d0fd50f70d79b33606aaf31de930",
+    "02_genre_specifics/dependent_child_labor_exchange.md": "aa4d7a00b1815e9e78f40a8684a4268a82283d91a93f43bb4703282292eb0e63",
+    "02_genre_specifics/family_ethics_debt_account.md": "a62f7a0256ded7ac03b94781810ebb90eef49b61b6bb251f0a2096c3d0e9a642",
+    "02_genre_specifics/family_humor_defuse.md": "1c1f8704e7c33d78eaa6d0171cfc274ac7d6618c7a9b4c6287210a7615509337",
+    "02_genre_specifics/inner_monologue_emotional_climax.md": "e6deea45f82248865533547f6be778489e93c078b7655bb3722e132bbc69a766",
+    "02_genre_specifics/neighbor_old_ties_witness.md": "b11d9bb617aba4b18db9cb19d31530937be62dd9d646a64f59428c30ba33a16f",
+    "02_genre_specifics/poverty_verb_omission.md": "55a050dabdaf6601b20597e305aae1b15973fa5ff9c7c2e95dcad27b7f640ece",
+    "02_genre_specifics/stepmother_birthmother_hostility.md": "db92b7f38a0ef93fde2f03bfbc323ed6599f062837de6054196b41c31d364104"
+  },
+  "protocol_sha256": "d0fd7ce483defabf184abb9078c3dd49934211de0c3215f1acc9078cd8c6d7f0",
+  "works": [
+    {
+      "title": "家的真谛",
+      "episode_count": 10,
+      "source": "D:\\Desktop\\剧本\\家的真谛_1-10集_S本_20260917-143416.docx",
+      "source_sha256": "b7d189f27d16f8f2a1cc00cdd9a9561bd16c238bb2426271429262f2a8326ec3",
+      "episodes": [
+        {
+          "episode": 1,
+          "sha256": "c45b9b0c8d5c704aa1faad54f3c8666ace8c1e0cdc4878f93f4ae7d71fec9905",
+          "characters": 2517
+        },
+        {
+          "episode": 2,
+          "sha256": "ba7c195d9c110630ec9a5ef77c70b0517dd912b89a7dbf7002688173bc9987d1",
+          "characters": 414
+        },
+        {
+          "episode": 3,
+          "sha256": "67004d5b7657cbe1c231d03711263af9075bbb93ac80c2f4de79d7714e73ce1c",
+          "characters": 862
+        },
+        {
+          "episode": 4,
+          "sha256": "622f2365bd9330998395cdafc5780b04726cdddffd1923a0e85d072de6b13c46",
+          "characters": 506
+        },
+        {
+          "episode": 5,
+          "sha256": "313b60050a16d4269643d4b2b9637682936d72cb8fc4bf47ddd6db0c96b5b742",
+          "characters": 431
+        },
+        {
+          "episode": 6,
+          "sha256": "58dbd37b2cfafef60e7c80ae5b22010d2185fea20ed18eeec9a557c12c86883a",
+          "characters": 665
+        },
+        {
+          "episode": 7,
+          "sha256": "768c9b0d3a94a4e9d5852eae1d14209d2ef8839f23aa436e07e3119aa868e8fa",
+          "characters": 558
+        },
+        {
+          "episode": 8,
+          "sha256": "42d271a026bf08e4e7d49b1e5a525303c28238bb7809877b6f20da7f8d5de0ee",
+          "characters": 484
+        },
+        {
+          "episode": 9,
+          "sha256": "aaa832031b47ea6a34c0e8309da4fa0d84b2fc4587f152a6f43ee91dcfc10281",
+          "characters": 679
+        },
+        {
+          "episode": 10,
+          "sha256": "40e0543281ba19a6e9c60c91ba5b15b5984946da4b41a4f87c6f8e4f18896fe1",
+          "characters": 916
+        }
+      ]
+    },
+    {
+      "title": "东北婆婆，笑护全家",
+      "episode_count": 10,
+      "source": "D:\\Desktop\\剧本\\东北婆婆，笑护全家_1-10集_S本_20260930-211226.docx",
+      "source_sha256": "cb1b34e55c0a025b0a354b1a3f15c5d4e28af0b8b967e3077105e533bddc3cd1",
+      "episodes": [
+        {
+          "episode": 1,
+          "sha256": "e1f685bb00be43d16bf1300e70c5b5c25704ceda9f7e54aeb914a44cecfca3d7",
+          "characters": 1798
+        },
+        {
+          "episode": 2,
+          "sha256": "21064b199c42bc88b89756faec16d959b6fd9a5b832b7c23bab151eb097b3d8e",
+          "characters": 158
+        },
+        {
+          "episode": 3,
+          "sha256": "df2eefe11429326aadebf5a9ecc981dca4cdf793bb40742b8d092ba90b54c90a",
+          "characters": 844
+        },
+        {
+          "episode": 4,
+          "sha256": "b0dbcbd516fbdb479a03fe9e9e911528f420cb00d1e3c0278eb294b6f108590f",
+          "characters": 1185
+        },
+        {
+          "episode": 5,
+          "sha256": "cf57deda0b70cc5fbdca20d9f20f3716ecab29f826cdc5f70b0508abc816ea21",
+          "characters": 1336
+        },
+        {
+          "episode": 6,
+          "sha256": "fce8ff032fe7651cc4ffb5c8c77c79a2e33f02b83d53156c358147145ed4b5a5",
+          "characters": 1065
+        },
+        {
+          "episode": 7,
+          "sha256": "3bbbc60cc0279b4aa26351f3752d1ec0fb8e1cb5eaf9d53199f5f1162a5a13c0",
+          "characters": 1392
+        },
+        {
+          "episode": 8,
+          "sha256": "fb13d1e5d9fd81b0a92f1cc1a991ed79de653636ae1b805490dc007ae71cfc67",
+          "characters": 791
+        },
+        {
+          "episode": 9,
+          "sha256": "aebceb5d8027e688c4a5a30ed082eee412993da6734ec435f91cb3b80207bccd",
+          "characters": 1437
+        },
+        {
+          "episode": 10,
+          "sha256": "9dd4587efabe7aa37e579b99b8d69aaa0af924ca4221f145d0c4c441ddf3a2fb",
+          "characters": 1165
+        }
+      ]
+    }
+  ],
+  "prompt_hashes": {
+    "outline.txt": "30b35ef032ea36f9ed28cf1481c4dd0be9dba31af96e474be9df23ed4c5eba56",
+    "reconstruct.txt": "606065b8cf3aab175aa8d6bb82b532dfbe9a163f9dbd9cb579a66fc5aa28e56c",
+    "route.txt": "249197852ffd1cd9140e16fcb5e8141ad4e22ec81d418213311906bec5139b64"
+  }
+}

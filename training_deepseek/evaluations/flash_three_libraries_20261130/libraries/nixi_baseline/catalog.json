@@ -1,0 +1,170 @@
+[
+  {
+    "id": "SC-bb3bdd47873f0834",
+    "path": "00_general_rules/scene-heading-filmability.md",
+    "description": "适用于所有剧本写作任务，用于检查场景标题、时间标记与出场人物栏是否可执行、可拍。不涉及情节取舍、对白写法与悬念设计。",
+    "mandatory": true,
+    "sha256": "68eafd93a90078198724e9db9573e3a756ba262fc8c8cba7da78db44148651b5"
+  },
+  {
+    "id": "SC-0d110393a6fbb859",
+    "path": "00_general_rules/story-fidelity.md",
+    "description": "适用于所有根据大纲改编剧本的任务，用于核对情节忠实、事实落地与跨集连续性。不适用于无大纲的原创剧本；不涉及镜头调度与场景标题格式。",
+    "mandatory": true,
+    "sha256": "67eabbc76f25c72b0401dab6a409638677c7524f512236568c6e59311b54e06f"
+  },
+  {
+    "id": "SC-5d06f718c3916591",
+    "path": "01_craft_elements/actionable-action-lines.md",
+    "description": "当需要写动作行或人物反应时使用，适用于情绪转折、冲突升级、人物表态等任何以画面推进的段落。不适用于纯信息交代（如字幕、旁白说明）或已可拍摄的纯对白。",
+    "mandatory": false,
+    "sha256": "69036f7f4c22b9cdc59d6de6069d39fbd556714b62da748ac70dfc88cbdd0e22"
+  },
+  {
+    "id": "SC-e78869aeb415b1fd",
+    "path": "01_craft_elements/boundary-statement-line.md",
+    "description": "当人物做出划界、拒绝、断关系等决定、需要一句明确回应的场次使用。不适用于对方已彻底无话可说、只需沉默收尾的场合。",
+    "mandatory": false,
+    "sha256": "b95a1fb37bcdb09650f326e5d8e2aaf13d83346e257b6c2042708a68dc4d205e"
+  },
+  {
+    "id": "SC-5eb01285a84cdd93",
+    "path": "01_craft_elements/camera-continuity-blocking.md",
+    "description": "当一场戏里人物连续移动、同一段动作包含多个信息点时使用，如进门—查看衣柜—看相框，或起身—离席。不适用于单一位置的静态对白场景。",
+    "mandatory": false,
+    "sha256": "166193b96375a421db8824a1e46c28426740ed83f0a4f7d71f799870ee1c74e8"
+  },
+  {
+    "id": "SC-c305ec70c2d28dd0",
+    "path": "01_craft_elements/comeback-opponent-collapse-stages.md",
+    "description": "逆袭题材专用。当昔日压制主角的一方被揭穿、被质问或被当众翻盘、需要一层层崩塌时使用。适用于逆袭线中反派的败相展开与围观者反应的场面，不适用于主角自身受挫的反应，也不适用于反派抢先反击或立刻离场的场次。",
+    "mandatory": false,
+    "sha256": "eaf528bd88f5d4a0afb0849c7f5eb40219f68f316ce96812bdfcee3af7ddddef"
+  },
+  {
+    "id": "SC-674a81c7b8d6ad54",
+    "path": "01_craft_elements/comeback-pressure-to-counter.md",
+    "description": "逆袭题材专用。当被打压的主角要在众人面前开口反击、澄清、翻盘之前使用，如当场被群体议论、被亲属围攻、被同事或合伙人定性。适用于逆袭线中需要先积累共识压力再让反击落地的场面，不适用于一对一私下对质，也不适用于主角主动发难的场次。",
+    "mandatory": false,
+    "sha256": "af2be3aa5ff19ddcdcb4d7174778e89bfc5531d7e544a06e55135eb719785886"
+  },
+  {
+    "id": "SC-9a85c7754a6929f7",
+    "path": "01_craft_elements/concrete-detail-dialogue.md",
+    "description": "当对白需要承载控诉、回忆、比较或情绪冲击时使用。适用于角色清算旧账、争取同情、反击指责等场面。不适用于只传递事实信息的交代性对白（如地址、诊断、指令）。",
+    "mandatory": false,
+    "sha256": "2a518927dc82375900647fb1387310b38ceb4bba1d95861fb564c5b2caa1c2f5"
+  },
+  {
+    "id": "SC-4a3ab49a23a3f4af",
+    "path": "01_craft_elements/conflict-dialogue-rally.md",
+    "description": "用于争执、议价、谈判、逼问等正面对抗场景，需要几句台词来回交锋时读取。也适用于众口一词施压、群像围攻的场面。不用于交代信息、铺陈背景或单方面的独白段落。",
+    "mandatory": false,
+    "sha256": "772ae3281a080c852e85c114faa867a1707d443d6e77fc9fbb836db2943fb410"
+  },
+  {
+    "id": "SC-89edf14d4b159a46",
+    "path": "01_craft_elements/layered-reaction-progression.md",
+    "description": "当人物被揭穿、被质问、被剥夺辩解机会或听到致命消息、需要一层层崩塌时使用；也用于把“惊讶、犹豫、愤怒”这类情绪转成可拍序列。不适用于抢先反击或立刻离场的场次。",
+    "mandatory": false,
+    "sha256": "238d298691309b5f22b462c2836c141f334b0c40a26eaebc6aa06336c68f988b"
+  },
+  {
+    "id": "SC-c73b692fbb3fb2bf",
+    "path": "01_craft_elements/on-screen-text-cards.md",
+    "description": "当剧本需要交代分数、通知书、告示、派工单、聊天记录、名单等写有文字的道具信息时使用。适用于信息以物证或界面形式出现、需要观众直接读到、或作为证据当众出示的场面。不适用于人物口头讲述事实、无需画面文字的对白段。",
+    "mandatory": false,
+    "sha256": "28dcc876f366f105dffd6c5509b0cf9cf03145e504586927b442038efcedf184"
+  },
+  {
+    "id": "SC-2cadc2686939f8e2",
+    "path": "01_craft_elements/pressure-before-counterattack.md",
+    "description": "当主角或关键人物要在众人面前开口反击、澄清、翻盘之前使用，如当场被群体议论、被亲属围攻、被同事定性。适用于需要先积累共识压力再让反击落地的场面。不适用于一对一私下对质，也不适用于主角主动发难的场次。",
+    "mandatory": false,
+    "sha256": "0b50346eeed1371f8604866e94fc6d7ec0cf7d7337ac4c4c7b9f2b143fe8e9b1"
+  },
+  {
+    "id": "SC-a3cd3b245e25a434",
+    "path": "01_craft_elements/prop-offer-refusal.md",
+    "description": "当一场戏以递送物品表达善意、被对方婉拒，或一方认出对方物品背后的信息时使用，如送饭、送礼、还物、认出礼物。不适用于接纳、收下或抢夺物品的场面。",
+    "mandatory": false,
+    "sha256": "29c5d7f53c0388bc4a1286a27eac71b91dcb58c0416d4ceccbe4e9367c14c2b8"
+  },
+  {
+    "id": "SC-3f0e026fb1de2469",
+    "path": "01_craft_elements/question-line-endings.md",
+    "description": "当一集或一场戏需要以留白、悬置方式收束、让观众追看下一集时使用，如质问、反问、未答之问收尾。不适用于需要明确宣战、反转落地或已给出结论的收尾场。",
+    "mandatory": false,
+    "sha256": "6452b9210d1a53d60ddc1fb02183e4e32f83d11eb72b92d40e66d4c68733fdd3"
+  },
+  {
+    "id": "SC-44f057adb293fbf4",
+    "path": "01_craft_elements/reversal-anchor-setup.md",
+    "description": "当某个人物后面要当场改口、翻供、否认自己说过的话时使用，如老板改口称从前夸奖只是客气、证人推翻先前证词。适用于需要为“改口”预埋对照锚点的场面。不适用于从头到尾立场一致的人物，也不适用于无人记得旧话的孤立场景。",
+    "mandatory": false,
+    "sha256": "e831a67ad26d67c311db1b3a42402d35ef720cb5c6c84d54d6503cbc0c794e41"
+  },
+  {
+    "id": "SC-625e3551bb3473f1",
+    "path": "01_craft_elements/scene-beat-splitting.md",
+    "description": "当一集内容包含多个冲突事件、需要安排场次顺序、节拍密度与集尾钩子时使用。适用于改编剧情密集的章节、每集需多个功能节拍的短剧。不适用于单一场景的静态对话戏。",
+    "mandatory": false,
+    "sha256": "bd2896befd0e70e3e1012f33186361fa2397ab0ae7d83e9148506616bb03e71e"
+  },
+  {
+    "id": "SC-627ffb93b4c5ce17",
+    "path": "01_craft_elements/shootable-action-and-lens-beats.md",
+    "description": "当剧本几乎全靠对白推进、需要把情绪与态度转成可拍动作与镜头落点时使用，如争吵、摊牌、离席、被逐等场次。不适用于纯信息交代的旁白或字幕段落，也不适用于已动作充足的场次。",
+    "mandatory": false,
+    "sha256": "9c4731f097f4912c2806f8041d66d1c9b1a3959698cb35ac32b1637fb9d42565"
+  },
+  {
+    "id": "SC-08107dbeb7442a7a",
+    "path": "01_craft_elements/short-exchange-compression.md",
+    "description": "当一场劝说、谈判或解释戏台词轮次过多、有编剧腔倾向时使用，如劝人回归、当场辩白、条件交换、争执升级。不适用于信息交代为主的过场对白，也不适用于需要逐项对账的清算场面。",
+    "mandatory": false,
+    "sha256": "5f45b60315930db99b78c52da4231a3b2c70963f4b6809daa977c76efeb30db9"
+  },
+  {
+    "id": "SC-bf2597b4327d7884",
+    "path": "01_craft_elements/spoken-dialogue-exchange.md",
+    "description": "当对白由剧中人物唇枪舌剑、互相质问时使用，适用于争吵、对质、摊牌场面。不适用于交代事实、地址、指令等以传递信息为主的台词。",
+    "mandatory": false,
+    "sha256": "bcad9b1aea0d5e21ea61a7b1812eaa63dae53182ec0c40267d6b6e3122617218"
+  },
+  {
+    "id": "SC-f6de558f16364f3d",
+    "path": "01_craft_elements/understated-endings.md",
+    "description": "当输入要求以平静、留白、未解决的方式收束一集时使用，如逐项承认、沉默对视、停下话头。不适用于需要明确宣战或反转的结尾。",
+    "mandatory": false,
+    "sha256": "977896d7e972d2eb4eb55f16bdc2784271eb978adf14a065b573487d5d0c076d"
+  },
+  {
+    "id": "SC-d1c9f3ed3ceff858",
+    "path": "01_craft_elements/visual-anchor-objects.md",
+    "description": "当需要把情绪或信息转成画面、设计贯穿道具或关键揭示镜头时使用。适用于道具叙事、条目型信息承载、身份揭示、反讽镜头、空间侵占等场面。不适用于纯对白交锋且无可拍物的段落。",
+    "mandatory": false,
+    "sha256": "dd86c4cf9fa1a4e01fd286e9539ad5b90391f742756b1eba143ba25cac8884c0"
+  },
+  {
+    "id": "SC-fa1d0d63fba8fdd1",
+    "path": "02_genre_specifics/comeback-accounting-reset.md",
+    "description": "仅用于逆袭/回归类（comeback）主角被看轻后逐项对账、清算旧账、夺回价值归属的场面。不适用于甜宠和好、悬疑推理，也不适用于尚未积累委屈的早期段落。",
+    "mandatory": false,
+    "sha256": "fcc2f8e2dc99e04b757491753944de64bb0e33f14f5e01b24b8cddcdfd5c4aba"
+  },
+  {
+    "id": "SC-d0d1713005f34d89",
+    "path": "02_genre_specifics/comeback-reversal-and-exit.md",
+    "description": "仅用于逆袭/回归类（comeback）的权力反转与离场节点：赶人、退租、退婚、搬家、当众自证，以及被赶出旧居、清点旧物。不适用于甜宠、悬疑、职场日常，也不适用于尚未出现反转铺垫的段落。",
+    "mandatory": false,
+    "sha256": "b3851c594beae498a5a2054500843f0c428a26ccc49306a7ec0646378704aa27"
+  },
+  {
+    "id": "SC-b7700d11fea7f366",
+    "path": "02_genre_specifics/comeback-witness-and-finale.md",
+    "description": "仅用于逆袭/回归类（comeback）中信誉危机与旁观者作证、以及收尾集与尾声：饭桌重聚、旧人境况、口述往事与闪回收束。不适用于甜宠、悬疑、职场等其他类型，也不适用于故事中段的节奏段落。",
+    "mandatory": false,
+    "sha256": "b05fa76170cb8d4e65e5e5eb95b66d93919022c701be9434c7f501e28c0944f1"
+  }
+]

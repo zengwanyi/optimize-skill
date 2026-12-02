@@ -1,0 +1,16 @@
+{
+  "requested_model": "deepseek-flash-1017",
+  "endpoint": "https://api.teamorouter.com/v1/chat/completions",
+  "thinking": {
+    "type": "disabled"
+  },
+  "outline_workers": 8,
+  "served_checkpoint": "deepseek-v4.1-flash-2026-10-17",
+  "accepted_raw_model_ids": [
+    "deepseek-v4-1-flash-261017",
+    "deepseek-v4.1-flash-1017"
+  ],
+  "runner_sha256": "4ebf484050acfae9a5c6e7d63f39817f0b0528e0525961e72696c6fc667a3285",
+  "outline_prompt_sha256": "b2c30881dfefbdfd7c49708633e3ff2894d412df65b77a4a515144e710f82872",
+  "engine_sha256": "b9d0c5039413d30052037cf474384e28df3c85049653883d4a3315b58171c013"
+}

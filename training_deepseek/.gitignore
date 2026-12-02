@@ -1,0 +1,35 @@
+# Private inputs and request caches stay on the local machine.
+/calls/
+/data/
+/usage.json
+/.env
+/.env.*
+!/.env.example
+/checks/hook_pool/
+
+# Keep source snapshots, configurations and final cards from historical runs.
+!/runs/
+/runs/**
+!/runs/**/
+!/runs/**/*.py
+!/runs/**/config.json
+!/runs/**/prompt_snapshot/*.txt
+!/runs/**/memory/**/*.md
+
+# Keep evaluation source, configuration and the frozen library fixtures.
+/evaluations/**
+!/evaluations/**/
+!/evaluations/**/*.py
+!/evaluations/**/*config*.json
+!/evaluations/flash_three_libraries_20261130/libraries/**
+!/evaluations/flash_three_libraries_20261130/private/library_sources/**
+!/evaluations/flash_three_libraries_20261130/libraries_frozen_stage2.json
+!/evaluations/flash_three_libraries_20261130/来源清单.json
+!/evaluations/flash_three_libraries_20261130/测试配置_阶段1.json
+
+# Reports can be rebuilt from their scripts and local experiment results.
+/reports/**/analysis-output/
+/reports/**/qa-render/
+/reports/**/academic-build/
+__pycache__/
+*.pyc

@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "run": "runs/five_rounds_v2",
+  "completed_rounds": 5,
+  "source_episodes": 280,
+  "outlines": 280,
+  "scripts": 280,
+  "difference_reports": 280,
+  "skill_cards": 17,
+  "model": "deepseek-v4-pro",
+  "thinking": "disabled",
+  "codex_screenplay_evaluation": false,
+  "verification_passed": true,
+  "git_commits": 6,
+  "memory_commit": "04f99f2ded16451087769f0a2ce327aa8f58311a",
+  "finished_utc": "2026-11-26T02:18:38.141551+00:00",
+  "package": "D:\\Desktop\\剧本\\training_deepseek\\runs\\five_rounds_v2\\中文短剧技能库_五轮.zip"
+}

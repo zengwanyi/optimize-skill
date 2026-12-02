@@ -202,3 +202,6 @@ Code is released under the **[PolyForm Noncommercial License 1.0.0](LICENSE)**: 
 
 [NeurIPS 2026] [Learning to Commit](https://github.com/LearningToCommit/LearningToCommit) learns repository-specific coding skills from commit history, without updating model weights.
 
+## Chinese screenplay training with DeepSeek
+
+The full local screenplay training implementation is available in [`training_deepseek/`](training_deepseek/). See the [Chinese setup and source map](docs/deepseek-training.zh-CN.md) for training, evaluation, frozen skill libraries, and required local inputs.

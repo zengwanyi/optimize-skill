@@ -1,0 +1,18 @@
+{
+  "offline_unittest_command": "python -m unittest discover -s checks -p test_*.py",
+  "offline_tests_run": 30,
+  "failures": 0,
+  "errors": 0,
+  "skill_entry_validation": "passed with Python UTF-8 mode",
+  "unknown_ids_reject_entire_attempt": true,
+  "retry_budget_enforced": true,
+  "six_core_cards_verified_in_actual_mock_writer_payload": true,
+  "both_real_catalogs_resolved_without_missing_bodies": true,
+  "source_cards_accounted_for": 65,
+  "nixi_baseline_unchanged": true,
+  "source_archives_unchanged": true,
+  "prior_family_library_unchanged": true,
+  "previous_blind_review_files_unchanged": true,
+  "model_calls": 0,
+  "limitations": "离线模拟验证结构、完整性和载入；Flash实际选卡能力及剧本质量尚未测试。"
+}

@@ -202,3 +202,6 @@ skill-training/
 
 [NeurIPS 2026] [Learning to Commit](https://github.com/LearningToCommit/LearningToCommit) 从历史代码提交中学习项目特有的编程技能，同样不更新模型权重。
 
+## DeepSeek 中文剧本训练代码
+
+完整本地剧本训练代码位于 [`training_deepseek/`](training_deepseek/)，包含训练、技能库合并、Flash 对照实验、盲评和报告脚本。环境配置、入口和本地输入说明见[中文使用说明](docs/deepseek-training.zh-CN.md)。
