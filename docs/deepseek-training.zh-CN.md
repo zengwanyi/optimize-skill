@@ -1,5 +1,7 @@
 # 中文剧本 DeepSeek 训练代码
 
+2026-12-03起，当前入口的大纲、剧本及其余角色提示词按[中文短剧提示词配置](prompt-settings.zh-CN.md)运行，并适配screenplay的number/text返回格式。下文导入清单与原始检查结果记录的是导入时状态，历史快照保持原样。
+
 `training_deepseek/` 从本地剧本训练项目导入，保留全部 57 个 Python 源码文件及其原有目录结构，没有修改训练逻辑。它独立于仓库根目录的 `skilltrain/` 实现。
 
 ## 代码入口
@@ -7,7 +9,7 @@
 | 位置 | 用途 |
 | --- | --- |
 | `training_deepseek/train_deepseek.py` | 四部剧本、五轮共享技能库训练和断点续跑 |
-| `training_deepseek/prompts/` | 中文大纲、重构、比较、归并、路由及更新提示词 |
+| `prompts/short_drama/` | 当前统一提示词；API适配在`api/`，`training_deepseek/prompts/`保留独立部署兼容副本 |
 | `training_deepseek/skill_routing.py` | 技能卡检索和读取记录 |
 | `training_deepseek/prepare_flash_comparison.py`、`build_combined_library.py` | 三组实验准备和四题材技能库合并 |
 | `training_deepseek/run_flash_*.py` | Flash 大纲、事实校验及三组写作实验 |

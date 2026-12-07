@@ -29,7 +29,7 @@ python -m skilltrain prepare --text /path/to/source.txt \
 python -m skilltrain diffuse --work data/my-work --only 1 --force
 ```
 
-先检查分集结果和第一份故事概要。自动切分只是辅助，需要确认边界适合你的材料。检查或调整 `prompts/diffuse_heavy.md` 后，再生成完整输入：
+先检查分集结果和第一份故事概要。自动切分只是辅助，需要确认边界适合你的材料。检查或调整 `prompts/short_drama/diffuse_heavy.md` 后，再生成完整输入：
 
 ```bash
 python -m skilltrain diffuse --work data/my-work --noise heavy --force
@@ -165,13 +165,13 @@ python -m skilltrain train --work data/example --run-id frozen \
 
 | 模板 | 用途 |
 | :--- | :--- |
-| [`diffuse_heavy.md`](../prompts/diffuse_heavy.md) | 去掉剧本创作细节，保留精简概要。 |
-| [`diffuse_light.md`](../prompts/diffuse_light.md) | 生成保留更多细节的叙述文本。 |
-| [`forward.md`](../prompts/forward.md) | 利用技能库重建剧本。 |
-| [`loss.md`](../prompts/loss.md) | 比较生成剧本与人类剧本。 |
-| [`reduce.md`](../prompts/reduce.md) | 归并多部作品的反馈。 |
-| [`backward.md`](../prompts/backward.md) | 根据反馈修改技能库。 |
-| [`memory_policy.md`](../prompts/memory_policy.md) | 规定卡片格式与更新操作。 |
+| [`diffuse_heavy.md`](../prompts/short_drama/diffuse_heavy.md) | 去掉剧本创作细节，保留精简概要。 |
+| [`diffuse_light.md`](../prompts/short_drama/diffuse_light.md) | 生成保留更多细节的叙述文本。 |
+| [`forward.md`](../prompts/short_drama/forward.md) | 利用技能库重建剧本。 |
+| [`loss.md`](../prompts/short_drama/loss.md) | 比较生成剧本与人类剧本。 |
+| [`reduce.md`](../prompts/short_drama/reduce.md) | 归并多部作品的反馈。 |
+| [`backward.md`](../prompts/short_drama/backward.md) | 根据反馈修改技能库。 |
+| [`memory_policy.md`](../prompts/short_drama/memory_policy.md) | 规定卡片格式与更新操作。 |
 
 当前实现面向剧本。换到其他任务时，除了提示词，还可能需要修改数据解析和输出检查，包括 `epNN.txt` 文件约定。本次发布没有评估其他领域。
 

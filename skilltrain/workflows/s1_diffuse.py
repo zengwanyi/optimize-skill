@@ -46,11 +46,11 @@ def diffuse_episode(work: dataset.Work, number: int, path: Path, *,
         prompt = rural_prompts.render("outline", episode=number,
                                       screenplay=path.read_text(encoding="utf-8"))
         body = rural_prompts.run_text(prompt, model=model, timeout=timeout, min_chars=1).strip()
-        return f"# Chapter {number}\n\n{body}"
-
-    prompt = prompts.render(f"diffuse_{noise}", episode_number=number,
-                            screenplay=path.read_text(encoding="utf-8"))
-    chapter = run_text(prompt, model=model, timeout=timeout).strip()
+        chapter = body if HEADING.match(body) else f"# Chapter {number}\n\n{body}"
+    else:
+        prompt = prompts.render(f"diffuse_{noise}", episode_number=number,
+                                screenplay=path.read_text(encoding="utf-8"))
+        chapter = run_text(prompt, model=model, timeout=timeout).strip()
 
     heading = HEADING.match(chapter)
     if not heading or int(heading.group(1)) != number:

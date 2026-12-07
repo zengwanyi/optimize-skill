@@ -13,6 +13,32 @@ spec.loader.exec_module(compare)
 
 
 class FirstTenTests(unittest.TestCase):
+    def test_new_comparison_uses_frozen_screenplay_json_without_tool_writer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory)
+            compare.prompts.snapshot(run/'prompts')
+            (run/'input').mkdir()
+            (run/'input/one.md').write_text('\n'.join(f'# Chapter {n}: 交接\n甲乙交接物品。'
+                                                     for n in range(1,11)), encoding='utf-8')
+            for folder in compare.memory.FOLDER_NAMES:
+                (run/'pools/empty'/folder).mkdir(parents=True)
+            config = {'works':['one','two'], 'model':'mock', 'timeout':60,
+                      'first_episode':1, 'last_episode':10, 'repeats':1,
+                      'writer_format':'screenplay_json'}
+            from skilltrain import rural_prompts
+            result = json.dumps({'episodes':[{'number':n, 'text':f'第{n}集\n▲甲乙交接物品。'}
+                                             for n in range(1,6)]}, ensure_ascii=False)
+            with patch.object(compare, 'RUN', run):
+                config['hashes'] = compare.input_hashes()
+                with patch.object(compare, 'run_agent') as legacy, \
+                     patch.object(rural_prompts, 'agent_text', return_value=result) as writer:
+                    compare.generate(config, 'one', 'empty', 1, 5)
+                    legacy.assert_not_called()
+                    self.assertFalse(writer.call_args.kwargs['allow_tools'])
+                output = run/'generated/one/empty/ep01-05'
+                self.assertTrue((output/'completed.json').is_file())
+                self.assertTrue((output/'scripts/ep01.txt').read_text(encoding='utf-8').startswith('第1集'))
+
     def test_episode_11_never_reaches_model(self):
         with patch.object(compare, 'run_agent') as worker:
             with self.assertRaises(ValueError):

@@ -32,6 +32,23 @@ class PipelineChecks(unittest.TestCase):
         self.assertEqual(t.dialogue_quotes('他气愤地说“快把钱还来”，随后离开。'), ['快把钱还来'])
         self.assertEqual(t.dialogue_quotes('来到“项目A”前。', '▲ 建筑门口挂着项目A标记。\n张三：就是这里。'), [])
 
+    def test_facts_first_outline_preserves_essential_quote_without_repair(self):
+        source = '第一集\n甲：我不能确认。\n乙拿出登记材料。\n甲：现在已经确认了。\n'
+        answer = '甲起初无法确认，乙出示登记材料后，甲确认：“现在已经确认了。”'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch.object(t, 'ROOT', root), patch.object(t, 'DATA', root/'data'), \
+                 patch.object(t, 'RUN', root/'run'), patch.object(t, 'prompt', return_value='事实准确优先，必要时保留关键原话。'), \
+                 patch.object(t, 'api', return_value=answer) as api, \
+                 patch.object(t, 'paraphrase_dialogue_spans') as repair:
+                t.write(t.ep_path('测试作品', 'human', 1), source)
+                self.assertEqual(t.outline('测试作品', 1), answer)
+                self.assertEqual(t.ep_path('测试作品', 'outline', 1).read_text(encoding='utf-8'), answer+'\n')
+                repair.assert_not_called()
+                self.assertEqual(api.call_count, 1)
+                meta = t.read_json(root/'data/测试作品/outline_meta/ep001.json')
+                self.assertEqual(meta['quoted_dialogue_check'], 'not_applied_facts_first')
+
     def test_comparison_rejects_fabricated_or_wrong_episode_quote(self):
         obj = {'episodes': [{'episode': 1, 'findings': [{'human_quote': '根本不存在',
                 'model_quote': '先算清楚', 'analysis': '说明实际差别', 'boundary': '利益争执'}]}]}
@@ -112,6 +129,57 @@ class PipelineChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaisesRegex(ValueError, 'Insufficient cross-work'):
                 t.validate_change(change, {}, {'甲': [1, 3]}, Path(temp)/'candidate')
+
+    def test_update_retry_keeps_previous_candidate_and_counts_failures(self):
+        calls = []
+        raw = '{"upserts":[]}'
+        def fake_api(stage, label, system, user, **kwargs):
+            calls.append((user, kwargs.get('history')))
+            if len(calls) == 3:
+                raise RuntimeError('end offline retry probe')
+            return raw
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)/'g01'
+            t.write(out/'batch_summary.md', 'offline summary')
+            with patch.object(t, 'RUN', Path(temp)), patch.object(t.memory, 'head', return_value='offline'), \
+                 patch.object(t, 'prompt', return_value='system'), patch.object(t, 'api', side_effect=fake_api), \
+                 patch.object(t, 'validate_change', side_effect=ValueError('55 lines, limit is 50')):
+                with self.assertRaisesRegex(RuntimeError, 'end offline retry probe'):
+                    t.update_pool(out, {}, {}, {}, {})
+        self.assertIsNone(calls[0][1])
+        for user, history in calls[1:]:
+            self.assertEqual([m['role'] for m in history], ['system', 'user', 'assistant'])
+            self.assertEqual(history[-1]['content'], raw)
+            self.assertIn('55 lines, limit is 50', user)
+        self.assertNotEqual(calls[1][0], calls[2][0])
+
+    def test_capacity_repair_changes_only_requested_content_and_retains_evidence(self):
+        path = '02_genre_specifics/family.md'
+        long_text = '---\ndescription: family scenes\n---\n\n## Rules\n' + '- repeat\n' * 50
+        short_text = '---\ndescription: family scenes\n---\n\n## Rules\nUse concrete actions.\n'
+        evidence = [{'work': 'A', 'episodes': [1], 'finding': 'observed craft'}]
+        change = {'upserts': [{'path': path, 'content': long_text, 'evidence': evidence},
+                             {'path': '01_craft_elements/other.md', 'content': short_text}],
+                  'deletes': [], 'summary': 'original summary'}
+        def fake_api(stage, label, system, user, **kwargs):
+            self.assertEqual(stage, 'update_repair')
+            payload = json.loads(user)
+            self.assertEqual([e['path'] for e in payload['cards_to_rewrite']], [path])
+            return json.dumps({'upserts': [{'path': path, 'content': short_text,
+                                          'evidence': [{'work': 'invented'}]}], 'deletes': []})
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)/'g01'
+            with patch.object(t, 'api', side_effect=fake_api), patch.object(t, 'prompt', return_value='system'):
+                result = t.repair_card_capacity(change, out, 0, '56 lines, limit is 50')
+            self.assertEqual(result['upserts'][0]['content'], short_text)
+            self.assertEqual(result['upserts'][0]['evidence'], evidence)
+            self.assertEqual(result['upserts'][1], change['upserts'][1])
+            self.assertEqual(result['summary'], change['summary'])
+            self.assertEqual(change['upserts'][0]['content'], long_text)
+            with patch.object(t, 'api', return_value='{"upserts":[],"deletes":[]}'), \
+                 patch.object(t, 'prompt', return_value='system'):
+                with self.assertRaisesRegex(ValueError, 'each requested path exactly once'):
+                    t.repair_card_capacity(change, out, 1, '56 lines, limit is 50')
 
     def test_safe_underscore_filename_accepted_and_nested_path_rejected(self):
         change = {'upserts': [{'path': '01_craft_elements/conflict_escalation.md',

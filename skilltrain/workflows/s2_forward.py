@@ -29,7 +29,8 @@ from skilltrain.agent import run_agent
 def run(*, work: dataset.Work, out_dir: Path, pool: Path, first: int, last: int,
         model: str | None = None, timeout: int = 2400, retries: int = 2,
         story_path: Path | None = None,
-        off_limits: Sequence[Path] | None = None) -> bool:
+        off_limits: Sequence[Path] | None = None,
+        prompt_dir: Path | None = None) -> bool:
     """Write episodes `first..last`. True when every file landed.
 
     `story_path` overrides where the noised story is read from. The training
@@ -48,19 +49,22 @@ def run(*, work: dataset.Work, out_dir: Path, pool: Path, first: int, last: int,
     for path in wanted:
         path.unlink(missing_ok=True)
 
-    if rural_prompts.enabled():
+    folder = prompt_dir if prompt_dir is not None else prompts.PROMPT_DIR
+    if (folder / "reconstruct.txt").is_file() or (folder / "screenplay.md").is_file():
         from skilltrain.agent import AgentError
 
         try:
             return rural_prompts.forward(pool=pool, story_path=story_path,
                                          out_dir=out_dir, wanted=wanted, first=first,
-                                         last=last, model=model, timeout=timeout, retries=retries)
+                                         last=last, model=model, timeout=timeout, retries=retries,
+                                         prompt_dir=folder)
         except AgentError as error:
             print(f"[forward] {work.name}: {error}", flush=True)
             return False
 
     prompt = prompts.render(
         "forward",
+        prompt_dir=folder,
         episode_range=f"{first}-{last}",
         episode_count=last - first + 1,
         pool_dir=pool,

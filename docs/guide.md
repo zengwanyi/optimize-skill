@@ -29,7 +29,7 @@ python -m skilltrain prepare --text /path/to/source.txt \
 python -m skilltrain diffuse --work data/my-work --only 1 --force
 ```
 
-Inspect the split and one outline before processing the rest. The splitter is a convenience; check that its episode boundaries suit your source. After reviewing or editing `prompts/diffuse_heavy.md`, run:
+Inspect the split and one outline before processing the rest. The splitter is a convenience; check that its episode boundaries suit your source. After reviewing or editing `prompts/short_drama/diffuse_heavy.md`, run:
 
 ```bash
 python -m skilltrain diffuse --work data/my-work --noise heavy --force
@@ -165,13 +165,13 @@ For claims about generalization, evaluate on held-out material. Loss reports on 
 
 | Template | Purpose |
 | :--- | :--- |
-| [`diffuse_heavy.md`](../prompts/diffuse_heavy.md) | Remove screenplay craft and retain a sparse outline. |
-| [`diffuse_light.md`](../prompts/diffuse_light.md) | Produce a less destructive prose transformation. |
-| [`forward.md`](../prompts/forward.md) | Reconstruct episodes with the skill library. |
-| [`loss.md`](../prompts/loss.md) | Compare generated and human episodes. |
-| [`reduce.md`](../prompts/reduce.md) | Consolidate evidence across works. |
-| [`backward.md`](../prompts/backward.md) | Turn feedback into library edits. |
-| [`memory_policy.md`](../prompts/memory_policy.md) | Define card structure and update operations. |
+| [`diffuse_heavy.md`](../prompts/short_drama/diffuse_heavy.md) | Remove screenplay craft and retain a sparse outline. |
+| [`diffuse_light.md`](../prompts/short_drama/diffuse_light.md) | Produce a less destructive prose transformation. |
+| [`forward.md`](../prompts/short_drama/forward.md) | Reconstruct episodes with the skill library. |
+| [`loss.md`](../prompts/short_drama/loss.md) | Compare generated and human episodes. |
+| [`reduce.md`](../prompts/short_drama/reduce.md) | Consolidate evidence across works. |
+| [`backward.md`](../prompts/short_drama/backward.md) | Turn feedback into library edits. |
+| [`memory_policy.md`](../prompts/short_drama/memory_policy.md) | Define card structure and update operations. |
 
 The released implementation is tailored to screenplays. Moving to another domain may also require changes to data parsing and output validation, including the expected `epNN.txt` files. Other domains are not evaluated in this release.
 

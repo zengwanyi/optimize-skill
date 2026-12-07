@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from skilltrain import dataset, memory
+from skilltrain import dataset, memory, prompts
 from skilltrain.workflows import s2_forward
 
 
@@ -31,7 +31,7 @@ def main():
         for folder in memory.FOLDER_NAMES:
             (run / 'pools/empty' / folder).mkdir(parents=True, exist_ok=True)
         shutil.copytree(source / 'memory', run / 'pools/trained', ignore=shutil.ignore_patterns('.git'))
-        shutil.copy2(ROOT / 'prompts/forward.md', run / 'forward_template.md')
+        prompts.snapshot(run / 'prompts')
         manifest = {'model': model, 'first': 1, 'last': 5,
                     'scope': 'training-material comparison, single generation per arm',
                     'hashes': {str(p.relative_to(run)): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -41,8 +41,10 @@ def main():
     for name, expected in manifest['hashes'].items():
         if hashlib.sha256((run / name).read_bytes()).hexdigest() != expected:
             raise SystemExit(f'Frozen comparison input changed: {name}')
-    if (ROOT / 'prompts/forward.md').read_bytes() != (run / 'forward_template.md').read_bytes():
-        raise SystemExit('Forward template changed; use a new comparison run.')
+    # New runs freeze every dependency; old runs retain their original template.
+    prompt_dir = run / 'prompts'
+    if not prompt_dir.is_dir():
+        prompt_dir = run
     work = dataset.load(ROOT / 'data/example')
     for arm in ('empty', 'trained'):
         out = run / arm
@@ -56,7 +58,8 @@ def main():
             continue
         ok = s2_forward.run(work=work, out_dir=out, pool=run / 'pools' / arm,
                             first=1, last=5, model=model, retries=0,
-                            story_path=run / 'input/story.md', off_limits=banned)
+                            story_path=run / 'input/story.md', off_limits=banned,
+                            prompt_dir=prompt_dir)
         if not ok:
             raise SystemExit(f'{arm}: generation failed; inspect logs before retrying')
         (out / 'completed.txt').write_text('complete\n')

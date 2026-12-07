@@ -1,6 +1,5 @@
 """Run the existing DeepSeek experiment with a local key and persistent status."""
 from datetime import datetime, timezone
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -8,6 +7,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from skilltrain.file_lock import lock_exclusive
 RUN = ROOT / 'runs/rural-deepseek'
 
 
@@ -16,9 +17,9 @@ def now():
 
 
 def main():
-    with (RUN / '.resume-moyi.lock').open('a') as lock:
+    with (RUN / '.resume-moyi.lock').open('a+b') as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_exclusive(lock)
         except BlockingIOError:
             raise SystemExit('This resume is already running') from None
         key = (ROOT / '.secrets/moyi.key').read_text().strip()
@@ -38,7 +39,7 @@ def main():
             result = subprocess.run([sys.executable, '-u', str(ROOT / 'scripts/train_rural.py'),
                                      '--config', 'data/rural/training_config_moyi.json'],
                                     cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
-                                    pass_fds=(lock.fileno(),))
+                                    **({'pass_fds': (lock.fileno(),)} if os.name != 'nt' else {}))
             state.update(ended=now(), exit_code=result.returncode,
                          state='complete' if result.returncode == 0 else 'failed')
             save()

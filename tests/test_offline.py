@@ -534,7 +534,7 @@ class TestMicroSteps(unittest.TestCase):
         sample = {"work": "w", "first": 1, "last": 5, "loss_report": "/l",
                   "reads": "/r", "trajectory": "/t"}
         text = s4_backward.batch_section([sample], Path("/s.md"))
-        self.assertLess(text.index("/s.md"), text.index("/l"))
+        self.assertLess(text.index(str(Path("/s.md"))), text.index("/l"))
         self.assertNotIn("Commonality", s4_backward.batch_section([sample]))
 
 

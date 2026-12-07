@@ -1,0 +1,3 @@
+# Preserve supplied screenplay bytes and prompt fingerprints on every platform.
+/prompts/** -text whitespace=cr-at-eol
+/training_deepseek/prompts/** -text whitespace=cr-at-eol

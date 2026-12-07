@@ -1,7 +1,6 @@
 """Generate episodes 1–10 once per arm for two held-out rural dramas (40 scripts)."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-import fcntl
 import hashlib
 import json
 import os
@@ -14,8 +13,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from skilltrain import dataset, memory
+from skilltrain import dataset, memory, prompts
+from skilltrain.workflows import s2_forward
 from skilltrain.agent import run_agent
+from skilltrain.file_lock import lock_exclusive
 
 RUN = ROOT / 'runs/compare-rural-first10-gpt-6.2-sol'
 SOURCE = ROOT / 'runs/rural-gpt-6.2-sol'
@@ -88,20 +89,6 @@ def prepare(args):
         stories[work.name] = work.chapters(1, 10) + '\n'
     if len(stories) != 2:
         raise ValueError('Expected two test works')
-    template = (ROOT / 'prompts/forward.md').read_text()
-    english = '- Write everything in English. This holds wherever the story takes place, and\n  whatever language appears in the chapters below.'
-    if english not in template:
-        raise ValueError('Forward template changed; review the Chinese adaptation')
-    template = template.replace(english, '- 所有剧本正文、对白、动作和旁白使用自然的简体中文。')
-    template += '\n' + (ROOT / 'data/rural/training_policy.txt').read_text().split('每个 EP 对应')[0]
-    template += '''
-本次是测试剧本重建，不更新技能库。每个 Chapter 对应原稿的自然一集。
-只生成本次指定的集号，整个测试范围为第1至10集；不得输出第11集或续集。
-保留人物、年代、关系、金额、事实与信息揭示顺序，不凭空补写关键设定。
-保留旁白、内心独白和字幕的剧情功能；不要把技能卡中的例子搬进本剧。
-只用 Read 读取指定大纲、当前技能库和自身输出，用 Write 写指定剧本文件。
-禁止查看原稿、其他版本和评审资料，不使用 Bash 或其他工具。
-'''
     for name, story in stories.items():
         target = RUN / 'input' / f'{name}.md'
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -109,14 +96,14 @@ def prepare(args):
     shutil.copytree(SOURCE / 'memory', RUN / 'pools/trained', ignore=shutil.ignore_patterns('.git'))
     for folder in memory.FOLDER_NAMES:
         (RUN / 'pools/empty' / folder).mkdir(parents=True, exist_ok=True)
-    (RUN / 'prompts').mkdir()
-    (RUN / 'prompts/forward.md').write_text(template)
+    prompts.snapshot(RUN / 'prompts')
     config = {'model': (args.model or launch['model']).removesuffix('[1m]'),
               'base_url': args.base_url or launch.get('base_url'),
               'thinking': launch.get('thinking'),
               'works': list(stories), 'first_episode': 1, 'last_episode': 10, 'repeats': 1,
               'workers': 2, 'timeout': 2400, 'source_commit': source_commit,
-              'skill_updates_allowed': False, 'blind_seed': 20261127, 'hashes': input_hashes()}
+              'skill_updates_allowed': False, 'blind_seed': 20261127,
+              'writer_format': 'screenplay_json', 'hashes': input_hashes()}
     if not config['base_url']:
         raise SystemExit(f'{SOURCE}/launch_config.json has no base_url; pass --base-url')
     verify(config)
@@ -143,21 +130,30 @@ def generate(config, name, arm, first, last):
         p.unlink(missing_ok=True)
     pool = RUN / 'pools' / arm
     story = RUN / 'input' / f'{name}.md'
-    values = dict(episode_range=f'{first}-{last}', episode_count=last-first+1, pool_dir=pool,
-                  memory_headers=memory.headers(pool), story_path=story,
-                  output_paths='\n'.join(f'- {p}' for p in wanted),
-                  chapters=dataset.chapters_from(story, first, last))
-    prompt = re.sub(r'\{\{(\w+)\}\}', lambda m: str(values[m[1]]),
-                    (RUN / 'prompts/forward.md').read_text())
     print(f'[generate] {name} {arm} ep{first}-{last}', flush=True)
-    rc = run_agent(role='forward', prompt=prompt, workdir=out, out_dir=out,
-                   model=config['model'], timeout=config['timeout'], expect=wanted, retries=0,
-                   read_roots=[pool, story, base], write_paths=wanted)
+    if config.get('writer_format') == 'screenplay_json':
+        ok = s2_forward.run(work=dataset.Work(RUN / 'input' / name), out_dir=out,
+                            pool=pool, story_path=story, first=first, last=last,
+                            model=config['model'], timeout=config['timeout'], retries=0,
+                            prompt_dir=RUN / 'prompts')
+        rc = 0 if ok else 1
+    else:
+        # Historical runs keep their frozen tool-based writer and EP headings.
+        values = dict(episode_range=f'{first}-{last}', episode_count=last-first+1, pool_dir=pool,
+                      memory_headers=memory.headers(pool), story_path=story,
+                      output_paths='\n'.join(f'- {p}' for p in wanted),
+                      chapters=dataset.chapters_from(story, first, last))
+        prompt = re.sub(r'\{\{(\w+)\}\}', lambda m: str(values[m[1]]),
+                        (RUN / 'prompts/forward.md').read_text())
+        rc = run_agent(role='forward', prompt=prompt, workdir=out, out_dir=out,
+                       model=config['model'], timeout=config['timeout'], expect=wanted, retries=0,
+                       read_roots=[pool, story, base], write_paths=wanted)
     verify(config)
     if rc != 0 or not all(p.is_file() and p.stat().st_size for p in wanted):
         raise RuntimeError(f'Generation failed; rerun to resume: {out}')
     for n, p in zip(range(first, last + 1), wanted):
-        if not re.match(rf'^EP\s+0*{n}\b', p.read_text().lstrip()):
+        heading = rf'^第\s*0*{n}\s*集' if config.get('writer_format') == 'screenplay_json' else rf'^EP\s+0*{n}\b'
+        if not re.match(heading, p.read_text(encoding='utf-8').lstrip()):
             raise ValueError(f'Invalid episode heading: {p}')
     files = wanted + [out / 'forward_reads.txt']
     save(marker, {str(p.relative_to(out)): sha(p) for p in files})
@@ -200,9 +196,9 @@ def main():
     SOURCE = ROOT / args.source
     RUN = ROOT / args.run
     RUN.mkdir(parents=True, exist_ok=True)
-    with (RUN / '.lock').open('a') as lock:
+    with (RUN / '.lock').open('a+b') as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_exclusive(lock)
         except BlockingIOError:
             raise SystemExit('This test is already running') from None
         config = prepare(args)

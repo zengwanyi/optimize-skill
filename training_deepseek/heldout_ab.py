@@ -28,9 +28,10 @@ SOURCE_POOL = ROOT / 'runs/five_rounds_v2/memory'
 FROZEN_POOL = PRIVATE / 'frozen_library'
 PROTOCOL = EXP / '评测标准_生成前锁定.md'
 KEY = PRIVATE / '勿打开_分组映射.json'
+SCREENPLAY_DIR = Path(os.environ.get('SKILLTRAIN_SCREENPLAY_DIR', str(ROOT.parent)))
 WORKS = (
-    ('家的真谛', ROOT.parent / '家的真谛_1-10集_S本_20260917-143416.docx'),
-    ('东北婆婆，笑护全家', ROOT.parent / '东北婆婆，笑护全家_1-10集_S本_20260930-211226.docx'),
+    ('家的真谛', SCREENPLAY_DIR / '家的真谛_1-10集_S本_20260917-143416.docx'),
+    ('东北婆婆，笑护全家', SCREENPLAY_DIR / '东北婆婆，笑护全家_1-10集_S本_20260930-211226.docx'),
 )
 LOG_LOCK = threading.Lock()
 

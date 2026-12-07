@@ -136,7 +136,7 @@ python -m skilltrain prepare --pdf data/example/source.pdf --episodes 20
 python -m skilltrain diffuse --work data/example --only 1 --force
 ```
 
-The example screenplay is **Valkaama**, licensed under CC BY-SA 3.0. See [data sources and attribution](data/README.md). Inspect the extracted episodes and the printed outline before continuing. If needed, adjust [`prompts/diffuse_heavy.md`](prompts/diffuse_heavy.md), then regenerate the full input:
+The example screenplay is **Valkaama**, licensed under CC BY-SA 3.0. See [data sources and attribution](data/README.md). Inspect the extracted episodes and the printed outline before continuing. If needed, adjust [`prompts/short_drama/diffuse_heavy.md`](prompts/short_drama/diffuse_heavy.md), then regenerate the full input:
 
 ```bash
 python -m skilltrain diffuse --work data/example --noise heavy --force

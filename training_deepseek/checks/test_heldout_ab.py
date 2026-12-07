@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import heldout_ab as e
@@ -12,8 +13,30 @@ import heldout_ab as e
 
 class BlindExperimentChecks(unittest.TestCase):
     def test_original_test_sources_have_ten_episodes(self):
+        missing = [str(path) for _, path in e.WORKS if not path.is_file()]
+        if missing:
+            self.skipTest('Private corpus unavailable; set SKILLTRAIN_SCREENPLAY_DIR. Missing: ' + ', '.join(missing))
         for _, path in e.WORKS:
             self.assertEqual([n for n, _ in e.extract_docx(path)], list(range(1, 11)))
+
+    def test_docx_episode_extraction_and_invalid_order_without_private_corpus(self):
+        ns = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'synthetic.docx'
+            for ids in (list(range(1, 11)), [1, 2, 2] + list(range(4, 11))):
+                doc = ET.Element(ns + 'document')
+                body = ET.SubElement(doc, ns + 'body')
+                for n in ids:
+                    for text in (f'第{n}集', '▲甲拿出账本。\n甲：先把账算清楚。'*4):
+                        paragraph = ET.SubElement(body, ns + 'p')
+                        ET.SubElement(ET.SubElement(paragraph, ns + 'r'), ns + 't').text = text
+                with zipfile.ZipFile(path, 'w') as archive:
+                    archive.writestr('word/document.xml', ET.tostring(doc, encoding='utf-8'))
+                if len(set(ids)) == 10:
+                    self.assertEqual([n for n, _ in e.extract_docx(path)], ids)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'exactly episodes'):
+                        e.extract_docx(path)
 
     def test_commitment_changes_when_salt_or_allocation_changes(self):
         key = {'salt': 'one', 'allocations': {'test': {'A': 'skills', 'B': 'empty'}}}

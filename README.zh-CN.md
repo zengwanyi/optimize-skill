@@ -2,6 +2,8 @@
 
 <p align="center">让你的智能体成为任何领域的真正专家。</p>
 
+本分支当前提示词统一放在[prompts/short_drama/](prompts/short_drama/README.md)，配置见[中文短剧提示词说明](docs/prompt-settings.zh-CN.md)：大纲固定使用heavy事实约束版，剧本采用用户提供的screenplay规范，其余阶段使用原提示词的中文翻译。
+
 <p align="center">
   <a href="https://skilltraining-project.github.io/#method"><img src="docs/assets/teaser.gif" width="960" alt="22 秒的方法动画：人类剧本被压缩成大纲，剧本智能体据此重建，损失智能体找出差距，反向智能体把差距写成技能卡，结构分数随之上升。"></a>
 </p>
@@ -136,7 +138,7 @@ python -m skilltrain prepare --pdf data/example/source.pdf --episodes 20
 python -m skilltrain diffuse --work data/example --only 1 --force
 ```
 
-示例剧本为 **Valkaama**，采用 CC BY-SA 3.0 许可，详见[数据来源与署名](data/README.md)。先检查切分后的剧集和打印出来的大纲。如需调整，修改 [`prompts/diffuse_heavy.md`](prompts/diffuse_heavy.md)，再生成完整输入：
+示例剧本为 **Valkaama**，采用 CC BY-SA 3.0 许可，详见[数据来源与署名](data/README.md)。先检查切分后的剧集和打印出来的大纲。如需调整，修改 [`prompts/short_drama/diffuse_heavy.md`](prompts/short_drama/diffuse_heavy.md)，再生成完整输入：
 
 ```bash
 python -m skilltrain diffuse --work data/example --noise heavy --force
@@ -166,7 +168,7 @@ skill-training/
 │   ├── __main__.py         统一命令入口
 │   ├── workflows/          按顺序编号的流程实现
 │   └── …                   智能体调用、数据、记忆与轨迹工具
-├── prompts/                七份可编辑的任务与训练模板
+├── prompts/short_drama/    当前中文短剧提示词及API适配模板
 ├── tests/                  离线检查
 ├── data/                   示例下载脚本与数据说明
 ├── docs/                   使用指南与论文图片

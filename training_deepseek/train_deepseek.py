@@ -70,8 +70,19 @@ def write_json(p, obj):
     write(p, json.dumps(obj, ensure_ascii=False, indent=2) + '\n')
 
 
+def prompt_dir():
+    """Use the shared set in this repo, or local copies in a standalone export."""
+    shared = ROOT.parent / 'prompts/short_drama/api'
+    return shared if shared.is_dir() else ROOT / 'prompts'
+
+
 def prompt(name):
-    return (ROOT / 'prompts' / (name + '.txt')).read_text(encoding='utf-8')
+    folder = prompt_dir()
+    text = (folder / (name + '.txt')).read_text(encoding='utf-8')
+    context = folder / 'writer_context.txt'
+    if name == 'reconstruct' and context.is_file():
+        text += '\n\n' + context.read_text(encoding='utf-8')
+    return text
 
 
 def http_open(request, timeout):
@@ -147,7 +158,7 @@ def prepare():
         write_json(DATA / title / 'manifest.json', work)
         log(f'prepared {title}: {len(ids)} episodes, {work["ranges"]}')
     config = {**manifest, 'prompt_hashes': {p.name: digest(p.read_bytes())
-              for p in sorted((ROOT / 'prompts').glob('*.txt'))},
+              for p in sorted(prompt_dir().glob('*.txt'))},
               'upstream_zip_sha256': digest((SOURCE / 'skill-training-main.zip').read_bytes()),
               'pipeline_version': 2, 'outline_workers': 8, 'work_workers': 4,
               'reconstruction_batch_size': 3, 'update_limit_cards': None,
@@ -327,9 +338,21 @@ def outline(title, n):
     original = ep_path(title, 'human', n).read_text(encoding='utf-8')
     target_min = max(80, min(360, round(len(original) * .18)))
     target_max = max(target_min + 80, min(650, round(len(original) * .35)))
-    text = api(
-               'outline', f'{title}/ep{n:03}', prompt('outline'),
-               f'作品：{title}\n集号：{n}\n本集大纲目标约{target_min}至{target_max}汉字，优先保全必要事件。\n\n待处理原稿：\n{original}', max_tokens=1800)
+    template = prompt('outline')
+    if '{{screenplay}}' in template:
+        values = {'episode_number': n, 'screenplay': original}
+        missing = set(re.findall(r'\{\{(\w+)\}\}', template)) - set(values)
+        if missing:
+            raise ValueError(f'Unknown outline inputs: {sorted(missing)}')
+        user = re.sub(r'\{\{(\w+)\}\}', lambda match: str(values[match[1]]), template)
+        raw = api('outline', f'{title}/ep{n:03}', '按用户给定的提示词处理原稿。', user, max_tokens=8192)
+        heading = re.match(r'^# Chapter (\d+)\s*:[^\n]*\n+', raw.strip())
+        if not heading or int(heading[1]) != n:
+            raise ValueError(f'Outline has incorrect chapter heading: {title} {n}')
+        text = raw.strip()[heading.end():].strip()
+    else:
+        text = api('outline', f'{title}/ep{n:03}', template,
+                   f'作品：{title}\n集号：{n}\n本集大纲目标约{target_min}至{target_max}汉字，优先保全必要事件。\n\n待处理原稿：\n{original}', max_tokens=1800)
     if path.exists():
         existing = path.read_text(encoding='utf-8').strip()
         meta_path = DATA / title / 'outline_meta' / f'ep{n:03}.json'
@@ -340,9 +363,8 @@ def outline(title, n):
                             and meta.get('model') == MODEL)
         if metadata_matches or cached_outline_matches(title, n, existing):
             text = existing
-    text = paraphrase_dialogue_spans(text, original, title, n)
-    if dialogue_quotes(text, original):
-        raise ValueError(f'Outline still contains quoted dialogue: {title} {n}')
+    # The facts-first outline prompt may preserve essential source quotations.
+    # Do not rewrite them out of context or reject an otherwise valid outline.
     if len(text) < max(25, min(50, len(original) // 10)) or len(text) > 1100:
         raise ValueError(f'Outline length requires inspection: {title} {n}: {len(text)}')
     if re.search(r'^(?:镜头语言|出场人物|▲|\d+-\d+\s)', text, re.M):
@@ -351,7 +373,7 @@ def outline(title, n):
     write_json(DATA / title / 'outline_meta' / f'ep{n:03}.json', {
         'model': MODEL, 'source_sha256': digest(original),
         'prompt_sha256': digest(prompt('outline')), 'outline_sha256': digest(text + '\n'),
-        'thinking': 'disabled', 'quoted_dialogue_check': 'passed'})
+        'thinking': 'disabled', 'quoted_dialogue_check': 'not_applied_facts_first'})
     return text
 
 
@@ -444,6 +466,22 @@ def route(title, first, last, available, out):
 
 def validate_scripts(value, expected):
     rows = value['episodes']
+    if not isinstance(rows, list):
+        raise ValueError('episodes must be an array')
+    normalized = []
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError('Each episode must be an object')
+        if 'number' in row or 'text' in row:
+            n, text = row['number'], row['text']
+            if 'episode' in row or 'script' in row:
+                raise ValueError('Do not mix writer response schemas')
+        else:
+            n, text = row['episode'], row['script']
+        if type(n) is not int or not isinstance(text, str):
+            raise ValueError('Episode number must be integer and text must be string')
+        normalized.append({'episode': n, 'script': text})
+    rows = normalized
     if [r['episode'] for r in rows] != expected:
         raise ValueError(f'Expected episodes in order: {expected}')
     for row in rows:
@@ -464,7 +502,7 @@ def forward_work(work, first, last, loaded, out, frozen):
     for start in range(first, last + 1, 3):
         expected = list(range(start, min(last, start + 2) + 1))
         batch_path = out / title / 'writer_batches' / f'ep{start:03}-{expected[-1]:03}.json'
-        base_user = {'episodes': expected, 'instruction': '按集号顺序重构这些集，每集一个script字段。仅返回约定JSON，不合并、不挪用其他集情节。'}
+        base_user = {'episodes': expected, 'instruction': '按集号顺序重构这些集，episodes中每集只用number和text字段。text为完整纯文本剧本，以第X集开头，不合并、不挪用其他集情节。'}
         error = ''
         if batch_path.exists():
             saved = read_json(batch_path)
@@ -687,10 +725,9 @@ def episode(title, n, loaded, out, total):
         writer_input = {'work': title, 'episode': n, 'outline': current_outline,
                         'continuity_outlines_only': context,
                         'loaded_skills': [{'path': p, 'content': t} for p, t in loaded.items()]}
-        text = api('reconstruct', f'{out.name}/{title}/ep{n:03}', prompt('reconstruct'),
-                   json.dumps(writer_input, ensure_ascii=False), max_tokens=5000)
-        if not re.match(rf'^第\s*0*{n}\s*集', text) or len(text) < 180:
-            raise ValueError(f'Invalid reconstructed episode: {title} {n}')
+        raw = api('reconstruct', f'{out.name}/{title}/ep{n:03}', prompt('reconstruct'),
+                  json.dumps(writer_input, ensure_ascii=False), max_tokens=5000, json_mode=True)
+        text = validate_scripts(json.loads(raw), [n])[0]['script']
         write(script, text + '\n')
         write_json(out / title / 'reads' / f'ep{n:03}.json',
                    {'episode': n, 'loaded_skills': [{'path': p, 'sha256': digest(t)}
@@ -750,10 +787,31 @@ def pilot(manifest):
     log('Pilot ready for inspection: first episode outline, reconstruction and loss')
 
 
+def decode_change(raw):
+    """Unpack a JSON-mode envelope without changing any generated rule text."""
+    value = json.loads(raw)
+    for _ in range(2):
+        if (isinstance(value, dict) and set(value) == {'type', 'content'}
+                and value['type'] == 'json_object' and isinstance(value['content'], str)):
+            value = json.loads(value['content'])
+        else:
+            break
+    if not isinstance(value, dict) or not isinstance(value.get('upserts'), list):
+        raise ValueError('Return a JSON object with top-level upserts array; deletes, if present, must also be an array')
+    if not isinstance(value.get('deletes', []), list):
+        raise ValueError('deletes must be an array')
+    return value
+
+
 def validate_change(change, existing, evidence_ranges, candidate):
+    if not isinstance(change, dict) or not isinstance(change.get('upserts'), list):
+        raise ValueError('Change must be an object with an upserts array')
     updated = dict(existing)
     touched = set()
+    evidence_errors = []
     for entry in change['upserts']:
+        if not isinstance(entry, dict) or not isinstance(entry.get('path'), str) or not isinstance(entry.get('content'), str):
+            raise ValueError('Every upsert needs string path and content fields')
         p, content = entry['path'], entry['content']
         if not re.fullmatch(r'(00_general_rules|01_craft_elements|02_genre_specifics)/[a-z0-9][a-z0-9_-]*\.md', p):
             raise ValueError(f'Invalid card path: {p}; use one approved folder and an ASCII .md filename without nested directories')
@@ -770,11 +828,17 @@ def validate_change(change, existing, evidence_ranges, candidate):
             if not all(type(n) is int and first <= n <= last for n in e['episodes']):
                 raise ValueError('Update cited episodes outside this round')
             works.add(title)
-        if len(works) < (1 if p.startswith('02_genre_specifics/') else 2):
-            raise ValueError('Insufficient cross-work evidence for card')
+        required_works = 1 if p.startswith('02_genre_specifics/') else 2
+        if len(works) < required_works:
+            evidence_errors.append(
+                f'{p}: Insufficient cross-work evidence for card; requires findings from '
+                f'at least {required_works} distinct works in this batch, got {len(works)}. '
+                'Omit this upsert if the batch does not support changing the card.')
         if any(title in content for title in TITLES) or re.search(r'第[\d一二三四五六七八九十百]+集', content):
             raise ValueError('Story or episode references inside rule card')
         updated[p] = content.strip() + '\n'
+    if evidence_errors:
+        raise ValueError('\n'.join(evidence_errors))
     for entry in change.get('deletes', []):
         p = entry['path']
         if p not in existing or p in touched or not entry.get('reason'):
@@ -797,6 +861,49 @@ def validate_change(change, existing, evidence_ranges, candidate):
     return updated
 
 
+def repair_card_capacity(change, round_dir, attempt, error):
+    """Ask the same optimizer to rewrite only oversized cards, retaining evidence."""
+    oversized = []
+    for entry in change['upserts']:
+        content = entry['content']
+        fields, body = memory.parse_entry(content)
+        if (len(content.strip().splitlines()) > memory.MAX_LINES
+                or len(body) > memory.MAX_BODY_CHARS
+                or len(fields.get('description', '')) > memory.MAX_DESCRIPTION_CHARS):
+            oversized.append(entry)
+    if not oversized:
+        raise ValueError(error)
+    request = {
+        'task': '只修复下列超容量卡片。重新组织、合并同类规则并精简例句，保留适用边界和有效技法。'
+                '正文重组为6至12个要点，每个要点可以写几句，但整项只占一个物理行；不要逐句换行。'
+                '整个文件建议控制在30行以内，给50行硬上限留出计数余量。'
+                '必须实质修改超长正文，不要原样返回。只返回这些路径的upserts，deletes为空。'
+                '每个文件连同frontmatter、标题和空行合计不超过50行，正文不超过4800字符，'
+                'description不超过800字符且仅一行。不要补写新故事或新证据；evidence原样保留。',
+        'validation_error': error,
+        'cards_to_rewrite': oversized,
+        'measured_sizes': [{'path': e['path'], 'lines': len(e['content'].strip().splitlines()),
+                            'body_chars': len(memory.parse_entry(e['content'])[1])} for e in oversized],
+    }
+    raw = api('update_repair', f'{RUN.name}/{round_dir.name}/candidate_{attempt}/capacity',
+              prompt('update'), json.dumps(request, ensure_ascii=False), max_tokens=16000, json_mode=True)
+    repair = decode_change(raw)
+    replacements = {e['path']: e['content'] for e in repair['upserts']
+                    if isinstance(e, dict) and isinstance(e.get('path'), str)
+                    and isinstance(e.get('content'), str)}
+    expected = {e['path'] for e in oversized}
+    if (set(replacements) != expected or len(repair['upserts']) != len(expected)
+            or repair.get('deletes')):
+        raise ValueError('Capacity repair must return each requested path exactly once and no deletions')
+    result = dict(change)
+    result['upserts'] = [dict(e, content=replacements.get(e['path'], e['content']))
+                         for e in change['upserts']]
+    write_json(round_dir/'backward'/f'capacity_repair_{attempt}.json', {
+        'original_change': change, 'repair': repair,
+        'policy': 'Only model-generated content is replaced; original evidence and other edits are retained.'})
+    return result
+
+
 def update_pool(round_dir, available, summaries, routes, limits):
     before_head = memory.head(POOL)
     global_summary_path = round_dir / 'batch_summary.md'
@@ -811,25 +918,46 @@ def update_pool(round_dir, available, summaries, routes, limits):
                 'loaded_skills_per_work': routes,
                 'episode_ranges': limits}
     base_user = json.dumps(evidence, ensure_ascii=False)
-    for attempt in range(3):
+    previous_raw = None
+    for attempt in range(6):
         user = base_user
+        retry_history = None
         if attempt:
-            user += '\n上一个候选未通过格式/证据校验，请重新返回完整修改JSON。错误：\n' + error
+            retry_history = [{'role':'system','content':prompt('update')},
+                             {'role':'user','content':base_user},
+                             {'role':'assistant','content':previous_raw}]
+            user = (
+                f'这是第{attempt}次校验后修正。上一份候选未通过校验，不能原样重复提交。'
+                '请针对下列错误修改上一份方案，返回完整修改JSON。'
+                '50行上限统计整个Markdown文件，包括元信息、标题和空行；超长时合并重复规则、'
+                '精简措辞或冗余空行，不能只声称已压缩。若一项修改无法满足容量或证据要求，'
+                '可以省略该项upsert，保留正式库已有卡片；不得伪造证据。错误：\n' + error)
         raw = api('update', f'{RUN.name}/{round_dir.name}/candidate_{attempt}', prompt('update'), user,
-                  max_tokens=20000, json_mode=True)
-        change = json.loads(raw)
+                  max_tokens=20000, json_mode=True, history=retry_history)
+        previous_raw = raw
         candidate = round_dir / 'backward' / f'candidate_{attempt}'
-        write_json(round_dir / 'backward' / f'change_{attempt}.json', change)
+        change = None
         try:
+            change = decode_change(raw)
+            write_json(round_dir / 'backward' / f'change_{attempt}.json', change)
             updated = validate_change(change, available, limits, candidate)
         except (ValueError, KeyError, TypeError) as exc:
             error = str(exc)
+            if change is not None and re.search(r'lines, limit is|body is \d+ chars|description is \d+ chars', error):
+                try:
+                    change = repair_card_capacity(change, round_dir, attempt, error)
+                    previous_raw = json.dumps(change, ensure_ascii=False)
+                    write_json(round_dir / 'backward' / f'change_{attempt}.json', change)
+                    updated = validate_change(change, available, limits, candidate)
+                    break
+                except (ValueError, KeyError, TypeError) as repair_exc:
+                    error = str(repair_exc)
             write(round_dir / 'backward' / f'validation_{attempt}.txt', error)
             log(f'{round_dir.name}: candidate {attempt} rejected by validator: {error[:180]}')
             continue
         break
     else:
-        raise RuntimeError('Update failed validation after three candidates')
+        raise RuntimeError('Update failed validation after six candidates')
     if cards(POOL) != available or memory.head(POOL) != before_head:
         raise ValueError('Pool changed during frozen round')
     # Save validated candidate and evidence before mutating the isolated pool.
@@ -848,7 +976,7 @@ def update_pool(round_dir, available, summaries, routes, limits):
         raise ValueError('Unexpected pool lint failure')
     memory.git(POOL, 'add', '--', *FOLDERS)
     result = memory.git(POOL, 'commit', '--allow-empty', '-m',
-                        f'{round_dir.name}: learn from four Chinese screenplays', capture=True)
+                        f'{round_dir.name}: learn from {len(summaries)} Chinese screenplays', capture=True)
     if result.returncode:
         raise RuntimeError('Memory commit failed: ' + result.stderr[:500])
     if not memory.is_clean(POOL):

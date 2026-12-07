@@ -3,7 +3,6 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import csv
-import fcntl
 import hashlib
 import json
 import os
@@ -15,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from skilltrain.dataset import chapters_from
+from skilltrain.file_lock import lock_exclusive
 from judge_example import parse_judgment, request_judge
 
 RUN = ROOT / 'runs/compare-rural-first10-gpt-6.2-sol'
@@ -210,8 +210,8 @@ def main():
     key, hashes = inputs()
     out = RUN / ('ai-score-' + re.sub(r'[^\w.-]', '_', args.model))
     out.mkdir(parents=True, exist_ok=True)
-    with (out / '.lock').open('a') as lock:
-        try:fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with (out / '.lock').open('a+b') as lock:
+        try:lock_exclusive(lock)
         except BlockingIOError:raise SystemExit('Scoring is already running') from None
         config = {'model': args.model, 'base_url': 'https://llmtoken.io/v1', 'pairs': 20,
                   'orders': ['AB', 'BA'], 'metrics': list(METRICS), 'workers': 2,

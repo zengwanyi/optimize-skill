@@ -10,6 +10,7 @@ from skilltrain.agent import AgentError, run_text as agent_text
 NAMES = (
     "outline", "reconstruct", "compare", "compare_batch", "reduce_work",
     "reduce_batch", "route", "route_ids_v3", "update",
+    "writer_context",
 )
 
 
@@ -17,8 +18,31 @@ def enabled():
     return (prompts.PROMPT_DIR / "reconstruct.txt").is_file()
 
 
-def render(name, **inputs):
-    template = (prompts.PROMPT_DIR / f"{name}.txt").read_text(encoding="utf-8")
+def render(name, *, prompt_dir=None, **inputs):
+    folder = prompt_dir if prompt_dir is not None else prompts.PROMPT_DIR
+    source = folder / f"{name}.txt"
+    if name == "reconstruct" and not source.is_file() and (folder / "screenplay.md").is_file():
+        source = folder / "screenplay.md"
+    if not source.is_file():
+        source = folder / "api" / f"{name}.txt"
+    if not source.is_file():
+        source = prompts.DEFAULT_PROMPT_DIR / "api" / f"{name}.txt"
+    template = source.read_text(encoding="utf-8")
+    standalone_outline = name == "outline" and "{{screenplay}}" in template
+    values = dict(inputs)
+    if "episode" in values:
+        values.setdefault("episode_number", values["episode"])
+    missing = set(prompts._SLOT.findall(template)) - set(values)
+    if missing:
+        raise KeyError(f"{source} needs {sorted(missing)}")
+    template = prompts._SLOT.sub(lambda match: str(values[match[1]]), template)
+    if name == "reconstruct":
+        choices = (folder / "writer_context.txt", folder / "writer_context_ZH.md")
+        context = next((path for path in choices if path.is_file()), None)
+        if context:
+            template += "\n\n" + context.read_text(encoding="utf-8")
+    if standalone_outline:
+        return template.rstrip() + "\n"
     return template.rstrip() + "\n\n输入数据（JSON）\n" + json.dumps(inputs, ensure_ascii=False)
 
 
@@ -43,7 +67,33 @@ def episodes(response, first, last):
     return rows
 
 
-def forward(*, pool, story_path, out_dir, wanted, first, last, model, timeout, retries):
+def screenplay_episodes(response, first, last):
+    """Accept the supplied screenplay contract and old saved writer responses."""
+    rows = response["episodes"]
+    if not isinstance(rows, list):
+        raise ValueError("episodes须为数组")
+    normalized = []
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("每集须为对象")
+        if "number" in row or "text" in row:
+            number, text = row["number"], row["text"]
+            if "episode" in row or "script" in row:
+                raise ValueError("不能混用两套剧本字段")
+        else:
+            number, text = row["episode"], row["script"]
+        if type(number) is not int or not isinstance(text, str) or not text.strip():
+            raise ValueError("集号须为整数，剧本正文不能为空")
+        if not re.match(rf"^第\s*0*{number}\s*集(?:\s|$)", text.strip()):
+            raise ValueError("剧本须以对应的第X集开头")
+        normalized.append({"episode": number, "script": text})
+    if [row["episode"] for row in normalized] != list(range(first, last + 1)):
+        raise ValueError("返回集号与请求不一致")
+    return normalized
+
+
+def forward(*, pool, story_path, out_dir, wanted, first, last, model, timeout, retries,
+            prompt_dir=None):
     from skilltrain.dataset import chapters_from
 
     current = chapters_from(story_path, first, last)
@@ -65,16 +115,16 @@ def forward(*, pool, story_path, out_dir, wanted, first, last, model, timeout, r
             raise ValueError("检索结果包含未知技能卡")
         return {lookup[value] for value in values}
 
-    selected = ask_json(render(route_name, outline=current, catalog=catalog),
+    selected = ask_json(render(route_name, prompt_dir=prompt_dir, outline=current, catalog=catalog),
                         model=model, timeout=timeout, validate=select, retries=retries) if catalog else set()
     selected.update(entry["path"] for entry in catalog if entry["mandatory"])
     loaded = {path: cards[path].read_text(encoding="utf-8") for path in sorted(selected)}
-    prompt = render("reconstruct", first=first, last=last, outline=current,
+    prompt = render("reconstruct", prompt_dir=prompt_dir, first=first, last=last, outline=current,
                     full_outline=story_path.read_text(encoding="utf-8"), skills=loaded)
     (out_dir / "forward_prompt.md").write_text(prompt, encoding="utf-8")
 
     def scripts(response):
-        result = [row["script"] for row in episodes(response, first, last)]
+        result = [row["script"] for row in screenplay_episodes(response, first, last)]
         if any(not isinstance(script, str) or not script.strip() for script in result):
             raise ValueError("重构稿为空")
         return result
