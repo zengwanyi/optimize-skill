@@ -1,0 +1,30 @@
+{
+  "outline": "diffuse_heavy.md",
+  "screenplay": "screenplay.md",
+  "language": "zh-CN",
+  "screenplay_source": "user-supplied screenplay.md",
+  "screenplay_sha256": "945b4239f6d898cde80659c0c62ae5157cb35e6ec886b9581e8291ac57ffcaa6",
+  "writer_response": {
+    "episodes": [
+      {
+        "number": "actual episode number",
+        "text": "complete episode screenplay"
+      }
+    ]
+  },
+  "protocol_adaptation": "Existing episode/script responses remain readable for old artifacts; new requests use number/text.",
+  "active_roles": {
+    "outline": "diffuse_heavy.md",
+    "screenplay": "screenplay.md",
+    "forward_context": "forward.md",
+    "loss": "loss.md",
+    "reduce": "reduce.md",
+    "backward": "backward.md",
+    "memory_policy": "memory_policy.md",
+    "api_update": "update_ZH.md"
+  },
+  "runtime_adapters": "api/*.txt; standalone execution copies: training_deepseek/prompts/*.txt",
+  "canonical_directory": "prompts/short_drama",
+  "outline_sha256": "211aa02d0b002d9dbf6da34382c18b26053f6635cb96ebab9861640ad8b2c723",
+  "method_source": "training_deepseek/upstream/skill-training-main/prompts/"
+}

@@ -176,12 +176,11 @@ class TestOpenAI(unittest.TestCase):
             items = payload["input"]
             prompt = items[1]["content"] if items[0]["role"] == "system" else items[0]["content"]
             rounds = sum(x.get("type") == "function_call_output" for x in items)
-            if prompt.startswith("你将看到同一故事"):
+            if prompt.startswith("同一个故事有两版剧本"):
                 return response([text_item("The model resolves the scene too early. The human cuts on the action. " * 5)])
-            if prompt.startswith("你是一位中文剧本编剧"):
-                return response([function_item("Write", file_path=str(output), content="EP 1\nINT. ROOM - DAY\nA door slams.")]
-                                if rounds == 0 else [text_item("Done.")])
-            if prompt.startswith("你是剧本技能训练循环中的优化器"):
+            if prompt.startswith("# 中文短剧剧本生成规范"):
+                return response([text_item(json.dumps({"episodes":[{"number":1,"text":"第一集 门被关上了。"}]}))])
+            if prompt.startswith("你是剧本写作训练循环中的优化器"):
                 actions = [function_item("Read", file_path=str(report)),
                            function_item("Write", file_path=str(card), content=card_text),
                            function_item("Git", action="commit", message="训练更新 第1轮 第1步 第1/1次共享更新",

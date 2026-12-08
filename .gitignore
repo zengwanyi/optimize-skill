@@ -21,3 +21,6 @@ runs/
 /test/
 
 /scripts/
+
+# Local gateway credentials.
+/.secrets/

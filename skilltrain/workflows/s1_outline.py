@@ -83,17 +83,50 @@ def validate(d,n,sources,old,retired):
  if errors:raise ValueError('\n'.join(errors))
  return d
 
+def write_chapters(sources, name, out, api, settings):
+    chapters = []
+    for number, source in sorted(sources.items()):
+        case = out / '.记录' / f'ep{number:02}'
+        case.mkdir(parents=True, exist_ok=True)
+        cached = case / '章节.json'
+        prompt = prompts.render_selected('outline', episode_number=number, screenplay=source)
+        if cached.exists():
+            chapter = json.loads(cached.read_text())
+        else:
+            for attempt in range(settings['attempts']):
+                (case / f'请求_{attempt + 1}.txt').write_text(prompt)
+                with use_model_api(api):
+                    chapter = agent.run_text(prompt, model=api.api_model, timeout=settings['timeout'],
+                                             retries=settings['retries'], min_chars=1).strip()
+                (case / f'回复_{attempt + 1}.txt').write_text(chapter)
+                heading, _, body = chapter.partition('\n')
+                if (re.fullmatch(rf'# Chapter {number}: [^\n]+', heading) and body.strip()
+                        and not re.search(r'^# Chapter ', body, re.M)):
+                    break
+                prompt += f'\n请只返回第 {number} 集的规定标题和非空正文。'
+            else:
+                raise ValueError(f'第{number}集未返回有效章节')
+            save(cached, chapter)
+        chapters.append(chapter)
+    (out / f'{name}_new.txt').write_text('\n\n'.join(chapters) + '\n')
+    save(out / '生成状态.json', {'状态':'完成','已完成集数':len(chapters),'总集数':len(sources)})
+    return out
+
 def run(sources,name,out):
  settings=model_config.get("outline")
  if sorted(sources)!=list(range(1,len(sources)+1)):raise ValueError('需要从第一集开始的连续原稿')
  api=get_outline_api();out=out.resolve();out.mkdir(parents=True,exist_ok=True)
  prompt_name=prompts.selected('outline')
  template=(prompts.PROMPT_DIR/f'{prompt_name}.md').read_text()
- config={'schema':'compact-outline-v2-no-review','source_hashes':{str(n):digest(t) for n,t in sources.items()},'prompt_sha256':digest(template),
+ schema = 'compact-outline-v2-no-review' if '{{fact_memory}}' in template else 'chapter-markdown-v1'
+ config={'schema':schema,'source_hashes':{str(n):digest(t) for n,t in sources.items()},'prompt_sha256':digest(template),
          'model':api.api_model,'thinking':api.thinking,'max_tokens':api.max_tokens,'base_url':api.base_url,'prompt':prompt_name,'parameters':settings}
  cfgpath=out/'生成配置.json'
  if cfgpath.exists() and json.loads(cfgpath.read_text())!=config:raise ValueError('本目录已有不同配置或输入，请使用新的输出文件夹')
- save(cfgpath,config);old=empty();retired=set();chapters=[];history=[]
+ save(cfgpath,config)
+ if schema == 'chapter-markdown-v1':
+  return write_chapters(sources,name,out,api,settings)
+ old=empty();retired=set();chapters=[];history=[]
  for n,source in sorted(sources.items()):
   assert old['截至集数']==n-1,'不能把最终事实表用于先前集数'
   case=out/'.记录'/f'ep{n:02}';case.mkdir(parents=True,exist_ok=True);cached=case/'结果.json'

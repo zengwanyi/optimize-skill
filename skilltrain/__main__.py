@@ -7,7 +7,7 @@ from importlib import import_module
 
 COMMANDS = {
     "prepare": ("s0_prepare_data", "Extract text and split it into episodes"),
-    "outline": ("s1_outline", "生成压缩中文提纲与独立事实表（Flash，无thinking）"),
+    "outline": ("s1_outline", "生成逐集中文提纲（可选事实表模式）（Flash，无thinking）"),
     "forward": ("s2_forward", "Reconstruct scripts using the skill library"),
     "evaluate": ("evaluate", "AB盲评、位置互换和逐集汇总"),
     "train": ("s5_train", "Run or resume the complete training loop"),

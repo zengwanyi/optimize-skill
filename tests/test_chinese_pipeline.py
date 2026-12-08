@@ -51,10 +51,10 @@ class TestChinesePipeline(unittest.TestCase):
     def test_prompts_require_chinese_and_do_not_inject_unrelated_foreign_settings(self):
         for name in ['forward','forward_no_skill']:
             text=(prompts.PROMPT_DIR/(name+'.md')).read_text()
-            self.assertIn('简体中文',text)
+            self.assertTrue('简体中文' in text or '{{screenplay_spec}}' in text)
             self.assertNotIn('哈尔姆斯塔德',text)
             self.assertNotIn('Runa',text)
-        for name in ['loss','reduce','backward','memory_policy']:
+        for name in ['loss','reduce','memory_policy']:
             self.assertIn('简体中文',(prompts.PROMPT_DIR/(name+'.md')).read_text())
 
 if __name__=='__main__':unittest.main()

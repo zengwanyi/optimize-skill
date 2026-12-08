@@ -67,7 +67,8 @@ EVALUATE = {
 # 提示词选择：填写 prompts/ 中的文件名，不带 .md；正文继续在对应文件里改。
 # 同一角色在训练和独立运行时共用选择；替换模板要保留所需变量和输出结构。
 PROMPTS = {
-    "outline": "diffuse_fact",          # 生成提纲及事实表：必须返回原有JSON结构
+    "outline": "diffuse_heavy",         # heavy/light 生成章节；diffuse_fact 保留历史事实表协议
+    "screenplay": "screenplay",         # 分集写作规范，嵌入 forward 请求
     "forward": "forward",               # 使用技能库重构
     "forward_no_skill": "forward_no_skill", # 无技能对照重构
     "loss": "loss",                     # 对照原稿分析重构差异

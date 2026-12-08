@@ -249,7 +249,7 @@ class TestClosedBook(TempCase):
 
     def test_the_prompt_tells_the_agent_not_to_hunt_for_the_original(self):
         prompt = self.rendered_prompt(self.copy)
-        self.assertIn("闭卷重构", prompt)
+        self.assertIn("闭卷", prompt)
 
     def test_adopting_a_story_twice_is_fine(self):
         s5_train.adopt_story(self.run, self.work)

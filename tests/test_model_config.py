@@ -98,7 +98,7 @@ class ModelConfigTests(unittest.TestCase):
                     output_paths='/out',story_path='/story',chapters='情节')
         self.assertFalse((prompts.PROMPT_DIR/'forward_zh.md').exists())
         self.assertFalse((prompts.PROMPT_DIR/'forward_zh_no_skill.md').exists())
-        self.assertIn('简体中文',prompts.render('forward',**fields))
+        self.assertIn('中文短剧剧本生成规范',prompts.render('forward',**fields))
         self.assertNotIn('## 技能库',prompts.render('forward_no_skill',**fields))
 
 

@@ -12,13 +12,20 @@ import hashlib
 from config import model as model_config
 from pathlib import Path
 
-PROMPT_DIR = Path(__file__).resolve().parent.parent / "prompts"
+PROMPT_DIR = Path(__file__).resolve().parent.parent / "prompts" / "short_drama"
 _SLOT = re.compile(r"\{\{(\w+)\}\}")
+
+
+def uses_screenplay_spec(role: str) -> bool:
+    path = PROMPT_DIR / (selected(role) + ".md")
+    return "{{screenplay_spec}}" in path.read_text(encoding="utf-8")
 
 
 def render(name: str, **values: object) -> str:
     """Fill `prompts/<name>.md`. Every slot must be given a value."""
     template = (PROMPT_DIR / f"{name}.md").read_text(encoding="utf-8")
+    if "{{screenplay_spec}}" in template:
+        values.setdefault("screenplay_spec", render_selected("screenplay"))
     missing = {slot for slot in _SLOT.findall(template)} - set(values)
     if missing:
         raise KeyError(f"prompts/{name}.md needs {sorted(missing)}")
@@ -47,4 +54,6 @@ def fingerprints(roles) -> dict:
         name = selected(role)
         result[role] = {"name": name, "sha256": hashlib.sha256(
             (PROMPT_DIR / f"{name}.md").read_bytes()).hexdigest()}
+    if "forward" in result and uses_screenplay_spec("forward"):
+        result.update(fingerprints(["screenplay"]))
     return result

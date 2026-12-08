@@ -1,0 +1,18 @@
+{
+  "version": "v6",
+  "model": "deepseek_flash",
+  "thinking": "disabled",
+  "temperature": 0,
+  "jieba_version": "0.42.1",
+  "hmm": false,
+  "files": {
+    "匿名评委.md": "d32bd3d4c56610feebf4a2ab0e0648cf5ade93a493b67365f9ab0199486b803b",
+    "词表.json": "3667494e843c49cdc34eef96a8cdbb25a76c4e4ce7b2a655ca8466c3cf660dc7",
+    "calibrate.py": "6f973d6d236dcba2322e4c55ca712b08383a06e18010a182dc40777ea134fe1b"
+  },
+  "dictionary_sha256": "7197c3211ddd98962b036cdf40324d1ea2bfaa12bd028e68faa70111a88e12a8",
+  "limitations": [
+    "迁移对照采用合成片段",
+    "不可拍摄动作行缺少明确真实正例"
+  ]
+}

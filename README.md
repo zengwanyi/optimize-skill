@@ -16,7 +16,7 @@
 | `EVALUATE` | 独立评估模型、输出上限、超时和重试 |
 | `OPENAI` | OpenAI 默认推理级别和预算 |
 
-提示词名称统一在 `config/model.py` 的 `PROMPTS` 中选择，填写 `prompts/` 下不带 `.md` 的文件名。包括提纲、有技能/无技能重构、差异分析、反馈合并、技能更新、技能格式约束和 AB 评估。正文在对应 Markdown 文件中修改；替换模板时保留原有变量与输出结构。运行记录保存选中模板的名称和内容摘要。
+提示词名称统一在 `config/model.py` 的 `PROMPTS` 中选择，填写 `prompts/short_drama/` 下不带 `.md` 的文件名。包括提纲、有技能/无技能重构、差异分析、反馈合并、技能更新、技能格式约束和 AB 评估。正文在对应 Markdown 文件中修改；替换模板时保留原有变量与输出结构。运行记录保存选中模板的名称和内容摘要。
 
 提纲默认使用 DeepSeek Flash，关闭 thinking；训练默认使用 Flash，开启 thinking。显式命令行参数覆盖对应默认值。运行结果保存公开配置，不保存密钥。
 
@@ -28,7 +28,7 @@
 python -m skilltrain outline --work data/作品名
 ```
 
-每集按顺序读取本集原稿、上一集原稿与上一集结束时的事实表，使用 `prompts/diffuse_fact.md`；不再调用模型核查提示词。事实表压缩由提示词要求模型完成：事实与未解问题合计目标5—8条、最多10条，每条40字内。提纲正文最多300字，与事实表、历史变更一起保存在 `output/dagang/作品名_new/`。整部完成后导出 `data/作品名/story.md`，供训练和重构读取。事实表及原稿不交给重构模型。
+默认使用 `prompts/short_drama/diffuse_heavy.md`，逐集将原稿压缩为 Chapter 标题和正文。整部完成后导出 `story.md`。需要逐集事实表时，可在新输出目录使用 `outline=diffuse_fact`。
 
 多部作品共同训练一个技能库：
 

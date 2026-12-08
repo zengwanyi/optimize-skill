@@ -24,8 +24,28 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from skilltrain import dataset, memory, prompts
-from skilltrain.agent import run_agent
+from skilltrain.agent import AgentError, run_agent
+import json
 from skilltrain.files import archive
+
+
+def save_episodes(answer: str, targets: dict[int, Path]) -> None:
+    try:
+        rows = json.loads(answer)["episodes"]
+        episodes = {}
+        if not isinstance(rows, list):
+            raise ValueError("episodes must be an array")
+        for row in rows:
+            number, text = row["number"], row["text"]
+            if type(number) is not int or number in episodes or not isinstance(text, str) or not text.strip():
+                raise ValueError("invalid or duplicate episode")
+            episodes[number] = text
+        if episodes.keys() != targets.keys():
+            raise ValueError("episode numbers differ from requested range")
+    except (ValueError, KeyError, TypeError) as exc:
+        raise AgentError(f"无效分集 JSON: {exc}") from exc
+    for number, path in targets.items():
+        path.write_text(episodes[number], encoding="utf-8")
 
 
 def run(*, work: dataset.Work, out_dir: Path, pool: Path | None, first: int, last: int,
@@ -53,8 +73,10 @@ def run(*, work: dataset.Work, out_dir: Path, pool: Path | None, first: int, las
     for path in wanted:
         archive(path)
 
+    role = "forward_no_skill" if pool is None else "forward"
+    targets = dict(zip(range(first, last + 1), wanted))
     prompt = prompts.render_selected(
-        "forward_no_skill" if pool is None else "forward",
+        role,
         episode_range=f"{first}-{last}",
         episode_count=last - first + 1,
         pool_dir=pool,
@@ -67,6 +89,7 @@ def run(*, work: dataset.Work, out_dir: Path, pool: Path | None, first: int, las
     print(f"[forward] {work.name} ep{first:02d}-{last:02d}", flush=True)
     rc = run_agent(role="forward", prompt=prompt, workdir=out_dir, out_dir=out_dir,
               model=model, timeout=timeout, expect=wanted, retries=retries,
+              deliver=(lambda answer: save_episodes(answer, targets)) if prompts.uses_screenplay_spec(role) else None,
               read_paths=[story_path] + ([pool] if pool is not None else []), write_paths=wanted,
               off_limits=off_limits or ())
 

@@ -1,4 +1,5 @@
 """No-skill reconstruction must omit both learned instructions and file access."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -7,6 +8,18 @@ from skilltrain import dataset
 from skilltrain.workflows import s2_forward
 
 class TestNoSkill(unittest.TestCase):
+    def test_json_delivery_validates_full_batch_before_writing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            targets = {n: Path(directory) / f"ep{n:02}.txt" for n in (3, 4)}
+            third = {"number": 3, "text": "第三集"}
+            fourth = {"number": 4, "text": "第四集"}
+            for rows in ([third], [third, third], [third, {"number": 4, "text": " "}]):
+                with self.assertRaises(s2_forward.AgentError):
+                    s2_forward.save_episodes(json.dumps({"episodes": rows}), targets)
+                self.assertFalse(any(path.exists() for path in targets.values()))
+            s2_forward.save_episodes(json.dumps({"episodes": [fourth, third]}), targets)
+            self.assertEqual([p.read_text() for p in targets.values()], ["第三集", "第四集"])
+
     def test_writer_gets_only_outline_and_own_output(self):
         root=Path(tempfile.mkdtemp(prefix='skilltrain-no-skill-'))
         (root/'ep01.txt').write_text('EP 1\n原稿对白')

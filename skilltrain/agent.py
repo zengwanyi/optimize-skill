@@ -167,11 +167,11 @@ def _complete_turn(messages: list[dict], *, model: str, deadline: float,
 
 def _session(*, prompt: str, model: str, workdir: Path, timeout: int, log,
              read_paths: Sequence[Path], write_paths: Sequence[Path],
-             off_limits: Sequence[Path], git_pool: Path | None) -> None:
+             off_limits: Sequence[Path], git_pool: Path | None, json_delivery: bool = False) -> str:
     from .local_tools import LocalTools
     toolbox = LocalTools(workdir=workdir, read_paths=read_paths, write_paths=write_paths,
                          off_limits=off_limits, git_pool=git_pool)
-    messages = [{"role": "system", "content": toolbox.instructions()},
+    messages = [{"role": "system", "content": toolbox.instructions() + (" 本次剧本由调用方保存，最终回复须为请求规定的 JSON。" if json_delivery else "")},
                 {"role": "user", "content": prompt}]
     started = time.monotonic()
     deadline = started + timeout
@@ -180,8 +180,11 @@ def _session(*, prompt: str, model: str, workdir: Path, timeout: int, log,
                  "provider": settings.provider,
                  "session_id": f"{settings.provider}-{time.time_ns()}"})
     usage: dict[str, int] = {}
+    schemas = toolbox.schemas()
+    if json_delivery:
+        schemas = [tool for tool in schemas if tool["function"]["name"] in ("Read", "List")]
     for turn in range(settings.max_turns):
-        result = _complete_turn(messages, model=model, deadline=deadline, tools=toolbox.schemas())
+        result = _complete_turn(messages, model=model, deadline=deadline, tools=schemas)
         message = result["message"]
         messages.append(message)
         for k, v in result["usage"].items():
@@ -216,7 +219,7 @@ def _session(*, prompt: str, model: str, workdir: Path, timeout: int, log,
             _event(log, {"type": "result", "num_turns": turn + 1,
                          "duration_ms": int((time.monotonic() - started) * 1000),
                          "usage": usage})
-            return
+            return message["content"]
         for call_id, text, error in pending:
             messages.append({"role": "tool", "tool_call_id": call_id, "content": text})
             _event(log, {"type": "user", "message": {"content": [{
@@ -229,6 +232,7 @@ def _session(*, prompt: str, model: str, workdir: Path, timeout: int, log,
 def run_agent(*, role: str, prompt: str, workdir: Path, out_dir: Path,
               model: str = "deepseek_flash", timeout: int = 2400,
               expect: Path | Sequence[Path] | None = None, retries: int = 2,
+              deliver: Callable[[str], None] | None = None,
               retry_on_error: bool = False, before_retry: Callable[[], None] | None = None,
               read_paths: Sequence[Path] = (), write_paths: Sequence[Path] = (),
               off_limits: Sequence[Path] = (), git_pool: Path | None = None) -> int:
@@ -255,10 +259,12 @@ def run_agent(*, role: str, prompt: str, workdir: Path, out_dir: Path,
                 archive(path)
         try:
             with log_path.open("w", encoding="utf-8") as log:
-                _session(prompt=prompt, model=model, workdir=workdir,
+                answer = _session(prompt=prompt, model=model, workdir=workdir,
                          timeout=timeout, log=log, read_paths=read_paths,
-                         write_paths=write_paths or wanted, off_limits=off_limits,
-                         git_pool=git_pool)
+                         write_paths=() if deliver else (write_paths or wanted), off_limits=off_limits,
+                         git_pool=git_pool, json_delivery=deliver is not None)
+                if deliver:
+                    deliver(answer)
             rc = 0
         except AgentError as e:
             (out_dir / f"{role}.stderr").write_text(str(e) + "\n", encoding="utf-8")

@@ -24,7 +24,7 @@ class PromptSelectionTests(unittest.TestCase):
     def test_outline_selection_controls_request_and_cache_identity(self):
         folder,choices=self.templates();out=folder/'output'
         with patch.dict(settings.PROMPTS,choices),patch.object(prompts,'PROMPT_DIR',folder), \
-                patch.object(s1_outline.agent,'run_text',return_value=json.dumps(sample(),ensure_ascii=False)) as call:
+                patch.object(s1_outline.agent,'run_text',return_value='# Chapter 1: 交接钥匙\n顾安保管钥匙。') as call:
             s1_outline.run({1:'EP 1\n顾安保管钥匙。'},'样例',out)
             self.assertIn('SELECTED_outline',call.call_args.args[0])
             config=json.loads((out/'生成配置.json').read_text())

@@ -14,6 +14,9 @@ def sample():
  '角色认知':[{'人物':'顾安','已知':{'F001':1},'仅听说':[],'尚未知':[]}],'观众已知':{'F001':1},'未解问题':[]},'历史变更':[]}
 
 class TestCompactOutline(unittest.TestCase):
+ def setUp(self):
+  selection=patch.dict(c.model_config.PROMPTS, {"outline":"diffuse_fact"})
+  selection.start();self.addCleanup(selection.stop)
  def test_retry_repairs_model_draft_and_keeps_facts_out_of_outline(self):
   out=Path(tempfile.mkdtemp(prefix='compact-outline-check-'))
   good=sample();long=deepcopy(good);long['提纲']='这是一段重复的剧情介绍。'*40
