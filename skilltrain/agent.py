@@ -34,7 +34,7 @@ def _settings(model: str) -> ModelAPI:
 
 
 def _complete(messages: list[dict], *, model: str, deadline: float,
-              tools: list[dict] | None = None) -> dict:
+              tools: list[dict] | None = None, on_content=None) -> dict:
     """Assemble streamed content and indexed tool-call fragments from the API."""
     settings = _settings(model)
     if settings.provider == "openai":
@@ -89,6 +89,8 @@ def _complete(messages: list[dict], *, model: str, deadline: float,
                     delta = choice.get("delta") or {}
                     if delta.get("content"):
                         content.append(delta["content"])
+                        if on_content is not None:
+                            on_content(len(delta["content"]))
                     if delta.get("reasoning_content"):
                         reasoning.append(delta["reasoning_content"])
                     for fragment in delta.get("tool_calls") or []:
