@@ -1255,3 +1255,101 @@ window.addEventListener('resize',()=>{
   for(const dialog of document.querySelectorAll('dialog[open]'))positionDismiss(dialog);
 });
 
+
+// Storyboards are keyed by the saved text, including edits to the working copy.
+{
+  const dialog = $('boardDialog'), source = $('boardSource'), run = $('boardRun');
+  const status = $('boardStatus'), output = $('boardOutput');
+  let choices = [], revision = 0, timer;
+  async function showBoard(generate = false) {
+    const current = ++revision;
+    clearTimeout(timer);
+    run.disabled = true;
+    source.disabled = generate;
+    output.textContent = '';
+    status.textContent = generate ? '正在拆解镜头，完成后将自动保存…' : '正在读取分镜…';
+    try {
+      const result = await request('storyboard', {...choices[source.selectedIndex], generate});
+      if (current !== revision) return;
+      source.disabled = false;
+      if (result.rows.length) {
+        const table = document.createElement('table');
+        table.setAttribute('aria-label','标准分镜脚本');
+        const head = table.createTHead().insertRow();
+        for (const label of result.headers) element('th',label,head);
+        const body = table.createTBody();
+        for (const values of result.rows) {
+          const row = body.insertRow();
+          for (const value of values) row.insertCell().textContent = value;
+        }
+        output.replaceChildren(table);
+        const seconds = result.rows.reduce((total,row)=>total+parseFloat(row[5]),0);
+        status.textContent = '已保存 · '+result.rows.length+' 镜 · '+Number(seconds.toFixed(2))+' 秒';
+        run.textContent = '下载 Excel';
+      } else if (result.pending) {
+        status.textContent = '有分镜正在生成，稍后自动刷新…';
+        timer = setTimeout(() => showBoard(), 4000);
+        return;
+      } else {
+        status.textContent = '将根据所选剧本生成镜号、时长、机位、运镜、画面和台词。';
+      }
+      run.disabled = false;
+    } catch (error) {
+      if (current !== revision) return;
+      status.textContent = error.message;
+      source.disabled = run.disabled = false;
+    }
+  }
+  dialog.onclose = () => {revision++; clearTimeout(timer);};
+  $('boardClose').onclick = () => dialog.close();
+  $('boardButton').onclick = async () => {
+    if (!await flushEditor()) return;
+    const current = ++revision;
+    dialog.showModal();
+    output.textContent = '';
+    source.replaceChildren();
+    choices = [];
+    run.hidden = source.hidden = true;
+    status.textContent = '正在读取剧本…';
+    try {
+      const {episodes} = await request('state');
+      if (current !== revision) return;
+      episodes.sort((a,b) => Number(b.id===selected)-Number(a.id===selected));
+      for (const ep of episodes) {
+        if (!ep.final?.body.trim()) continue;
+        choices.push({ep:ep.id, body:ep.final.body});
+        const label = ep.work && ep.work.version!==ep.final.version ? '上次定稿' : '已定稿';
+        source.add(new Option([ep.project,ep.title,label].filter(Boolean).join(' · ')));
+      }
+      if (!choices.length) {
+        status.textContent = '暂无已确认的剧本。请先在工作台点击「保存定稿」。';
+        return;
+      }
+      run.hidden = source.hidden = false;
+      source.onchange();
+    } catch (error) {if (current===revision) status.textContent = error.message;}
+  };
+  source.onchange = () => {run.textContent = '生成分镜'; showBoard();};
+  run.onclick = async () => {
+    if (!output.textContent) return showBoard(true);
+    const current = revision;
+    run.disabled = true;
+    try {
+      const response = await fetch('/api/storyboard.xlsx', {
+        method:'POST',body:JSON.stringify(choices[source.selectedIndex])
+      });
+      if (!response.ok) throw Error((await response.json()).error);
+      const file = await response.blob();
+      if (revision !== current) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(file);
+      a.download = source.selectedOptions[0].text + ' · 分镜.xlsx';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    } catch (error) {
+      if (current===revision) status.textContent=error.message;
+    } finally {
+      if (current===revision) run.disabled=false;
+    }
+  };
+}

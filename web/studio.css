@@ -358,12 +358,12 @@ main>header #walletButton{background:#e5ebf2;color:#394f6b;border-color:#a5b6c9}
 #sidebar nav li button {border:0;border-radius:7px;padding-block:8px}
 #sidebar nav li button.active {background:#d8e3ef;color:#304f75;border:0}
 main>header {background:#ffffffed;border-color:var(--seam);padding-block:10px;gap:6px}
-main>header :is(#walletButton,#libraryButton,#rankButton,#openGuide) {
+main>header :is(#walletButton,#libraryButton,#boardButton,#rankButton,#openGuide) {
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:36px;padding:6px 11px;font-size:13px;font-weight:550;
 }
 main>header #walletButton {background:transparent;color:var(--lit);border-color:transparent}
-main>header :is(#walletButton,#libraryButton,#rankButton,#openGuide):hover {background:#e9edf2}
+main>header :is(#walletButton,#libraryButton,#boardButton,#rankButton,#openGuide):hover {background:#e9edf2}
 .nav-cat {width:66px;height:30px;background:transparent}
 #work,#library {max-width:1600px;margin-inline:auto}
 .episode-console {border:0;padding:0;margin:4px 0 18px}
@@ -400,7 +400,7 @@ main>header :is(#walletButton,#libraryButton,#rankButton,#openGuide):hover {back
 .folio-art i:last-child {background-color:#f9f9f7}
 #work :focus-visible,dialog :focus-visible,#sidebar :focus-visible {outline:2px solid #547ca3;outline-offset:2px}
 @media(max-width:600px){
-  main>header :is(#walletButton,#libraryButton,#rankButton,#openGuide){padding-inline:6px;font-size:12px}
+  main>header :is(#walletButton,#libraryButton,#boardButton,#rankButton,#openGuide){padding-inline:6px;font-size:12px}
   .nav-cat{width:44px}.episode-console{margin-bottom:12px}
   #drafts{gap:10px}#readingTools{gap:8px}
 }
@@ -539,3 +539,30 @@ dialog[id] button.dialog-dismiss:hover::before{border-color:rgb(255 255 255 / 24
 @media(max-width:650px){.guide-index-label{display:none}#guideTitle{gap:6px}#guideTitle img{width:24px;height:24px}#guideDialog .editor-bar{gap:6px}}
 
 #message{white-space:pre-line;max-height:32dvh;overflow:auto}
+
+#boardButton{display:inline-flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap}
+#boardButton+#rankButton{margin-left:0}
+#boardDialog{width:min(800px,94vw);max-height:88vh;padding:24px}
+#boardDialog .boardRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#boardTitle{margin:0}
+.board-select{position:relative;margin:20px 0 14px}
+.board-select:has(select[hidden]){display:none}
+.board-select::after{content:"";position:absolute;top:50%;right:16px;transform:translateY(-50%);border:5px solid transparent;border-bottom:0;border-top-color:currentColor;pointer-events:none}
+#boardSource{appearance:none;-webkit-appearance:none;display:block;width:100%;padding:10px 40px 10px 10px;border:1px solid var(--seam);border-radius:8px;background:inherit;color:inherit;font:inherit;text-overflow:ellipsis}
+#boardRun{background:#34557d;color:white;border:0;border-radius:8px;padding:10px 16px}
+#boardRun:disabled{opacity:.55}
+#boardStatus,.boardRow span{font-size:13px;opacity:.82}
+#boardOutput{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;max-height:50vh;overflow:auto}
+#boardOutput:empty{display:none}
+@media(max-width:600px){main>header .nav-cat{display:none}#boardDialog{padding:16px}}
+#boardDialog{width:min(1220px,96vw)}
+#boardOutput{white-space:normal;max-height:55vh;border-radius:10px;scrollbar-gutter:stable}
+#boardOutput table{width:100%;min-width:940px;table-layout:fixed;border-spacing:0;font-size:14px;line-height:1.65;color:inherit}
+#boardOutput :is(th,td){padding:12px;text-align:left;vertical-align:middle;white-space:pre-wrap;border:solid var(--seam);border-width:0 1px 1px 0}
+#boardOutput :is(th,td):first-child{border-left-width:1px}
+#boardOutput th{position:sticky;top:0;color:white;background:#202735;font-weight:600}
+#boardOutput th:nth-child(1),#boardOutput th:nth-child(2),#boardOutput th:nth-child(6){width:8%}
+#boardOutput th:nth-child(3){width:9%}
+#boardOutput th:nth-child(4){width:28%}
+#boardOutput th:nth-child(5){width:25%}
+#boardOutput tr:hover td{background:#789abc12}

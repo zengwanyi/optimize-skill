@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from web import rankings, support, wallet
+from web import rankings, support, wallet, board_table
 from web.script_format import DIALOGUE_RULE, dialogue_marks
 from skilltrain.dataset import CHAPTER
 
@@ -176,6 +176,72 @@ def assess_draft(draft_id, body):
         POOL.submit(write_editorial,*task)
 
 
+board_jobs = set()
+board_lock = Lock()
+
+
+def storyboard(c, email, data):
+    ep, body = data['ep'], data['body']
+    if type(ep) is not int or not isinstance(body, str) or not body.strip():
+        raise ValueError('请选择有正文的剧本')
+    source = c.execute("""select 1 from episodes e join finals f on e.id=f.ep
+                          where e.id=? and e.email=? and f.body=?""", (ep,email,body)).fetchone()
+    if not source:
+        raise ValueError('稿件已变更或不可用，请重新打开剧本分镜')
+    key = (email, ep, hashlib.sha256(body.encode()).hexdigest())
+    with board_lock:
+        row = c.execute('select content from storyboards where email=? and ep=? and digest=?', key).fetchone()
+        if row or data.get('generate') is not True:
+            try:
+                rows = board_table.parse(row[0]) if row else []
+            except ValueError:
+                raise ValueError('历史分镜格式无法转换，请联系管理员')
+            return dict(headers=board_table.HEADERS, rows=rows, pending=email in board_jobs)
+        if email in board_jobs:
+            raise ValueError('已有分镜正在生成，请稍后查看')
+        board_jobs.add(email)
+    from skilltrain.agent import AgentError, _complete
+    try:
+        result = _complete(board_table.messages(body.strip()), model='deepseek_flash',
+                           deadline=time.monotonic()+600)
+        output = (result['message'].get('content') or '').strip()
+        if not output or result['message'].get('tool_calls'):
+            raise ValueError()
+        rows = board_table.parse(output)
+        saved = c.execute('insert into storyboards select ?,?,?,? where exists '
+                          '(select 1 from episodes e join finals f on e.id=f.ep where e.id=? and e.email=? and f.body=?)',
+                          (*key, json.dumps(rows,ensure_ascii=False), ep, email, body))
+        if not saved.rowcount:
+            raise ValueError()
+        c.commit()
+        return dict(headers=board_table.HEADERS, rows=rows)
+    except ValueError:
+        raise ValueError('分镜表格式不完整或定稿已改变，请重新打开后重试') from None
+    except KeyError as exc:
+        if exc.args and exc.args[0] in ('SCRIPTCAT_WRITER_BASE_URL','SCRIPTCAT_WRITER_API_KEY'):
+            raise ValueError('后台未配置写作服务，请联系管理员') from None
+        raise ValueError('分镜服务返回的数据格式不完整') from None
+    except FileNotFoundError:
+        raise ValueError('服务器缺少 storyboard-director 或配套文字分镜技能') from None
+    except AgentError as exc:
+        if 'config/model_api.py' in str(exc):
+            raise ValueError('项目分镜 API 密钥未配置') from None
+        if "finish_reason='length'" in str(exc):
+            raise ValueError('分镜超出模型输出上限，请缩短单集或提高输出上限') from None
+        status = re.search(r'HTTP (\d{3})', str(exc))
+        if status:
+            raise ValueError(f'分镜模型请求失败（HTTP {status[1]}），请联系管理员检查接口与额度') from None
+        raise ValueError('分镜模型未返回完整响应，请稍后重试') from None
+    except sqlite3.Error:
+        raise ValueError('分镜保存失败，请检查数据库') from None
+    except Exception as exc:
+        print('Storyboard error', type(exc).__name__, file=sys.stderr, flush=True)
+        raise ValueError('分镜未生成，请联系管理员查看服务日志') from None
+    finally:
+        with board_lock:
+            board_jobs.discard(email)
+
+
 class Handler(BaseHTTPRequestHandler):
     def reply(self, obj, status=200, cookie=None):
         data=json.dumps(obj,ensure_ascii=False).encode()
@@ -288,6 +354,24 @@ class Handler(BaseHTTPRequestHandler):
                 user=self.user(c)
                 if not user:
                     return self.reply({'error':'请重新登录'},401)
+                if self.path in ('/api/storyboard','/api/storyboard.xlsx'):
+                    data=json.loads(raw)
+                    if not isinstance(data, dict):
+                        raise ValueError('请求格式错误')
+                    if self.path.endswith('.xlsx'):
+                        data['generate'] = False
+                        rows = storyboard(c,user[0],data)['rows']
+                        if not rows:
+                            raise ValueError('请先生成分镜')
+                        contents = board_table.excel(rows)
+                        self.send_response(200)
+                        self.send_header('Content-Type','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+                        self.send_header('Content-Disposition','attachment; filename="storyboard.xlsx"')
+                        self.send_header('Cache-Control','no-store')
+                        self.send_header('Content-Length',str(len(contents)))
+                        self.end_headers()
+                        return self.wfile.write(contents)
+                    return self.reply(storyboard(c,user[0],data))
                 if self.path=='/api/profile':
                     nickname=json.loads(raw)['nickname'].strip()
                     if not 1<=len(nickname)<=32:
@@ -449,7 +533,7 @@ class Handler(BaseHTTPRequestHandler):
                     c.execute(f'delete from scores where draft in (select id from drafts where ep in ({scope}))',args)
                     for draft, in c.execute(f'select draft from reservations join drafts on drafts.id=reservations.draft where drafts.ep in ({scope})',args).fetchall():
                         wallet.finish(c,draft,False)
-                    for table in ('working','snapshots','finals','editorials','draft_rounds'):
+                    for table in ('working','snapshots','finals','editorials','draft_rounds','storyboards'):
                         c.execute(f'delete from {table} where ep in ({scope})',args)
                     c.execute(f'delete from drafts where ep in ({scope})',args)
                     c.execute('delete from episodes where email=? and group_id=?',args)
@@ -533,6 +617,7 @@ if __name__=='__main__':
     # The desktop launcher may invoke the system interpreter even when the
     # project's virtual environment contains the scoring dependencies.
     try:
+        import_module('xlsxwriter')
         import_module('docs.六指标校准.formal')
     except ImportError as exc:
         venv = ROOT / '.venv'
@@ -547,6 +632,7 @@ if __name__=='__main__':
         create table if not exists users(email text primary key,salt blob,hash blob);
         create table if not exists sessions(token text primary key,email text,expires real);
         create table if not exists episodes(id integer primary key,email text,project text,title text,outline text);
+        create table if not exists storyboards(email text,ep integer,digest text,content text,primary key(email,ep,digest));
         create table if not exists finals(ep integer primary key,version integer,body text);
         create table if not exists scores(draft integer primary key,state text,result text);
         update scores set state='评分中断，可重试' where state='评分中';
